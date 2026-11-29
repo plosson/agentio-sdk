@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, test } from 'bun:test';
-import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { emitGo } from '../../generator/emit/go';
+import { emitGo, RUNTIME_EXPORTS } from '../../generator/emit/go';
 import { formatGo } from '../../generator/emit/gofmt';
 import { parseDefinition } from '../../generator/load';
 import { buildModel } from '../../generator/model';
@@ -98,6 +98,47 @@ describe('emitGo', () => {
 
   test('zz_generated_gmail.go', () => {
     expect(formatGo(files.get('zz_generated_gmail.go')!)).toMatchSnapshot();
+  });
+});
+
+describe('emitGo refusals', () => {
+  const add = (command: string, extra: Record<string, unknown> = {}) => {
+    const def = fixture();
+    def.commands.push({ command, description: '', group: 'service', output: 'text', arguments: [], argumentDetails: [], options: [], ...extra });
+    return () => emitGo(buildModel(parseDefinition(def)));
+  };
+
+  test('a command whose file would be the client\'s or ignored by Go', () => {
+    for (const name of ['client', 'test', 'linux', 'windows', 'darwin', 'js', 'wasm', 'arm64', 'amd64']) {
+      expect(add(`agentio ${name}`), name).toThrow(`"${name}" cannot be a top-level command`);
+    }
+  });
+
+  test('a name that matches the runtime\'s', () => {
+    expect(add('agentio event', { output: 'events', events: { progress: ['x'] } })).toThrow('EventHandle, which the SDK runtime already defines');
+    expect(add('agentio result')).not.toThrow();
+  });
+
+  test('names that Go would not export', () => {
+    expect(add('agentio gmail 2fa')).toThrow('"2fa" would become _2fa, which Go does not export');
+    expect(add('agentio 2fa')).toThrow('does not export');
+    expect(add('agentio x', { options: [{ flags: '--2fa <v>', description: '', long: '--2fa', takesValue: 'required', valueName: 'v' }] })).toThrow('parameter "_2fa"');
+  });
+
+  test('the runtime list names every exported name in go/', () => {
+    const dir = join(import.meta.dir, '../../go');
+    const found = new Set<string>();
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.go') || f.endsWith('_test.go') || f.startsWith('zz_generated_')) continue;
+      const src = readFileSync(join(dir, f), 'utf8');
+      for (const m of src.matchAll(/^(?:func|type|const|var) ([A-Z]\w*)/gm)) found.add(m[1]!);
+      for (const block of src.matchAll(/^(?:const|var) \(\n([\s\S]*?)^\)/gm)) {
+        for (const m of block[1]!.matchAll(/^\t([A-Z]\w*)\b/gm)) found.add(m[1]!);
+      }
+    }
+    found.delete('Client');
+    for (const name of found) expect(RUNTIME_EXPORTS.has(name), name).toBe(true);
+    for (const name of RUNTIME_EXPORTS) if (!['Client', 'New', 'GeneratedVersion'].includes(name)) expect(found.has(name), name).toBe(true);
   });
 });
 

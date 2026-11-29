@@ -14,8 +14,10 @@ await mkdir(out, { recursive: true });
 for (const [file, content] of emitTypeScript(model)) await Bun.write(`${out}/${file}`, content);
 
 // Go: regenerate go/zz_generated_*.go, formatted by gofmt.
+// Everything is emitted and formatted before the old files go, so a generator error leaves go/ as it was.
+const goFiles = new Map([...emitGo(model)].map(([file, source]) => [file, formatGo(source)]));
 for (const f of readdirSync('go')) if (f.startsWith('zz_generated_') && f.endsWith('.go')) unlinkSync(`go/${f}`);
-for (const [file, source] of emitGo(model)) await Bun.write(`go/${file}`, formatGo(source));
+for (const [file, source] of goFiles) await Bun.write(`go/${file}`, source);
 console.log(`go: ${model.commands.length} commands from agentio ${model.version}`);
 
 // The package version follows agentio's.
