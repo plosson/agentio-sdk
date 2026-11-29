@@ -3,10 +3,13 @@ package agentio
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -179,4 +182,35 @@ func TestJSONOutput(t *testing.T) {
 	if string(jsonOutput(" [1,2] ")) != "[1,2]" {
 		t.Fatal(string(jsonOutput(" [1,2] ")))
 	}
+}
+
+func TestRunSuccessWithLeakedChildKeepsOutput(t *testing.T) {
+	pidFile := filepath.Join(t.TempDir(), "pid")
+	r := testRunner(t, WithEnv(append(os.Environ(), "FAKE_PID_FILE="+pidFile)))
+	t.Cleanup(func() {
+		if b, err := os.ReadFile(pidFile); err == nil {
+			if pid, err := strconv.Atoi(strings.TrimSpace(string(b))); err == nil {
+				_ = syscall.Kill(pid, syscall.SIGKILL)
+			}
+		}
+	})
+	res, err := r.run(context.Background(), testSpec("leak", "text"), nil, nil)
+	if err != nil || res.Text != "done\n" {
+		t.Fatalf("a child holding stdout open must not turn exit 0 into an error: %+v %v", res, err)
+	}
+}
+
+func TestRunTimeoutWithBlockedStdin(t *testing.T) {
+	pidFile := filepath.Join(t.TempDir(), "pid")
+	r := testRunner(t, WithEnv(append(os.Environ(), "FAKE_PID_FILE="+pidFile)))
+	pr, pw := io.Pipe()
+	defer pw.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)
+	defer cancel()
+	started := time.Now()
+	_, err := r.run(ctx, testSpec("hang", "text"), nil, []CallOption{WithStdin(pr)})
+	if codeOf(t, err) != "TIMEOUT" || time.Since(started) > 2*time.Second {
+		t.Fatalf("blocked stdin must not hang the call: %v after %s", err, time.Since(started))
+	}
+	gone(t, pidFile)
 }

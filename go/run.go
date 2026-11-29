@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"strings"
@@ -116,6 +117,28 @@ func (r *runner) exec(ctx context.Context, argv []string, c callSettings) (strin
 	if ctx.Err() != nil {
 		return "", "", -1, ctxError(ctx, name)
 	}
+	cmd, dir := r.command(ctx, argv, c)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := startCmd(cmd, c.stdin); err != nil {
+		return "", "", -1, startFailure(err, r.s.bin, name, dir)
+	}
+	waitErr := cmd.Wait()
+	if ctx.Err() != nil {
+		return "", "", -1, ctxError(ctx, name)
+	}
+	code, ok := exitCode(cmd, waitErr)
+	if !ok {
+		return "", "", -1, startFailure(waitErr, r.s.bin, name, dir)
+	}
+	return stdout.String(), stderr.String(), code, nil
+}
+
+// command builds the agentio process: environment, working folder (the call's,
+// else the client's) and a one-second grace for output pipes after it ends.
+// It returns the folder it chose. Stdin, Stdout and Stderr are left to the caller.
+func (r *runner) command(ctx context.Context, argv []string, c callSettings) (*exec.Cmd, string) {
 	dir := c.dir
 	if dir == "" {
 		dir = r.s.dir
@@ -123,23 +146,46 @@ func (r *runner) exec(ctx context.Context, argv []string, c callSettings) (strin
 	cmd := exec.CommandContext(ctx, r.s.bin, argv...)
 	cmd.Env = r.env()
 	cmd.Dir = dir
-	cmd.Stdin = c.stdin
 	cmd.WaitDelay = time.Second
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout = &stdout
-	cmd.Stderr = &stderr
-	runErr := cmd.Run()
-	if ctx.Err() != nil {
-		return "", "", -1, ctxError(ctx, name)
-	}
-	if runErr != nil {
-		var exitErr *exec.ExitError
-		if errors.As(runErr, &exitErr) {
-			return stdout.String(), stderr.String(), exitErr.ExitCode(), nil
+	return cmd, dir
+}
+
+// startCmd wires stdin and starts cmd. A nil or *os.File stdin is handed to the
+// process directly. Any other reader is copied by a goroutine the SDK owns, so
+// Wait never waits for a reader that blocks.
+func startCmd(cmd *exec.Cmd, stdin io.Reader) error {
+	if f, isFile := stdin.(*os.File); stdin == nil || isFile {
+		if isFile {
+			cmd.Stdin = f
 		}
-		return "", "", -1, startFailure(runErr, r.s.bin, name, dir)
+		return cmd.Start()
 	}
-	return stdout.String(), stderr.String(), 0, nil
+	pipe, err := cmd.StdinPipe()
+	if err != nil {
+		return err
+	}
+	if err := cmd.Start(); err != nil {
+		return err
+	}
+	go func() {
+		_, _ = io.Copy(pipe, stdin)
+		_ = pipe.Close()
+	}()
+	return nil
+}
+
+// exitCode reads a finished process's exit code from the error Wait returned.
+// A child that outlives agentio and holds its output open (exec.ErrWaitDelay)
+// does not change how agentio itself exited.
+func exitCode(cmd *exec.Cmd, waitErr error) (int, bool) {
+	if waitErr == nil {
+		return 0, true
+	}
+	var exitErr *exec.ExitError
+	if errors.As(waitErr, &exitErr) || errors.Is(waitErr, exec.ErrWaitDelay) {
+		return cmd.ProcessState.ExitCode(), true
+	}
+	return -1, false
 }
 
 // checkVersion warns once per client when the installed agentio is not the

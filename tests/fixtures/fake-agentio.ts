@@ -44,6 +44,14 @@ switch (args[0]) {
     if (process.env.FAKE_PID_FILE) await Bun.write(process.env.FAKE_PID_FILE, String(process.pid));
     await new Promise(() => setInterval(() => {}, 1000));
     break;
+  case 'leak': {
+    // Exits 0 while a detached child keeps stdout open.
+    const child = Bun.spawn(['sleep', '3'], { stdout: Bun.stdout, stderr: 'ignore', stdin: 'ignore' });
+    if (process.env.FAKE_PID_FILE) await Bun.write(process.env.FAKE_PID_FILE, String(child.pid));
+    child.unref();
+    out('done\n');
+    break;
+  }
   case 'login': {
     if (process.env.FAKE_PID_FILE) await Bun.write(process.env.FAKE_PID_FILE, String(process.pid));
     // FAKE_LOGIN picks the hub's answer.

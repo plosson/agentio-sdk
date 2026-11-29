@@ -59,6 +59,7 @@ type callSettings struct {
 type CallOption func(*callSettings)
 
 // WithStdin is what agentio reads on its standard input (default: nothing).
+// A reader that never returns may keep one goroutine alive after the call ends.
 func WithStdin(r io.Reader) CallOption { return func(c *callSettings) { c.stdin = r } }
 
 // WithCallDir is the working folder for this call.
