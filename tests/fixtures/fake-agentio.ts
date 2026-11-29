@@ -69,6 +69,12 @@ switch (args[0]) {
       event({ event: 'approved', url: 'https://hub' });
       break;
     }
+    if (how === 'rotate') {
+      event({ event: 'code', userCode: 'GHJK-6789', verifyUrl: 'https://hub/ui#authorize=GHJK-6789', expiresIn: 600 });
+      await Bun.sleep(30);
+      event({ event: 'approved', url: 'https://hub' });
+      break;
+    }
     if (how === 'wait') await new Promise(() => setInterval(() => {}, 1000));
     if (how === 'approve' || how === 'noisy') {
       if (how === 'noisy') out('not json\n\n');

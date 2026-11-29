@@ -21,8 +21,8 @@ var specLogin = &commandSpec{Path: []string{"login"}, Output: "events", Params: 
 // LoginHandle follows `agentio login`.
 type LoginHandle struct{ *EventHandle }
 
-// Code waits for the "code" event.
-func (h LoginHandle) Code(ctx context.Context) (Event, error) { return h.Next(ctx, "code") }
+// Code waits for the first "code" event; later ones arrive on Events().
+func (h LoginHandle) Code(ctx context.Context) (Event, error) { return h.First(ctx, "code") }
 
 // Get a key from a vault hub by approving a code in its admin UI
 func (c *Client) Login(ctx context.Context, p LoginParams, opts ...CallOption) (LoginHandle, error) {

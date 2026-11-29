@@ -125,7 +125,8 @@ describe('Go initialisms', () => {
     expect(sql).toContain('type SQLConnectParams struct');
     expect(sql).toContain('var specSQLConnect = &commandSpec{Path: []string{"sql", "connect"}');
     expect(sql).toContain('func (h SQLConnectHandle) QR(ctx context.Context)');
-    expect(sql).toContain('h.Next(ctx, "qr")');
+    expect(sql).toContain('h.First(ctx, "qr")');
+    expect(sql).toContain('// QR waits for the first "qr" event; later ones arrive on Events().\nfunc (h SQLConnectHandle) QR(');
     expect(out.get('zz_generated_client.go')).toContain('\tSQL *SQLService\n');
     const { out: vet, code } = build(out, {});
     expect(vet).toBe('');
@@ -140,7 +141,8 @@ describe('Go initialisms', () => {
 
   test('the handle and runtime checks see the final names', () => {
     expect(() => emitWith([{ command: 'agentio x', output: 'events', events: { progress: ['done'] } }])).toThrow('would hide the handle\'s Done');
-    expect(() => emitWith([{ command: 'agentio x', output: 'events', events: { progress: ['next'] } }])).toThrow('would hide the handle\'s Next');
+    expect(() => emitWith([{ command: 'agentio x', output: 'events', events: { progress: ['first'] } }])).toThrow('would hide the handle\'s First');
+    expect(emitWith([{ command: 'agentio x', output: 'events', events: { progress: ['next'] } }]).get('zz_generated_x.go')).toContain('func (h XHandle) Next(ctx context.Context)');
   });
 });
 

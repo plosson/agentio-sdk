@@ -32,7 +32,7 @@ func startLogin(t *testing.T, how string, spec *commandSpec, extra ...string) *E
 func TestEventsApprove(t *testing.T) {
 	ctx := context.Background()
 	h := startLogin(t, "approve", loginSpec)
-	code, err := h.Next(ctx, "code")
+	code, err := h.First(ctx, "code")
 	if err != nil || code["userCode"] != "BCDF-2345" || code.Name() != "code" {
 		t.Fatalf("code: %v %v", code, err)
 	}
@@ -42,6 +42,31 @@ func TestEventsApprove(t *testing.T) {
 	done, err := h.Done(ctx)
 	if err != nil || done.Name() != "approved" || done["url"] != "https://hub" {
 		t.Fatalf("done: %v %v", done, err)
+	}
+}
+
+func TestEventsFirstKeepsTheFirstAndEventsHasTheRest(t *testing.T) {
+	ctx := context.Background()
+	h := startLogin(t, "rotate", loginSpec)
+	ch := h.Events()
+	first, err := h.First(ctx, "code")
+	if err != nil || first["userCode"] != "BCDF-2345" {
+		t.Fatalf("first: %v %v", first, err)
+	}
+	if _, err := h.Done(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if again, err := h.First(ctx, "code"); err != nil || again["userCode"] != "BCDF-2345" {
+		t.Fatalf("after a rotation First still returns the first code: %v %v", again, err)
+	}
+	var codes []any
+	for e := range ch {
+		if e.Name() == "code" {
+			codes = append(codes, e["userCode"])
+		}
+	}
+	if len(codes) != 2 || codes[0] != "BCDF-2345" || codes[1] != "GHJK-6789" {
+		t.Fatalf("every code arrives on Events: %v", codes)
 	}
 }
 
@@ -80,7 +105,7 @@ func TestEventsCrashBeforeCode(t *testing.T) {
 	ctx := context.Background()
 	h := startLogin(t, "crash", loginSpec)
 	waiting := make(chan error, 1)
-	go func() { _, err := h.Next(ctx, "code"); waiting <- err }()
+	go func() { _, err := h.First(ctx, "code"); waiting <- err }()
 	if _, err := h.Done(ctx); codeOf(t, err) != "NETWORK_ERROR" {
 		t.Fatalf("done: %v", err)
 	}
@@ -92,7 +117,7 @@ func TestEventsCrashBeforeCode(t *testing.T) {
 	case <-time.After(3 * time.Second):
 		t.Fatal("a pending wait for the code must end when agentio does")
 	}
-	if _, err := h.Next(ctx, "code"); codeOf(t, err) != "EVENT_NOT_SENT" {
+	if _, err := h.First(ctx, "code"); codeOf(t, err) != "EVENT_NOT_SENT" {
 		t.Fatalf("after the end: %v", err)
 	}
 }
@@ -111,11 +136,11 @@ func TestEventsCancelTimeoutAbortKillAgentio(t *testing.T) {
 	ctx := context.Background()
 	pid := filepath.Join(t.TempDir(), "pid")
 	h := startLogin(t, "wait", loginSpec, "FAKE_PID_FILE="+pid)
-	if _, err := h.Next(ctx, "code"); err != nil {
+	if _, err := h.First(ctx, "code"); err != nil {
 		t.Fatal(err)
 	}
 	pending := make(chan error, 1)
-	go func() { _, err := h.Next(ctx, "approved"); pending <- err }()
+	go func() { _, err := h.First(ctx, "approved"); pending <- err }()
 	time.Sleep(50 * time.Millisecond)
 	h.Cancel()
 	if _, err := h.Done(ctx); codeOf(t, err) != "CANCELLED" {

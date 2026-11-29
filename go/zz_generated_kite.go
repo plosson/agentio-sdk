@@ -819,8 +819,8 @@ var specKiteProfileAdd = &commandSpec{Path: []string{"kite", "profile", "add"}, 
 // KiteProfileAddHandle follows `agentio kite profile add`.
 type KiteProfileAddHandle struct{ *EventHandle }
 
-// Code waits for the "code" event.
-func (h KiteProfileAddHandle) Code(ctx context.Context) (Event, error) { return h.Next(ctx, "code") }
+// Code waits for the first "code" event; later ones arrive on Events().
+func (h KiteProfileAddHandle) Code(ctx context.Context) (Event, error) { return h.First(ctx, "code") }
 
 // KiteService holds `agentio kite`.
 type KiteService struct {

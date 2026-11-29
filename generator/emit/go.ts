@@ -2,7 +2,7 @@ import type { CommandModel, Model, ParamModel } from '../model';
 import { pascal } from '../names';
 import { buildTree, collect, type Node } from '../tree';
 
-const HANDLE_METHODS = new Set(['Next', 'Done', 'Events', 'Cancel']);
+const HANDLE_METHODS = new Set(['First', 'Done', 'Events', 'Cancel']);
 
 /** The exported names of the hand-written runtime in go/; a generated name must not equal one (tests keep this list current). */
 export const RUNTIME_EXPORTS: ReadonlySet<string> = new Set([
@@ -136,8 +136,8 @@ function commandTypes(cmd: CommandModel): string {
     for (const e of cmd.events?.progress ?? []) {
       const method = goName(e);
       if (HANDLE_METHODS.has(method)) throw new Error(`${what}: event "${e}" would hide the handle's ${method}`);
-      out += comment(`${method} waits for the "${e}" event.`, '');
-      out += `func (h ${type}Handle) ${method}(ctx context.Context) (Event, error) { return h.Next(ctx, ${quote(e)}) }\n\n`;
+      out += comment(`${method} waits for the first "${e}" event; later ones arrive on Events().`, '');
+      out += `func (h ${type}Handle) ${method}(ctx context.Context) (Event, error) { return h.First(ctx, ${quote(e)}) }\n\n`;
     }
   }
   return out;

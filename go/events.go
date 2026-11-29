@@ -40,9 +40,11 @@ type EventHandle struct {
 	err       error
 }
 
-// Next waits for the first event with this name. It fails with EVENT_NOT_SENT
-// when agentio ends without it, or with the reason agentio was stopped.
-func (h *EventHandle) Next(ctx context.Context, name string) (Event, error) {
+// First waits for the first event with this name and returns it; every
+// later call returns that same event. Later events of the same name arrive
+// on Events(). First fails with EVENT_NOT_SENT when agentio ends without
+// the event, or with the reason agentio was stopped.
+func (h *EventHandle) First(ctx context.Context, name string) (Event, error) {
 	for {
 		h.mu.Lock()
 		for _, e := range h.seen {
