@@ -6,6 +6,7 @@
     "sync": "bun scripts/sync.ts",
     "generate": "bun generator/cli.ts",
     "test": "bun test",
+    "test:go": "cd go && go vet ./... && go test ./... -count=1 -race",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p typescript/tsconfig.json"
   },
   "devDependencies": {
