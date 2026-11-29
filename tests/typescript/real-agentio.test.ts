@@ -5,6 +5,12 @@ import { join } from 'node:path';
 import { Agentio, AgentioError } from '../../typescript/src/index';
 
 const installed = Bun.which('agentio') !== null;
+// The release workflow sets this, so a runner without agentio fails instead of skipping these tests.
+const required = process.env.AGENTIO_SDK_REQUIRE_REAL === '1';
+
+test.if(required && !installed)('agentio is installed, as AGENTIO_SDK_REQUIRE_REAL=1 requires', () => {
+  throw new Error('agentio is not on PATH, and AGENTIO_SDK_REQUIRE_REAL=1 requires it');
+});
 
 describe.skipIf(!installed)('against the installed agentio', () => {
   const home = mkdtempSync(join(tmpdir(), 'agentio-sdk-real-'));

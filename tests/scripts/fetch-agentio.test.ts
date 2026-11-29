@@ -77,6 +77,13 @@ test('refuses a binary that reports another version, and leaves nothing behind',
   expect(existsSync(join(dir, 'agentio'))).toBe(false);
 });
 
+test('refuses a binary that prints the right version but exits non-zero, and leaves nothing behind', async () => {
+  release('3.48.0', '#!/bin/sh\necho 3.48.0\nexit 3\n');
+  const dir = out();
+  await expect(fetchAgentio({ version: '3.48.0', out: dir, base })).rejects.toThrow(/exit 3/);
+  expect(existsSync(join(dir, 'agentio'))).toBe(false);
+});
+
 test('reports the URL of a missing release', async () => {
   await expect(fetchAgentio({ version: '9.9.9', out: out(), base })).rejects.toThrow(/404.*v9\.9\.9\/checksums\.txt/);
 });

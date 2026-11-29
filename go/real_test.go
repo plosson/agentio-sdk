@@ -8,9 +8,13 @@ import (
 	"testing"
 )
 
-// Against the installed agentio, in an empty temporary home; skipped when agentio is not installed.
+// Against the installed agentio, in an empty temporary home; skipped when agentio is not installed,
+// unless AGENTIO_SDK_REQUIRE_REAL=1 (the release workflow sets it), which makes that a failure.
 func TestRealAgentio(t *testing.T) {
 	if _, err := exec.LookPath("agentio"); err != nil {
+		if os.Getenv("AGENTIO_SDK_REQUIRE_REAL") == "1" {
+			t.Fatal("agentio is not on PATH, and AGENTIO_SDK_REQUIRE_REAL=1 requires it")
+		}
 		t.Skip("agentio is not installed")
 	}
 	var env []string
