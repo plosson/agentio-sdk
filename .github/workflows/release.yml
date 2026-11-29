@@ -1,0 +1,115 @@
+name: Release
+
+# agentio's Release workflow sends `agentio-release` with the version once its binaries are published.
+# A manual run checks a version without publishing unless `publish` is ticked.
+on:
+  repository_dispatch:
+    types: [agentio-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: agentio version to build the SDKs from (X.Y.Z)
+        required: true
+      publish:
+        description: Commit, tag and publish (unticked = check only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Regenerate, test and publish
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.client_payload.version || inputs.version }}
+      PUBLISH: ${{ github.event_name == 'repository_dispatch' || inputs.publish }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: stable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Fetch agentio
+        run: |
+          bun scripts/fetch-agentio.ts --version "$VERSION" --out "$RUNNER_TEMP/agentio"
+          echo "$RUNNER_TEMP/agentio" >> "$GITHUB_PATH"
+
+      - name: Regenerate
+        run: |
+          bun scripts/sync.ts --bin "$RUNNER_TEMP/agentio/agentio"
+          bun run generate
+          test "$(jq -r .version definition/agentio.json)" = "$VERSION"
+          test "$(jq -r .version typescript/package.json)" = "$VERSION"
+
+      - name: Test
+        run: |
+          bun test
+          bun run typecheck
+          bun run test:go
+
+      - name: Build the npm package
+        working-directory: typescript
+        run: bun run build
+
+      - name: Commit, tag and push
+        if: env.PUBLISH == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add definition typescript go
+          git diff --cached --quiet || git commit -m "chore: regenerate from agentio $VERSION"
+          for tag in "v$VERSION" "go/v$VERSION"; do
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              if [ "$(git rev-list -n 1 "$tag")" != "$(git rev-parse HEAD)" ]; then
+                echo "::error::$tag already exists on another commit"
+                exit 1
+              fi
+            else
+              git tag "$tag"
+            fi
+          done
+          git push origin HEAD:main "refs/tags/v$VERSION" "refs/tags/go/v$VERSION"
+
+      - name: Publish to npm
+        if: env.PUBLISH == 'true'
+        working-directory: typescript
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm view "@plosson/agentio-sdk@$VERSION" version >/dev/null 2>&1; then
+            echo "@plosson/agentio-sdk@$VERSION is already on npm"
+          else
+            npm publish --access public --provenance
+          fi
+
+      - name: Announce the Go module
+        if: env.PUBLISH == 'true'
+        run: GOPROXY=https://proxy.golang.org go list -m "github.com/plosson/agentio-sdk/go/v3@v$VERSION"
