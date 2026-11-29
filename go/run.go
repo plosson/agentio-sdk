@@ -46,9 +46,6 @@ func newRunner(generatedVersion string, opts ...Option) *runner {
 	return &runner{s: s, generatedVersion: generatedVersion}
 }
 
-func (r *runner) bin() string            { return r.s.bin }
-func (r *runner) timeout() time.Duration { return r.s.timeout }
-
 // env is the inherited environment with home and token applied and auto-update always off.
 func (r *runner) env() []string {
 	base := r.s.env
@@ -101,7 +98,7 @@ func (r *runner) run(ctx context.Context, spec *commandSpec, params any, opts []
 		return nil, err
 	}
 	r.checkVersion(ctx)
-	stdout, stderr, code, err := r.exec(ctx, argv, callOptions(opts))
+	stdout, stderr, code, err := r.exec(ctx, "agentio "+strings.Join(spec.Path, " "), argv, callOptions(opts))
 	if err != nil {
 		return nil, err
 	}
@@ -115,8 +112,9 @@ func (r *runner) run(ctx context.Context, spec *commandSpec, params any, opts []
 	return res, nil
 }
 
-func (r *runner) exec(ctx context.Context, argv []string, c callSettings) (string, string, int, error) {
-	name := "agentio " + argv[0]
+// exec runs agentio with argv and returns its output and exit code; name is
+// the command as errors call it ("agentio gmail list").
+func (r *runner) exec(ctx context.Context, name string, argv []string, c callSettings) (string, string, int, error) {
 	ctx, cancel := r.callContext(ctx)
 	defer cancel()
 	if ctx.Err() != nil {
@@ -203,7 +201,7 @@ func (r *runner) checkVersion(ctx context.Context) {
 	r.versionOnce.Do(func() {
 		vctx, cancel := context.WithTimeout(ctx, versionCheckTimeout)
 		defer cancel()
-		out, _, code, err := r.exec(vctx, []string{"--version"}, callSettings{})
+		out, _, code, err := r.exec(vctx, "agentio --version", []string{"--version"}, callSettings{})
 		if err != nil || code != 0 {
 			return
 		}

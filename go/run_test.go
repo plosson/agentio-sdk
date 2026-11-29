@@ -70,6 +70,53 @@ func TestRunArgumentsEnvAndDir(t *testing.T) {
 	}
 }
 
+func TestRunCallDirBeatsClientDir(t *testing.T) {
+	ctx := context.Background()
+	clientDir, _ := filepath.EvalSymlinks(t.TempDir())
+	callDir, _ := filepath.EvalSymlinks(t.TempDir())
+	r := testRunner(t, WithDir(clientDir))
+	cwd := func(opts ...CallOption) string {
+		t.Helper()
+		res, err := r.run(ctx, testSpec("echo", "text"), nil, opts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var echo struct{ Cwd string }
+		if err := json.Unmarshal([]byte(res.Text), &echo); err != nil {
+			t.Fatal(err)
+		}
+		return echo.Cwd
+	}
+	if got := cwd(WithCallDir(callDir)); got != callDir {
+		t.Fatalf("the call's folder wins: %s, want %s", got, callDir)
+	}
+	if got := cwd(); got != clientDir {
+		t.Fatalf("without one, the client's: %s, want %s", got, clientDir)
+	}
+	if got := cwd(WithCallDir("")); got != clientDir {
+		t.Fatalf("an empty call folder is no folder: %s, want %s", got, clientDir)
+	}
+	if got := cwd(WithCallDir("/nonexistent-dir-xyz"), WithCallDir(callDir)); got != callDir {
+		t.Fatalf("the last call option wins: %s", got)
+	}
+	_, err := r.run(ctx, testSpec("echo", "text"), nil, []CallOption{WithCallDir("/nonexistent-call-dir")})
+	if codeOf(t, err) != "SPAWN_FAILED" || !strings.Contains(err.Error(), "/nonexistent-call-dir") {
+		t.Fatalf("a missing call folder is named, not the client's: %v", err)
+	}
+}
+
+func TestRunErrorsNameTheWholeCommand(t *testing.T) {
+	r := testRunner(t, WithTimeout(300*time.Millisecond))
+	spec := &commandSpec{Path: []string{"hang", "deeper"}, Output: "text"}
+	if _, err := r.run(context.Background(), spec, nil, nil); codeOf(t, err) != "TIMEOUT" || err.(*Error).Message != "agentio hang deeper took too long and was stopped" {
+		t.Fatalf("timeout: %v", err)
+	}
+	_, err := testRunner(t, WithDir("/nonexistent-dir-xyz")).run(context.Background(), &commandSpec{Path: []string{"echo", "deeper"}, Output: "text"}, nil, nil)
+	if codeOf(t, err) != "SPAWN_FAILED" || !strings.HasPrefix(err.(*Error).Message, "agentio echo deeper could not start in /nonexistent-dir-xyz") {
+		t.Fatalf("missing dir: %v", err)
+	}
+}
+
 func TestRunStdin(t *testing.T) {
 	r := testRunner(t)
 	res, err := r.run(context.Background(), testSpec("stdin", "text"), nil, []CallOption{WithStdin(strings.NewReader("mail body\n"))})
@@ -172,6 +219,27 @@ func TestVersionCheck(t *testing.T) {
 	started := time.Now()
 	if _, err := hung.run(context.Background(), testSpec("text", "text"), nil, nil); err != nil || time.Since(started) > versionCheckTimeout+3*time.Second {
 		t.Fatalf("a hanging --version must not block the call: %v after %s", err, time.Since(started))
+	}
+}
+
+func TestWithWarnNilKeepsTheDefaultPrinter(t *testing.T) {
+	read, write, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stderr := os.Stderr
+	os.Stderr = write
+	defer func() { os.Stderr = stderr }()
+	called := false
+	r := newRunner("9.9.9", WithBin(fakeBin(t)), WithWarn(func(string) { called = true }), WithWarn(nil), WithEnv(append(os.Environ(), "FAKE_VERSION=9.9.8")))
+	if _, err := r.run(context.Background(), testSpec("text", "text"), nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	os.Stderr = stderr
+	_ = write.Close()
+	printed, _ := io.ReadAll(read)
+	if called || string(printed) != "agentio-sdk was generated for agentio 9.9.9, but the installed agentio is 9.9.8\n" {
+		t.Fatalf("WithWarn(nil) prints to stderr: called=%v printed=%q", called, printed)
 	}
 }
 

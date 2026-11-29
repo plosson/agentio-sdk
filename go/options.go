@@ -43,11 +43,21 @@ func WithEnv(env []string) Option { return func(s *settings) { s.env = env } }
 // WithVersionCheck turns the one-time warning about a different installed agentio on or off (default: on).
 func WithVersionCheck(on bool) Option { return func(s *settings) { s.versionCheck = on } }
 
-// WithWarn receives warnings (default: printed to stderr).
-func WithWarn(warn func(string)) Option { return func(s *settings) { s.warn = warn } }
+// WithWarn receives warnings (default, and when warn is nil: printed to stderr).
+func WithWarn(warn func(string)) Option {
+	return func(s *settings) {
+		s.warn = warn
+		if warn == nil {
+			s.warn = printWarning
+		}
+	}
+}
+
+// printWarning is the default warning printer.
+func printWarning(m string) { fmt.Fprintln(os.Stderr, m) }
 
 func defaultSettings() settings {
-	return settings{bin: "agentio", versionCheck: true, warn: func(m string) { fmt.Fprintln(os.Stderr, m) }}
+	return settings{bin: "agentio", versionCheck: true, warn: printWarning}
 }
 
 type callSettings struct {

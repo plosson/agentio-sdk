@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"os/exec"
 	"strconv"
@@ -24,8 +25,15 @@ func (e Event) Name() string {
 }
 
 // EventHandle follows an event command such as login.
+//
+// The ctx given when the command starts (to Login, for example) bounds the
+// life of the whole agentio process: when it ends, or the client's timeout
+// passes, agentio is stopped. The ctx given to First or Done bounds only
+// that wait; when it ends first, agentio keeps running until it finishes or
+// Cancel is called.
 type EventHandle struct {
 	name      string
+	runCtx    context.Context
 	mu        sync.Mutex
 	seen      []Event
 	changed   chan struct{}
@@ -43,30 +51,62 @@ type EventHandle struct {
 // First waits for the first event with this name and returns it; every
 // later call returns that same event. Later events of the same name arrive
 // on Events(). First fails with EVENT_NOT_SENT when agentio ends without
-// the event, or with the reason agentio was stopped.
+// the event, or with the reason agentio was stopped. When ctx ends first,
+// First fails with TIMEOUT or ABORTED and agentio keeps running.
 func (h *EventHandle) First(ctx context.Context, name string) (Event, error) {
 	for {
 		h.mu.Lock()
-		for _, e := range h.seen {
-			if e.Name() == name {
-				h.mu.Unlock()
-				return e, nil
-			}
-		}
-		if h.ended {
-			err := h.notSent(name)
-			h.mu.Unlock()
-			return nil, err
-		}
-		changed := h.changed
+		e, changed, err := h.find(name)
 		h.mu.Unlock()
+		if changed == nil {
+			return e, err
+		}
 		select {
 		case <-changed:
 		case <-ctx.Done():
-			return nil, ctxError(ctx, "waiting for "+name)
+			h.mu.Lock()
+			defer h.mu.Unlock()
+			if e, changed, err := h.find(name); changed == nil {
+				return e, err
+			}
+			return nil, h.gaveUp(ctx)
 		}
 	}
 }
+
+// find is the first event with this name, or the error when agentio ended
+// without it; otherwise it returns the channel that closes on the next
+// change. h.mu must be held.
+func (h *EventHandle) find(name string) (Event, <-chan struct{}, error) {
+	for _, e := range h.seen {
+		if e.Name() == name {
+			return e, nil, nil
+		}
+	}
+	if h.ended {
+		return nil, nil, h.notSent(name)
+	}
+	return nil, h.changed, nil
+}
+
+// gaveUp is the error of a wait whose own ctx ended before agentio did.
+// Unless Cancel was called or agentio's own context ended, agentio is
+// still running. h.mu must be held.
+func (h *EventHandle) gaveUp(ctx context.Context) *Error {
+	switch {
+	case h.cancelled:
+		return cancelledError(h.name)
+	case h.runCtx.Err() != nil:
+		return ctxError(h.runCtx, h.name)
+	}
+	code := "ABORTED"
+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+		code = "TIMEOUT"
+	}
+	return newError(code, "stopped waiting for "+h.name+"; it is still running, call Cancel to stop it")
+}
+
+func cancelledError(name string) *Error { return newError("CANCELLED", name+" was cancelled") }
 
 func (h *EventHandle) notSent(name string) *Error {
 	if h.stopped != nil {
@@ -76,13 +116,19 @@ func (h *EventHandle) notSent(name string) *Error {
 }
 
 // Done waits for the outcome: the success event, nil when the command
-// succeeds by exiting 0, or an *Error.
+// succeeds by exiting 0, or an *Error. When ctx ends first, Done fails with
+// TIMEOUT or ABORTED and agentio keeps running.
 func (h *EventHandle) Done(ctx context.Context) (Event, error) {
 	select {
 	case <-h.done:
 		return h.result, h.err
 	case <-ctx.Done():
-		return nil, ctxError(ctx, "waiting for "+h.name)
+		h.mu.Lock()
+		defer h.mu.Unlock()
+		if h.ended {
+			return h.result, h.err
+		}
+		return nil, h.gaveUp(ctx)
 	}
 }
 
@@ -174,7 +220,7 @@ func (r *runner) events(ctx context.Context, spec *commandSpec, params any, opts
 		cancel()
 		return nil, startFailure(err, r.s.bin, name, dir)
 	}
-	h := &EventHandle{name: name, changed: make(chan struct{}), cancel: cancel, done: make(chan struct{}), quit: make(chan struct{})}
+	h := &EventHandle{name: name, runCtx: runCtx, changed: make(chan struct{}), cancel: cancel, done: make(chan struct{}), quit: make(chan struct{})}
 	go h.follow(runCtx, spec, cmd, stdout, &stderr)
 	return h, nil
 }
@@ -241,7 +287,7 @@ func (h *EventHandle) follow(ctx context.Context, spec *commandSpec, cmd *exec.C
 	h.mu.Lock()
 	switch {
 	case h.cancelled:
-		h.stopped = newError("CANCELLED", h.name+" was cancelled")
+		h.stopped = cancelledError(h.name)
 	case ctx.Err() != nil:
 		h.stopped = ctxError(ctx, h.name)
 	}

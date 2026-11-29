@@ -171,12 +171,65 @@ func TestEventsCancelTimeoutAbortKillAgentio(t *testing.T) {
 }
 
 func TestEventsDoneHonoursItsOwnContext(t *testing.T) {
-	h := startLogin(t, "wait", loginSpec)
+	pid := filepath.Join(t.TempDir(), "pid")
+	h := startLogin(t, "wait", loginSpec, "FAKE_PID_FILE="+pid)
 	defer h.Cancel()
+	const still = "stopped waiting for agentio login; it is still running, call Cancel to stop it"
 	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
 	defer cancel()
-	if _, err := h.Done(ctx); codeOf(t, err) != "TIMEOUT" {
+	_, err := h.Done(ctx)
+	if codeOf(t, err) != "TIMEOUT" || err.(*Error).Message != still {
 		t.Fatalf("waiting for done gives up with its context: %v", err)
+	}
+	alive(t, pid)
+	cancelled, cancel2 := context.WithCancel(context.Background())
+	cancel2()
+	_, err = h.First(cancelled, "approved")
+	if codeOf(t, err) != "ABORTED" || err.(*Error).Message != still {
+		t.Fatalf("a cancelled wait for an event: %v", err)
+	}
+	alive(t, pid)
+	if code, err := h.First(cancelled, "code"); err != nil || code.Name() != "code" {
+		t.Fatalf("an event already seen is returned even with a done context: %v %v", code, err)
+	}
+	h.Cancel()
+	if _, err := h.Done(context.Background()); codeOf(t, err) != "CANCELLED" {
+		t.Fatalf("after Cancel: %v", err)
+	}
+	gone(t, pid)
+}
+
+func TestEventsWaitAfterStopSaysAgentioStopped(t *testing.T) {
+	pid := filepath.Join(t.TempDir(), "pid")
+	r := testRunner(t, WithEnv(append(os.Environ(), "FAKE_LOGIN=wait", "FAKE_PID_FILE="+pid)))
+	ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)
+	defer cancel()
+	h, err := r.events(ctx, loginSpec, loginParams{HubURL: "https://hub"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The same ctx bounds agentio and the wait: agentio was stopped, so it is not "still running".
+	_, err = h.Done(ctx)
+	if codeOf(t, err) != "TIMEOUT" || err.(*Error).Message != "agentio login took too long and was stopped" {
+		t.Fatalf("the start context ended: %v", err)
+	}
+	gone(t, pid)
+}
+
+func TestEventsDoneWithDoneContextAfterTheEnd(t *testing.T) {
+	h := startLogin(t, "approve", loginSpec)
+	if _, err := h.Done(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	expired, cancel := context.WithDeadline(context.Background(), time.Now().Add(-time.Second))
+	defer cancel()
+	for i := 0; i < 20; i++ {
+		if done, err := h.Done(expired); err != nil || done.Name() != "approved" {
+			t.Fatalf("an ended command gives its outcome, whatever the wait's context: %v %v", done, err)
+		}
+		if _, err := h.First(expired, "never"); codeOf(t, err) != "EVENT_NOT_SENT" {
+			t.Fatalf("an ended command reports a missing event, not the wait's context: %v", err)
+		}
 	}
 }
 

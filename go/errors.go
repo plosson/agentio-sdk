@@ -23,6 +23,7 @@ type Error struct {
 	Stderr     string
 }
 
+// Error is "CODE: message", followed by the suggestion in parentheses when there is one.
 func (e *Error) Error() string {
 	if e.Suggestion != "" {
 		return fmt.Sprintf("%s: %s (%s)", e.Code, e.Message, e.Suggestion)
