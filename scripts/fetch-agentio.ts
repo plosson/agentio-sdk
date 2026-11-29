@@ -10,6 +10,8 @@ export interface FetchOptions {
   out: string;
   asset?: string;
   base?: string;
+  // Milliseconds the binary gets to answer --version (default 10 s). Not exposed on the command line.
+  versionTimeoutMs?: number;
 }
 
 async function download(url: string): Promise<Uint8Array> {
@@ -27,8 +29,11 @@ function listedSha(checksums: string, asset: string): string | undefined {
   return undefined;
 }
 
-export async function fetchAgentio({ version, out, asset = 'agentio-linux-x64', base = RELEASES }: FetchOptions): Promise<string> {
+export async function fetchAgentio({ version, out, asset = 'agentio-linux-x64', base = RELEASES, versionTimeoutMs = 10_000 }: FetchOptions): Promise<string> {
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`invalid version "${version}": expected X.Y.Z`);
+  // Never leave a binary from an earlier run where a caller could pick it up after a failure.
+  const bin = join(out, 'agentio');
+  rmSync(bin, { force: true });
   const url = `${base}/v${version}`;
   const checksums = new TextDecoder().decode(await download(`${url}/checksums.txt`));
   const want = listedSha(checksums, asset);
@@ -38,14 +43,18 @@ export async function fetchAgentio({ version, out, asset = 'agentio-linux-x64', 
   if (got !== want) throw new Error(`checksum mismatch for ${asset}: expected ${want}, got ${got}`);
 
   mkdirSync(out, { recursive: true });
-  const bin = join(out, 'agentio');
   await Bun.write(bin, body);
   chmodSync(bin, 0o755);
-  const run = Bun.spawnSync([bin, '--version'], { env: { ...process.env, AGENTIO_NO_AUTO_UPDATE: '1' } });
+  const run = Bun.spawnSync([bin, '--version'], {
+    env: { ...process.env, AGENTIO_NO_AUTO_UPDATE: '1' },
+    timeout: versionTimeoutMs,
+  });
   const reported = run.stdout.toString().trim();
-  if (run.exitCode !== 0 || reported !== version) {
+  if (run.exitedDueToTimeout || run.exitCode !== 0 || reported !== version) {
     rmSync(bin, { force: true });
-    throw new Error(`${asset} from v${version} reports version "${reported}" (exit ${run.exitCode})`);
+    const why = run.exitedDueToTimeout ? `timed out after ${versionTimeoutMs} ms` : `exit ${run.exitCode}`;
+    const stderr = run.stderr.toString().trim().slice(0, 200);
+    throw new Error(`${asset} from v${version} reports version "${reported}" (${why})${stderr ? `: ${stderr}` : ''}`);
   }
   return bin;
 }

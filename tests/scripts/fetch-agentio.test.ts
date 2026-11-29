@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fetchAgentio } from '../../scripts/fetch-agentio';
@@ -86,6 +86,28 @@ test('refuses a malformed version before any request', async () => {
     await expect(fetchAgentio({ version: v, out: out(), base })).rejects.toThrow(/version/i);
   }
   expect(hits).toEqual([]);
+});
+
+test('removes a leftover binary from an earlier run when the download fails', async () => {
+  release('3.48.0', script('3.48.0'), `${sha('tampered')}  agentio-linux-x64\n`);
+  const dir = out();
+  writeFileSync(join(dir, 'agentio'), 'stale');
+  await expect(fetchAgentio({ version: '3.48.0', out: dir, base })).rejects.toThrow(/checksum/i);
+  expect(existsSync(join(dir, 'agentio'))).toBe(false);
+});
+
+test('kills a binary that hangs on --version, removes it, and says it timed out', async () => {
+  release('3.48.0', '#!/bin/sh\nsleep 30\n');
+  const dir = out();
+  const t0 = Date.now();
+  await expect(fetchAgentio({ version: '3.48.0', out: dir, base, versionTimeoutMs: 500 })).rejects.toThrow(/timed out/);
+  expect(Date.now() - t0).toBeLessThan(5000);
+  expect(existsSync(join(dir, 'agentio'))).toBe(false);
+});
+
+test('includes the binary stderr in the version failure', async () => {
+  release('3.48.0', '#!/bin/sh\necho "exec format error" >&2\nexit 126\n');
+  await expect(fetchAgentio({ version: '3.48.0', out: out(), base })).rejects.toThrow(/exec format error/);
 });
 
 // Async spawn: spawnSync would block the event loop that serves the fake release.
