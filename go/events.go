@@ -33,7 +33,8 @@ func (e Event) Name() string {
 // Cancel is called.
 type EventHandle struct {
 	name      string
-	runCtx    context.Context
+	startCtx  context.Context // the ctx the command was started with
+	runCtx    context.Context // startCtx bounded by the client's timeout; cancelling it stops agentio
 	mu        sync.Mutex
 	seen      []Event
 	changed   chan struct{}
@@ -91,13 +92,17 @@ func (h *EventHandle) find(name string) (Event, <-chan struct{}, error) {
 
 // gaveUp is the error of a wait whose own ctx ended before agentio did.
 // Unless Cancel was called or agentio's own context ended, agentio is
-// still running. h.mu must be held.
+// still running. The start ctx is checked as well as runCtx because a
+// parent's Done closes before its children are cancelled: a wait on the
+// start ctx itself can wake before runCtx reports its end. h.mu must be held.
 func (h *EventHandle) gaveUp(ctx context.Context) *Error {
 	switch {
 	case h.cancelled:
 		return cancelledError(h.name)
 	case h.runCtx.Err() != nil:
 		return ctxError(h.runCtx, h.name)
+	case h.startCtx.Err() != nil:
+		return ctxError(h.startCtx, h.name)
 	}
 	code := "ABORTED"
 	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -220,7 +225,7 @@ func (r *runner) events(ctx context.Context, spec *commandSpec, params any, opts
 		cancel()
 		return nil, startFailure(err, r.s.bin, name, dir)
 	}
-	h := &EventHandle{name: name, runCtx: runCtx, changed: make(chan struct{}), cancel: cancel, done: make(chan struct{}), quit: make(chan struct{})}
+	h := &EventHandle{name: name, startCtx: ctx, runCtx: runCtx, changed: make(chan struct{}), cancel: cancel, done: make(chan struct{}), quit: make(chan struct{})}
 	go h.follow(runCtx, spec, cmd, stdout, &stderr)
 	return h, nil
 }
