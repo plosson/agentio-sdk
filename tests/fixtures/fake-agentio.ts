@@ -44,6 +44,35 @@ switch (args[0]) {
     if (process.env.FAKE_PID_FILE) await Bun.write(process.env.FAKE_PID_FILE, String(process.pid));
     await new Promise(() => setInterval(() => {}, 1000));
     break;
+  case 'login': {
+    if (process.env.FAKE_PID_FILE) await Bun.write(process.env.FAKE_PID_FILE, String(process.pid));
+    // FAKE_LOGIN picks the hub's answer.
+    const how = process.env.FAKE_LOGIN ?? 'approve';
+    const event = (e: Record<string, unknown>) => out(JSON.stringify({ v: 1, ...e }) + '\n');
+    if (how === 'crash') {
+      process.stderr.write('Error [NETWORK_ERROR]: Cannot reach the hub\n');
+      process.exit(4);
+    }
+    if (how === 'noisy') out('Warning: not an event\n');
+    event({ event: 'code', userCode: 'BCDF-2345', verifyUrl: 'https://hub/ui#authorize=BCDF-2345', expiresIn: 600 });
+    await Bun.sleep(30);
+    if (how === 'wait') await new Promise(() => setInterval(() => {}, 1000));
+    if (how === 'approve' || how === 'noisy') {
+      if (how === 'noisy') out('not json\n\n');
+      const line = JSON.stringify({ v: 1, event: 'approved', url: 'https://hub', key: { id: 'k_1', name: 'sdk' } }) + '\n';
+      out(line.slice(0, 15));
+      await Bun.sleep(20);
+      out(line.slice(15));
+      break;
+    }
+    if (how === 'quiet-success') break;
+    if (how === 'json-error') {
+      event({ event: 'error', code: 'NETWORK_ERROR', message: 'Hub unreachable' });
+      process.exit(4);
+    }
+    event({ event: how === 'deny' ? 'denied' : 'expired', message: `Login ${how === 'deny' ? 'denied' : 'expired'}`, suggestion: 'Run agentio login again' });
+    process.exit(2);
+  }
   default:
     process.stderr.write(`fake-agentio: unknown mode ${args[0]}\n`);
     process.exit(64);

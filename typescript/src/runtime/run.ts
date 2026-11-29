@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { buildArgv, type ParamValue } from './argv.js';
 import { AgentioError, errorFromOutput } from './errors.js';
+import { startEvents, type EventHandle } from './events.js';
 import { buildEnv, type AgentioOptions, type CallOptions } from './options.js';
 import type { CommandSpec } from './spec.js';
 
@@ -74,6 +75,36 @@ export class Runner {
     const done = await this.exec(argv, call);
     if (done.exitCode !== 0) throw errorFromOutput(done.stdout, done.stderr, done.exitCode);
     return { ...(spec.output === 'json' ? { data: parseJsonOutput(done.stdout) } : {}), text: done.stdout, stderr: done.stderr };
+  }
+
+  /**
+   * Start an event command (login, for one). The handle has one getter per
+   * progress event (`handle.code`), plus `done`, `events` and `cancel()`.
+   * Invalid parameters throw here, before agentio starts.
+   */
+  events(spec: CommandSpec, params: Readonly<Record<string, ParamValue>> = {}, call: CallOptions = {}): EventHandle {
+    const argv = buildArgv(spec, params, this.defaults);
+    const env = this.env();
+    if (spec.path.length === 1 && spec.path[0] === 'login' && env.AGENTIO_TOKEN) {
+      throw new AgentioError('CONFIG_ERROR', 'AGENTIO_TOKEN is set, so agentio login would be refused', {
+        suggestion: 'Create the client without a token, or unset AGENTIO_TOKEN',
+      });
+    }
+    void this.checkVersion();
+    const handle = startEvents({
+      bin: this.bin,
+      argv,
+      env,
+      ...(this.cwdFor(call) !== undefined ? { cwd: this.cwdFor(call) } : {}),
+      ...(call.stdin !== undefined ? { stdin: call.stdin } : {}),
+      ...(this.timeoutFor(call) !== undefined ? { timeoutMs: this.timeoutFor(call) } : {}),
+      ...(call.signal ? { signal: call.signal } : {}),
+      spec,
+    });
+    for (const eventName of spec.events?.progress ?? []) {
+      Object.defineProperty(handle, eventName, { get: () => handle.next(eventName), enumerable: true });
+    }
+    return handle;
   }
 
   /** Once per client: warn when the installed agentio is not the version this SDK was generated from. Never fails a call. */
