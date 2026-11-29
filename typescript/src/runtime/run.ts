@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { buildArgv, type ParamValue } from './argv.js';
-import { AgentioError, errorFromOutput } from './errors.js';
+import { abortedError, AgentioError, errorFromOutput, spawnFailure, timeoutError } from './errors.js';
 import { startEvents, type EventHandle } from './events.js';
 import { buildEnv, type AgentioOptions, type CallOptions } from './options.js';
 import type { CommandSpec } from './spec.js';
@@ -102,7 +102,7 @@ export class Runner {
       spec,
     });
     for (const eventName of spec.events?.progress ?? []) {
-      Object.defineProperty(handle, eventName, { get: () => handle.next(eventName), enumerable: true });
+      Object.defineProperty(handle, eventName, { get: () => handle.next(eventName), enumerable: false });
     }
     return handle;
   }
@@ -126,7 +126,7 @@ export class Runner {
 
   private exec(argv: string[], call: CallOptions): Promise<Finished> {
     const name = `agentio ${argv[0] ?? ''}`.trim();
-    if (call.signal?.aborted) return Promise.reject(new AgentioError('ABORTED', `${name} was cancelled`));
+    if (call.signal?.aborted) return Promise.reject(abortedError(name));
     return new Promise<Finished>((resolve, reject) => {
       const child = spawn(this.bin, argv, { env: this.env(), cwd: this.cwdFor(call), stdio: ['pipe', 'pipe', 'pipe'] });
       const out: Buffer[] = [];
@@ -135,7 +135,7 @@ export class Runner {
       let settled = false;
       const onAbort = () => {
         child.kill('SIGKILL');
-        settle(() => reject(new AgentioError('ABORTED', `${name} was cancelled`)));
+        settle(() => reject(abortedError(name)));
       };
       const settle = (fn: () => void) => {
         if (settled) return;
@@ -148,16 +148,14 @@ export class Runner {
       if (timeoutMs !== undefined) {
         timer = setTimeout(() => {
           child.kill('SIGKILL');
-          settle(() => reject(new AgentioError('TIMEOUT', `${name} took longer than ${timeoutMs} ms and was stopped`)));
+          settle(() => reject(timeoutError(name, timeoutMs)));
         }, timeoutMs);
       }
       call.signal?.addEventListener('abort', onAbort, { once: true });
       child.stdout.on('data', (chunk: Buffer) => out.push(chunk));
       child.stderr.on('data', (chunk: Buffer) => err.push(chunk));
       child.on('error', (e: NodeJS.ErrnoException) => {
-        settle(() => reject(e.code === 'ENOENT'
-          ? new AgentioError('AGENTIO_NOT_FOUND', `${this.bin} was not found: install agentio, or give its path as { bin }`)
-          : new AgentioError('SPAWN_FAILED', `${name} could not start: ${e.message}`)));
+        settle(() => reject(spawnFailure(e, this.bin, name)));
       });
       child.on('close', (code) => {
         settle(() => resolve({ stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8'), exitCode: code }));

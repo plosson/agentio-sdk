@@ -15,6 +15,21 @@ export class AgentioError extends Error {
   }
 }
 
+/** The error for a spawn that failed: agentio is not installed, or could not start. */
+export function spawnFailure(error: NodeJS.ErrnoException, bin: string, name: string): AgentioError {
+  return error.code === 'ENOENT'
+    ? new AgentioError('AGENTIO_NOT_FOUND', `${bin} was not found: install agentio, or give its path as { bin }`)
+    : new AgentioError('SPAWN_FAILED', `${name} could not start: ${error.message}`);
+}
+
+export function timeoutError(name: string, ms: number): AgentioError {
+  return new AgentioError('TIMEOUT', `${name} took longer than ${ms} ms and was stopped`);
+}
+
+export function abortedError(name: string): AgentioError {
+  return new AgentioError('ABORTED', `${name} was cancelled`);
+}
+
 /** One line of agentio's output as a JSON object, or null. */
 export function parseLine(line: string): Record<string, unknown> | null {
   const text = line.trim();

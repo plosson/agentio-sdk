@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { AgentioError, errorFromOutput, parseLine } from './errors.js';
+import { abortedError, AgentioError, errorFromOutput, parseLine, spawnFailure, timeoutError } from './errors.js';
 import type { CommandSpec } from './spec.js';
 
 export interface AgentioEvent {
@@ -94,7 +94,7 @@ export function startEvents(start: Start): EventHandle {
     else if (exitCode === 0) rejectDone(new AgentioError('UNEXPECTED_EXIT', `${name} ended without ${[...success].join(' or ')}`, { exitCode, stderr }));
     else rejectDone(errorFromOutput('', stderr, exitCode));
     for (const [eventName, ws] of waiters) {
-      for (const w of ws) w.reject(new AgentioError('EVENT_NOT_SENT', `${name} ended without sending "${eventName}"`));
+      for (const w of ws) w.reject(stopped ?? new AgentioError('EVENT_NOT_SENT', `${name} ended without sending "${eventName}"`));
     }
     waiters.clear();
     notify();
@@ -106,8 +106,8 @@ export function startEvents(start: Start): EventHandle {
     stopped = error;
     child.kill('SIGKILL');
   };
-  const onAbort = () => stop(new AgentioError('ABORTED', `${name} was cancelled`));
-  const timer = start.timeoutMs !== undefined ? setTimeout(() => stop(new AgentioError('TIMEOUT', `${name} took longer than ${start.timeoutMs} ms and was stopped`)), start.timeoutMs) : undefined;
+  const onAbort = () => stop(abortedError(name));
+  const timer = start.timeoutMs !== undefined ? setTimeout(() => stop(timeoutError(name, start.timeoutMs!)), start.timeoutMs) : undefined;
   if (start.signal?.aborted) onAbort();
   else start.signal?.addEventListener('abort', onAbort, { once: true });
 
@@ -125,9 +125,7 @@ export function startEvents(start: Start): EventHandle {
     stderr += chunk;
   });
   child.on('error', (e: NodeJS.ErrnoException) => {
-    finish(null, e.code === 'ENOENT'
-      ? new AgentioError('AGENTIO_NOT_FOUND', `${start.bin} was not found: install agentio, or give its path as { bin }`)
-      : new AgentioError('SPAWN_FAILED', `${name} could not start: ${e.message}`));
+    finish(null, spawnFailure(e, start.bin, name));
   });
   child.on('close', (code) => {
     if (buffer.trim() !== '') handle(buffer);
@@ -152,10 +150,14 @@ export function startEvents(start: Start): EventHandle {
     next(eventName: string): Promise<AgentioEvent> {
       const found = seen.find((e) => e.event === eventName);
       if (found) return Promise.resolve(found);
-      if (ended) return Promise.reject(new AgentioError('EVENT_NOT_SENT', `${name} ended without sending "${eventName}"`));
-      return new Promise((resolve, reject) => {
-        waiters.set(eventName, [...(waiters.get(eventName) ?? []), { resolve, reject }]);
-      });
+      const promise = ended
+        ? Promise.reject<AgentioEvent>(stopped ?? new AgentioError('EVENT_NOT_SENT', `${name} ended without sending "${eventName}"`))
+        : new Promise<AgentioEvent>((resolve, reject) => {
+            waiters.set(eventName, [...(waiters.get(eventName) ?? []), { resolve, reject }]);
+          });
+      // A caller who never awaits it gets no unhandled rejection; one who does still sees it.
+      promise.catch(() => {});
+      return promise;
     },
     done,
     cancel() {

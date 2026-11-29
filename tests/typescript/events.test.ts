@@ -13,6 +13,13 @@ const LOGIN: CommandSpec = {
   params: [{ kind: 'argument', key: 'hubUrl', required: true, variadic: false }],
   events: { progress: ['code'], success: ['approved'], failure: ['denied', 'expired', 'error'] },
 };
+const pidFile = () => join(realpathSync(mkdtempSync(join(tmpdir(), 'agentio-sdk-'))), 'pid');
+const gone = async (file: string) => {
+  await new Promise((r) => setTimeout(r, 100));
+  const pid = Number(readFileSync(file, 'utf8'));
+  expect(pid).toBeGreaterThan(0);
+  expect(() => process.kill(pid, 0)).toThrow();
+};
 type LoginHandle = EventHandle & { readonly code: Promise<AgentioEvent> };
 const login = (how: string, extra: Record<string, string> = {}, spec: CommandSpec = LOGIN) =>
   new Runner({ bin: FAKE, versionCheck: false, env: { ...process.env, FAKE_LOGIN: how, ...extra } }, '9.9.9').events(spec, { hubUrl: 'https://hub' }) as LoginHandle;
@@ -53,20 +60,62 @@ describe('Runner.events', () => {
   });
 
   test('cancel stops a login that is waiting, and done says so', async () => {
-    const file = join(realpathSync(mkdtempSync(join(tmpdir(), 'agentio-sdk-'))), 'pid');
+    const file = pidFile();
     const handle = login('wait', { FAKE_PID_FILE: file });
     await handle.code;
     handle.cancel();
     await expect(handle.done).rejects.toMatchObject({ code: 'CANCELLED' });
-    await new Promise((r) => setTimeout(r, 100));
-    const pid = Number(readFileSync(file, 'utf8'));
-    expect(pid).toBeGreaterThan(0);
-    expect(() => process.kill(pid, 0)).toThrow();
+    await gone(file);
   });
 
   test('a handle nobody awaits leaves no unhandled rejection', async () => {
-    login('crash');
+    const handle = login('crash');
+    void handle.code;
     await Bun.sleep(300);
+  });
+
+  test('a waiter pending when agentio dies rejects with EVENT_NOT_SENT', async () => {
+    const handle = login('crash');
+    const code = handle.code;
+    await expect(code).rejects.toMatchObject({ code: 'EVENT_NOT_SENT' });
+    await expect(handle.done).rejects.toMatchObject({ code: 'NETWORK_ERROR' });
+  });
+
+  test('a waiter pending at cancel rejects with CANCELLED', async () => {
+    const handle = login('wait');
+    await handle.code;
+    const never = handle.next('approved');
+    handle.cancel();
+    await expect(never).rejects.toMatchObject({ code: 'CANCELLED' });
+    await expect(handle.done).rejects.toMatchObject({ code: 'CANCELLED' });
+  });
+
+  test('timeoutMs stops a waiting login with TIMEOUT and the process is gone', async () => {
+    const file = pidFile();
+    const runner = new Runner({ bin: FAKE, versionCheck: false, env: { ...process.env, FAKE_LOGIN: 'wait', FAKE_PID_FILE: file } }, '9.9.9');
+    const handle = runner.events(LOGIN, { hubUrl: 'https://hub' }, { timeoutMs: 300 });
+    await expect(handle.done).rejects.toMatchObject({ code: 'TIMEOUT' });
+    await gone(file);
+  });
+
+  test('an abort signal stops a waiting login with ABORTED, even one aborted before the start', async () => {
+    const file = pidFile();
+    const env = { ...process.env, FAKE_LOGIN: 'wait', FAKE_PID_FILE: file };
+    const runner = new Runner({ bin: FAKE, versionCheck: false, env }, '9.9.9');
+    const controller = new AbortController();
+    const handle = runner.events(LOGIN, { hubUrl: 'https://hub' }, { signal: controller.signal });
+    setTimeout(() => controller.abort(), 200);
+    await expect(handle.done).rejects.toMatchObject({ code: 'ABORTED' });
+    await gone(file);
+    const early = runner.events(LOGIN, { hubUrl: 'https://hub' }, { signal: AbortSignal.abort() });
+    await expect(early.done).rejects.toMatchObject({ code: 'ABORTED' });
+  });
+
+  test('progress getters are not enumerable, so cloning a handle starts no waiter', () => {
+    const handle = login('approve');
+    expect(Object.keys(handle)).not.toContain('code');
+    void handle.done;
+    handle.cancel();
   });
 
   test('a login is refused while a token is set, before agentio starts', () => {
