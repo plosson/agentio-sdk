@@ -6,19 +6,19 @@ import (
 	"testing"
 )
 
-var putSpec = &CommandSpec{
+var putSpec = &commandSpec{
 	Path:   []string{"gdrive", "put"},
 	Output: "text",
-	Params: []ParamSpec{
-		{Kind: Value, Key: "mode", Flag: "--mode"},
-		{Kind: Value, Key: "title", Flag: "--title", OptionalValue: true},
-		{Kind: Value, Key: "tag", Flag: "--tag", Variadic: true},
-		{Kind: Value, Key: "profile", Flag: "--profile"},
-		{Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"},
-		{Kind: Switch, Key: "dax", Off: "--no-dax"},
-		{Kind: Switch, Key: "fixHairline", On: "--fix-hairline"},
-		{Kind: Argument, Key: "file", Required: true},
-		{Kind: Argument, Key: "names", Variadic: true},
+	Params: []paramSpec{
+		{Kind: kindValue, Key: "mode", Flag: "--mode"},
+		{Kind: kindValue, Key: "title", Flag: "--title", OptionalValue: true},
+		{Kind: kindValue, Key: "tag", Flag: "--tag", Variadic: true},
+		{Kind: kindValue, Key: "profile", Flag: "--profile"},
+		{Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"},
+		{Kind: kindSwitch, Key: "dax", Off: "--no-dax"},
+		{Kind: kindSwitch, Key: "fixHairline", On: "--fix-hairline"},
+		{Kind: kindArgument, Key: "file", Required: true},
+		{Kind: kindArgument, Key: "names", Variadic: true},
 	},
 }
 
@@ -35,7 +35,7 @@ type putParams struct {
 	Ignored     string
 }
 
-func argv(t *testing.T, spec *CommandSpec, params any, profile string) []string {
+func argv(t *testing.T, spec *commandSpec, params any, profile string) []string {
 	t.Helper()
 	values, err := paramValues(params)
 	if err != nil {
@@ -48,7 +48,7 @@ func argv(t *testing.T, spec *CommandSpec, params any, profile string) []string 
 	return out
 }
 
-func argvErr(t *testing.T, spec *CommandSpec, params any, want string) {
+func argvErr(t *testing.T, spec *commandSpec, params any, want string) {
 	t.Helper()
 	values, err := paramValues(params)
 	if err == nil {
@@ -88,14 +88,14 @@ func TestBuildArgv(t *testing.T) {
 }
 
 func TestBuildArgvJSONAndProfile(t *testing.T) {
-	swap := &CommandSpec{Path: []string{"picsi", "swap"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "output", Flag: "--output", Required: true}}}
+	swap := &commandSpec{Path: []string{"picsi", "swap"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output", Required: true}}}
 	type swapParams struct {
 		Output string `agentio:"output"`
 	}
 	if got := argv(t, swap, swapParams{Output: "--json"}, ""); !reflect.DeepEqual(got, []string{"picsi", "swap", "--output=--json", "--json"}) {
 		t.Fatalf("json command: %q", got)
 	}
-	events := &CommandSpec{Path: []string{"login"}, Output: "events"}
+	events := &commandSpec{Path: []string{"login"}, Output: "events"}
 	if got := argv(t, events, nil, ""); !reflect.DeepEqual(got, []string{"login", "--json"}) {
 		t.Fatalf("event command: %q", got)
 	}
@@ -121,13 +121,13 @@ func TestBuildArgvRefusals(t *testing.T) {
 		Nope string `agentio:"nope"`
 	}
 	argvErr(t, putSpec, unknown{Nope: "x"}, `has no parameter "nope"`)
-	two := &CommandSpec{Path: []string{"x"}, Output: "text", Params: []ParamSpec{{Kind: Argument, Key: "a"}, {Kind: Argument, Key: "b"}}}
+	two := &commandSpec{Path: []string{"x"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "a"}, {Kind: kindArgument, Key: "b"}}}
 	type ab struct {
 		A string `agentio:"a"`
 		B string `agentio:"b"`
 	}
 	argvErr(t, two, ab{B: "2"}, "give a before b")
-	single := &CommandSpec{Path: []string{"x"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "mode", Flag: "--mode"}}}
+	single := &commandSpec{Path: []string{"x"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "mode", Flag: "--mode"}}}
 	type many struct {
 		Mode []string `agentio:"mode"`
 	}

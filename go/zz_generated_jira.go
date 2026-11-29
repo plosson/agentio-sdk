@@ -12,7 +12,7 @@ type JiraProjectsParams struct {
 	Limit string `agentio:"limit"`
 }
 
-var specJiraProjects = &CommandSpec{Path: []string{"jira", "projects"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specJiraProjects = &commandSpec{Path: []string{"jira", "projects"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // JiraSearchParams are the parameters of `agentio jira search`.
 type JiraSearchParams struct {
@@ -34,7 +34,7 @@ type JiraSearchParams struct {
 	Fields string `agentio:"fields"`
 }
 
-var specJiraSearch = &CommandSpec{Path: []string{"jira", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "jql", Flag: "--jql"}, {Kind: Value, Key: "project", Flag: "--project"}, {Kind: Value, Key: "status", Flag: "--status"}, {Kind: Value, Key: "assignee", Flag: "--assignee"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "pageToken", Flag: "--page-token"}, {Kind: Value, Key: "fields", Flag: "--fields"}}}
+var specJiraSearch = &commandSpec{Path: []string{"jira", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "jql", Flag: "--jql"}, {Kind: kindValue, Key: "project", Flag: "--project"}, {Kind: kindValue, Key: "status", Flag: "--status"}, {Kind: kindValue, Key: "assignee", Flag: "--assignee"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "pageToken", Flag: "--page-token"}, {Kind: kindValue, Key: "fields", Flag: "--fields"}}}
 
 // JiraGetParams are the parameters of `agentio jira get`.
 type JiraGetParams struct {
@@ -50,7 +50,7 @@ type JiraGetParams struct {
 	IssueKey string `agentio:"issueKey"`
 }
 
-var specJiraGet = &CommandSpec{Path: []string{"jira", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "fields", Flag: "--fields"}, {Kind: Switch, Key: "comments", On: "--comments"}, {Kind: Switch, Key: "changelog", On: "--changelog"}, {Kind: Argument, Key: "issueKey", Required: true}}}
+var specJiraGet = &commandSpec{Path: []string{"jira", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "fields", Flag: "--fields"}, {Kind: kindSwitch, Key: "comments", On: "--comments"}, {Kind: kindSwitch, Key: "changelog", On: "--changelog"}, {Kind: kindArgument, Key: "issueKey", Required: true}}}
 
 // JiraUsersSearchParams are the parameters of `agentio jira users search`.
 type JiraUsersSearchParams struct {
@@ -62,7 +62,7 @@ type JiraUsersSearchParams struct {
 	Query string `agentio:"query"`
 }
 
-var specJiraUsersSearch = &CommandSpec{Path: []string{"jira", "users", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Argument, Key: "query", Required: true}}}
+var specJiraUsersSearch = &commandSpec{Path: []string{"jira", "users", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindArgument, Key: "query", Required: true}}}
 
 // JiraUsersGetParams are the parameters of `agentio jira users get`.
 type JiraUsersGetParams struct {
@@ -72,7 +72,7 @@ type JiraUsersGetParams struct {
 	AccountId string `agentio:"accountId"`
 }
 
-var specJiraUsersGet = &CommandSpec{Path: []string{"jira", "users", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "accountId", Required: true}}}
+var specJiraUsersGet = &commandSpec{Path: []string{"jira", "users", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "accountId", Required: true}}}
 
 // JiraCommentParams are the parameters of `agentio jira comment`.
 type JiraCommentParams struct {
@@ -84,7 +84,7 @@ type JiraCommentParams struct {
 	Body string `agentio:"body"`
 }
 
-var specJiraComment = &CommandSpec{Path: []string{"jira", "comment"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "issueKey", Required: true}, {Kind: Argument, Key: "body"}}}
+var specJiraComment = &commandSpec{Path: []string{"jira", "comment"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "issueKey", Required: true}, {Kind: kindArgument, Key: "body"}}}
 
 // JiraTransitionsParams are the parameters of `agentio jira transitions`.
 type JiraTransitionsParams struct {
@@ -94,7 +94,7 @@ type JiraTransitionsParams struct {
 	IssueKey string `agentio:"issueKey"`
 }
 
-var specJiraTransitions = &CommandSpec{Path: []string{"jira", "transitions"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "issueKey", Required: true}}}
+var specJiraTransitions = &commandSpec{Path: []string{"jira", "transitions"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "issueKey", Required: true}}}
 
 // JiraTransitionParams are the parameters of `agentio jira transition`.
 type JiraTransitionParams struct {
@@ -106,7 +106,7 @@ type JiraTransitionParams struct {
 	TransitionId string `agentio:"transitionId"`
 }
 
-var specJiraTransition = &CommandSpec{Path: []string{"jira", "transition"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "issueKey", Required: true}, {Kind: Argument, Key: "transitionId", Required: true}}}
+var specJiraTransition = &commandSpec{Path: []string{"jira", "transition"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "issueKey", Required: true}, {Kind: kindArgument, Key: "transitionId", Required: true}}}
 
 // JiraProfileListParams are the parameters of `agentio jira profile list`.
 type JiraProfileListParams struct {
@@ -114,7 +114,7 @@ type JiraProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specJiraProfileList = &CommandSpec{Path: []string{"jira", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specJiraProfileList = &commandSpec{Path: []string{"jira", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // JiraProfileUpdateParams are the parameters of `agentio jira profile update`.
 type JiraProfileUpdateParams struct {
@@ -124,7 +124,7 @@ type JiraProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specJiraProfileUpdate = &CommandSpec{Path: []string{"jira", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specJiraProfileUpdate = &commandSpec{Path: []string{"jira", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // JiraProfileRenameParams are the parameters of `agentio jira profile rename`.
 type JiraProfileRenameParams struct {
@@ -134,7 +134,7 @@ type JiraProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specJiraProfileRename = &CommandSpec{Path: []string{"jira", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specJiraProfileRename = &commandSpec{Path: []string{"jira", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // JiraProfileRemoveParams are the parameters of `agentio jira profile remove`.
 type JiraProfileRemoveParams struct {
@@ -142,7 +142,7 @@ type JiraProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specJiraProfileRemove = &CommandSpec{Path: []string{"jira", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specJiraProfileRemove = &commandSpec{Path: []string{"jira", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // JiraProfileAddParams are the parameters of `agentio jira profile add`.
 type JiraProfileAddParams struct {
@@ -152,7 +152,7 @@ type JiraProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specJiraProfileAdd = &CommandSpec{Path: []string{"jira", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specJiraProfileAdd = &commandSpec{Path: []string{"jira", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // JiraService holds `agentio jira`.
 type JiraService struct {

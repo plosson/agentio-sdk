@@ -14,7 +14,7 @@ type RssArticlesParams struct {
 	Url string `agentio:"url"`
 }
 
-var specRssArticles = &CommandSpec{Path: []string{"rss", "articles"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Argument, Key: "url", Required: true}}}
+var specRssArticles = &commandSpec{Path: []string{"rss", "articles"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindArgument, Key: "url", Required: true}}}
 
 // RssGetParams are the parameters of `agentio rss get`.
 type RssGetParams struct {
@@ -24,7 +24,7 @@ type RssGetParams struct {
 	ArticleId string `agentio:"articleId"`
 }
 
-var specRssGet = &CommandSpec{Path: []string{"rss", "get"}, Output: "text", Params: []ParamSpec{{Kind: Argument, Key: "url", Required: true}, {Kind: Argument, Key: "articleId", Required: true}}}
+var specRssGet = &commandSpec{Path: []string{"rss", "get"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "url", Required: true}, {Kind: kindArgument, Key: "articleId", Required: true}}}
 
 // RssInfoParams are the parameters of `agentio rss info`.
 type RssInfoParams struct {
@@ -32,7 +32,7 @@ type RssInfoParams struct {
 	Url string `agentio:"url"`
 }
 
-var specRssInfo = &CommandSpec{Path: []string{"rss", "info"}, Output: "text", Params: []ParamSpec{{Kind: Argument, Key: "url", Required: true}}}
+var specRssInfo = &commandSpec{Path: []string{"rss", "info"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "url", Required: true}}}
 
 // RssService holds `agentio rss`.
 type RssService struct {

@@ -16,7 +16,7 @@ type GdocsGetParams struct {
 	DocIdOrUrl string `agentio:"docIdOrUrl"`
 }
 
-var specGdocsGet = &CommandSpec{Path: []string{"gdocs", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Argument, Key: "docIdOrUrl", Required: true}}}
+var specGdocsGet = &commandSpec{Path: []string{"gdocs", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
 
 // GdocsCreateParams are the parameters of `agentio gdocs create`.
 type GdocsCreateParams struct {
@@ -30,7 +30,7 @@ type GdocsCreateParams struct {
 	Folder string `agentio:"folder"`
 }
 
-var specGdocsCreate = &CommandSpec{Path: []string{"gdocs", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title", Required: true}, {Kind: Value, Key: "content", Flag: "--content"}, {Kind: Value, Key: "folder", Flag: "--folder"}}}
+var specGdocsCreate = &commandSpec{Path: []string{"gdocs", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title", Required: true}, {Kind: kindValue, Key: "content", Flag: "--content"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}}}
 
 // GdocsUpdateParams are the parameters of `agentio gdocs update`.
 type GdocsUpdateParams struct {
@@ -48,7 +48,7 @@ type GdocsUpdateParams struct {
 	DocIdOrUrl string `agentio:"docIdOrUrl"`
 }
 
-var specGdocsUpdate = &CommandSpec{Path: []string{"gdocs", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "content", Flag: "--content"}, {Kind: Value, Key: "file", Flag: "--file"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "docIdOrUrl", Required: true}}}
+var specGdocsUpdate = &commandSpec{Path: []string{"gdocs", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "content", Flag: "--content"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
 
 // GdocsListParams are the parameters of `agentio gdocs list`.
 type GdocsListParams struct {
@@ -60,7 +60,7 @@ type GdocsListParams struct {
 	Query string `agentio:"query"`
 }
 
-var specGdocsList = &CommandSpec{Path: []string{"gdocs", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "query", Flag: "--query"}}}
+var specGdocsList = &commandSpec{Path: []string{"gdocs", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "query", Flag: "--query"}}}
 
 // GdocsStructureParams are the parameters of `agentio gdocs structure`.
 type GdocsStructureParams struct {
@@ -74,7 +74,7 @@ type GdocsStructureParams struct {
 	DocIdOrUrl string `agentio:"docIdOrUrl"`
 }
 
-var specGdocsStructure = &CommandSpec{Path: []string{"gdocs", "structure"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "tab", Flag: "--tab"}, {Kind: Switch, Key: "allTabs", On: "--all-tabs"}, {Kind: Argument, Key: "docIdOrUrl", Required: true}}}
+var specGdocsStructure = &commandSpec{Path: []string{"gdocs", "structure"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "tab", Flag: "--tab"}, {Kind: kindSwitch, Key: "allTabs", On: "--all-tabs"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
 
 // GdocsTabsParams are the parameters of `agentio gdocs tabs`.
 type GdocsTabsParams struct {
@@ -84,7 +84,7 @@ type GdocsTabsParams struct {
 	DocIdOrUrl string `agentio:"docIdOrUrl"`
 }
 
-var specGdocsTabs = &CommandSpec{Path: []string{"gdocs", "tabs"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "docIdOrUrl", Required: true}}}
+var specGdocsTabs = &commandSpec{Path: []string{"gdocs", "tabs"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
 
 // GdocsBatchParams are the parameters of `agentio gdocs batch`.
 type GdocsBatchParams struct {
@@ -98,7 +98,7 @@ type GdocsBatchParams struct {
 	DocIdOrUrl string `agentio:"docIdOrUrl"`
 }
 
-var specGdocsBatch = &CommandSpec{Path: []string{"gdocs", "batch"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "requestsJson", Flag: "--requests-json"}, {Kind: Value, Key: "file", Flag: "--file"}, {Kind: Argument, Key: "docIdOrUrl", Required: true}}}
+var specGdocsBatch = &commandSpec{Path: []string{"gdocs", "batch"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "requestsJson", Flag: "--requests-json"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
 
 // GdocsProfileListParams are the parameters of `agentio gdocs profile list`.
 type GdocsProfileListParams struct {
@@ -106,7 +106,7 @@ type GdocsProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGdocsProfileList = &CommandSpec{Path: []string{"gdocs", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGdocsProfileList = &commandSpec{Path: []string{"gdocs", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GdocsProfileUpdateParams are the parameters of `agentio gdocs profile update`.
 type GdocsProfileUpdateParams struct {
@@ -116,7 +116,7 @@ type GdocsProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGdocsProfileUpdate = &CommandSpec{Path: []string{"gdocs", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGdocsProfileUpdate = &commandSpec{Path: []string{"gdocs", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GdocsProfileRenameParams are the parameters of `agentio gdocs profile rename`.
 type GdocsProfileRenameParams struct {
@@ -126,7 +126,7 @@ type GdocsProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGdocsProfileRename = &CommandSpec{Path: []string{"gdocs", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGdocsProfileRename = &commandSpec{Path: []string{"gdocs", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GdocsProfileRemoveParams are the parameters of `agentio gdocs profile remove`.
 type GdocsProfileRemoveParams struct {
@@ -134,7 +134,7 @@ type GdocsProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGdocsProfileRemove = &CommandSpec{Path: []string{"gdocs", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGdocsProfileRemove = &commandSpec{Path: []string{"gdocs", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GdocsProfileAddParams are the parameters of `agentio gdocs profile add`.
 type GdocsProfileAddParams struct {
@@ -144,7 +144,7 @@ type GdocsProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGdocsProfileAdd = &CommandSpec{Path: []string{"gdocs", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGdocsProfileAdd = &commandSpec{Path: []string{"gdocs", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GdocsService holds `agentio gdocs`.
 type GdocsService struct {

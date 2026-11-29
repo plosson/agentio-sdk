@@ -14,7 +14,7 @@ type GsheetsListParams struct {
 	Query string `agentio:"query"`
 }
 
-var specGsheetsList = &CommandSpec{Path: []string{"gsheets", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "query", Flag: "--query"}}}
+var specGsheetsList = &commandSpec{Path: []string{"gsheets", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "query", Flag: "--query"}}}
 
 // GsheetsGetParams are the parameters of `agentio gsheets get`.
 type GsheetsGetParams struct {
@@ -30,7 +30,7 @@ type GsheetsGetParams struct {
 	Range string `agentio:"range"`
 }
 
-var specGsheetsGet = &CommandSpec{Path: []string{"gsheets", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "dimension", Flag: "--dimension"}, {Kind: Value, Key: "render", Flag: "--render"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "range", Required: true}}}
+var specGsheetsGet = &commandSpec{Path: []string{"gsheets", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "dimension", Flag: "--dimension"}, {Kind: kindValue, Key: "render", Flag: "--render"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "range", Required: true}}}
 
 // GsheetsUpdateParams are the parameters of `agentio gsheets update`.
 type GsheetsUpdateParams struct {
@@ -48,7 +48,7 @@ type GsheetsUpdateParams struct {
 	Values []string `agentio:"values"`
 }
 
-var specGsheetsUpdate = &CommandSpec{Path: []string{"gsheets", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "valuesJson", Flag: "--values-json"}, {Kind: Value, Key: "input", Flag: "--input"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "range", Required: true}, {Kind: Argument, Key: "values", Variadic: true}}}
+var specGsheetsUpdate = &commandSpec{Path: []string{"gsheets", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "valuesJson", Flag: "--values-json"}, {Kind: kindValue, Key: "input", Flag: "--input"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "range", Required: true}, {Kind: kindArgument, Key: "values", Variadic: true}}}
 
 // GsheetsAppendParams are the parameters of `agentio gsheets append`.
 type GsheetsAppendParams struct {
@@ -68,7 +68,7 @@ type GsheetsAppendParams struct {
 	Values []string `agentio:"values"`
 }
 
-var specGsheetsAppend = &CommandSpec{Path: []string{"gsheets", "append"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "valuesJson", Flag: "--values-json"}, {Kind: Value, Key: "input", Flag: "--input"}, {Kind: Value, Key: "insert", Flag: "--insert"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "range", Required: true}, {Kind: Argument, Key: "values", Variadic: true}}}
+var specGsheetsAppend = &commandSpec{Path: []string{"gsheets", "append"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "valuesJson", Flag: "--values-json"}, {Kind: kindValue, Key: "input", Flag: "--input"}, {Kind: kindValue, Key: "insert", Flag: "--insert"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "range", Required: true}, {Kind: kindArgument, Key: "values", Variadic: true}}}
 
 // GsheetsClearParams are the parameters of `agentio gsheets clear`.
 type GsheetsClearParams struct {
@@ -80,7 +80,7 @@ type GsheetsClearParams struct {
 	Range string `agentio:"range"`
 }
 
-var specGsheetsClear = &CommandSpec{Path: []string{"gsheets", "clear"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "range", Required: true}}}
+var specGsheetsClear = &commandSpec{Path: []string{"gsheets", "clear"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "range", Required: true}}}
 
 // GsheetsFormatParams are the parameters of `agentio gsheets format`.
 type GsheetsFormatParams struct {
@@ -122,7 +122,7 @@ type GsheetsFormatParams struct {
 	Range string `agentio:"range"`
 }
 
-var specGsheetsFormat = &CommandSpec{Path: []string{"gsheets", "format"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "fontSize", Flag: "--font-size"}, {Kind: Value, Key: "fontFamily", Flag: "--font-family"}, {Kind: Value, Key: "textColor", Flag: "--text-color"}, {Kind: Value, Key: "background", Flag: "--background"}, {Kind: Value, Key: "align", Flag: "--align"}, {Kind: Value, Key: "valign", Flag: "--valign"}, {Kind: Value, Key: "wrap", Flag: "--wrap"}, {Kind: Value, Key: "numberFormat", Flag: "--number-format"}, {Kind: Value, Key: "border", Flag: "--border"}, {Kind: Value, Key: "raw", Flag: "--raw"}, {Kind: Switch, Key: "bold", On: "--bold"}, {Kind: Switch, Key: "italic", On: "--italic"}, {Kind: Switch, Key: "underline", On: "--underline"}, {Kind: Switch, Key: "merge", On: "--merge"}, {Kind: Switch, Key: "clearFormat", On: "--clear-format"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "range", Required: true}}}
+var specGsheetsFormat = &commandSpec{Path: []string{"gsheets", "format"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "fontFamily", Flag: "--font-family"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "background", Flag: "--background"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "wrap", Flag: "--wrap"}, {Kind: kindValue, Key: "numberFormat", Flag: "--number-format"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "raw", Flag: "--raw"}, {Kind: kindSwitch, Key: "bold", On: "--bold"}, {Kind: kindSwitch, Key: "italic", On: "--italic"}, {Kind: kindSwitch, Key: "underline", On: "--underline"}, {Kind: kindSwitch, Key: "merge", On: "--merge"}, {Kind: kindSwitch, Key: "clearFormat", On: "--clear-format"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "range", Required: true}}}
 
 // GsheetsResizeParams are the parameters of `agentio gsheets resize`.
 type GsheetsResizeParams struct {
@@ -138,7 +138,7 @@ type GsheetsResizeParams struct {
 	Range string `agentio:"range"`
 }
 
-var specGsheetsResize = &CommandSpec{Path: []string{"gsheets", "resize"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "size", Flag: "--size"}, {Kind: Switch, Key: "auto", On: "--auto"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "range", Required: true}}}
+var specGsheetsResize = &commandSpec{Path: []string{"gsheets", "resize"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "size", Flag: "--size"}, {Kind: kindSwitch, Key: "auto", On: "--auto"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "range", Required: true}}}
 
 // GsheetsBatchParams are the parameters of `agentio gsheets batch`.
 type GsheetsBatchParams struct {
@@ -152,7 +152,7 @@ type GsheetsBatchParams struct {
 	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
 }
 
-var specGsheetsBatch = &CommandSpec{Path: []string{"gsheets", "batch"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "requestsJson", Flag: "--requests-json"}, {Kind: Value, Key: "file", Flag: "--file"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}}}
+var specGsheetsBatch = &commandSpec{Path: []string{"gsheets", "batch"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "requestsJson", Flag: "--requests-json"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}}}
 
 // GsheetsMetadataParams are the parameters of `agentio gsheets metadata`.
 type GsheetsMetadataParams struct {
@@ -162,7 +162,7 @@ type GsheetsMetadataParams struct {
 	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
 }
 
-var specGsheetsMetadata = &CommandSpec{Path: []string{"gsheets", "metadata"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}}}
+var specGsheetsMetadata = &commandSpec{Path: []string{"gsheets", "metadata"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}}}
 
 // GsheetsCreateParams are the parameters of `agentio gsheets create`.
 type GsheetsCreateParams struct {
@@ -174,7 +174,7 @@ type GsheetsCreateParams struct {
 	Title string `agentio:"title"`
 }
 
-var specGsheetsCreate = &CommandSpec{Path: []string{"gsheets", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "sheets", Flag: "--sheets"}, {Kind: Argument, Key: "title", Required: true}}}
+var specGsheetsCreate = &commandSpec{Path: []string{"gsheets", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "sheets", Flag: "--sheets"}, {Kind: kindArgument, Key: "title", Required: true}}}
 
 // GsheetsCopyParams are the parameters of `agentio gsheets copy`.
 type GsheetsCopyParams struct {
@@ -188,7 +188,7 @@ type GsheetsCopyParams struct {
 	Title string `agentio:"title"`
 }
 
-var specGsheetsCopy = &CommandSpec{Path: []string{"gsheets", "copy"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: Argument, Key: "title", Required: true}}}
+var specGsheetsCopy = &commandSpec{Path: []string{"gsheets", "copy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}, {Kind: kindArgument, Key: "title", Required: true}}}
 
 // GsheetsExportParams are the parameters of `agentio gsheets export`.
 type GsheetsExportParams struct {
@@ -202,7 +202,7 @@ type GsheetsExportParams struct {
 	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
 }
 
-var specGsheetsExport = &CommandSpec{Path: []string{"gsheets", "export"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "output", Flag: "--output", Required: true}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "spreadsheetIdOrUrl", Required: true}}}
+var specGsheetsExport = &commandSpec{Path: []string{"gsheets", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}}}
 
 // GsheetsProfileListParams are the parameters of `agentio gsheets profile list`.
 type GsheetsProfileListParams struct {
@@ -210,7 +210,7 @@ type GsheetsProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGsheetsProfileList = &CommandSpec{Path: []string{"gsheets", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGsheetsProfileList = &commandSpec{Path: []string{"gsheets", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GsheetsProfileUpdateParams are the parameters of `agentio gsheets profile update`.
 type GsheetsProfileUpdateParams struct {
@@ -220,7 +220,7 @@ type GsheetsProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGsheetsProfileUpdate = &CommandSpec{Path: []string{"gsheets", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGsheetsProfileUpdate = &commandSpec{Path: []string{"gsheets", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GsheetsProfileRenameParams are the parameters of `agentio gsheets profile rename`.
 type GsheetsProfileRenameParams struct {
@@ -230,7 +230,7 @@ type GsheetsProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGsheetsProfileRename = &CommandSpec{Path: []string{"gsheets", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGsheetsProfileRename = &commandSpec{Path: []string{"gsheets", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GsheetsProfileRemoveParams are the parameters of `agentio gsheets profile remove`.
 type GsheetsProfileRemoveParams struct {
@@ -238,7 +238,7 @@ type GsheetsProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGsheetsProfileRemove = &CommandSpec{Path: []string{"gsheets", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGsheetsProfileRemove = &commandSpec{Path: []string{"gsheets", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GsheetsProfileAddParams are the parameters of `agentio gsheets profile add`.
 type GsheetsProfileAddParams struct {
@@ -248,7 +248,7 @@ type GsheetsProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGsheetsProfileAdd = &CommandSpec{Path: []string{"gsheets", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGsheetsProfileAdd = &commandSpec{Path: []string{"gsheets", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GsheetsService holds `agentio gsheets`.
 type GsheetsService struct {

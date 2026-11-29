@@ -139,7 +139,7 @@ func (h *EventHandle) publish(e Event) {
 	h.mu.Unlock()
 }
 
-func (r *runner) events(ctx context.Context, spec *CommandSpec, params any, opts []CallOption) (*EventHandle, error) {
+func (r *runner) events(ctx context.Context, spec *commandSpec, params any, opts []CallOption) (*EventHandle, error) {
 	argv, err := r.prepare(spec, params)
 	if err != nil {
 		return nil, err
@@ -185,8 +185,8 @@ func set(names []string) map[string]bool {
 	return m
 }
 
-func (h *EventHandle) follow(ctx context.Context, spec *CommandSpec, cmd *exec.Cmd, stdout io.Reader, stderr *bytes.Buffer) {
-	var events EventsSpec
+func (h *EventHandle) follow(ctx context.Context, spec *commandSpec, cmd *exec.Cmd, stdout io.Reader, stderr *bytes.Buffer) {
+	var events eventsSpec
 	if spec.Events != nil {
 		events = *spec.Events
 	}

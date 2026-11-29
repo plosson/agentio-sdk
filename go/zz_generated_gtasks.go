@@ -12,7 +12,7 @@ type GtasksListsListParams struct {
 	Limit string `agentio:"limit"`
 }
 
-var specGtasksListsList = &CommandSpec{Path: []string{"gtasks", "lists", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specGtasksListsList = &commandSpec{Path: []string{"gtasks", "lists", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // GtasksListsCreateParams are the parameters of `agentio gtasks lists create`.
 type GtasksListsCreateParams struct {
@@ -20,7 +20,7 @@ type GtasksListsCreateParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksListsCreate = &CommandSpec{Path: []string{"gtasks", "lists", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksListsCreate = &commandSpec{Path: []string{"gtasks", "lists", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksListsDeleteParams are the parameters of `agentio gtasks lists delete`.
 type GtasksListsDeleteParams struct {
@@ -28,7 +28,7 @@ type GtasksListsDeleteParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksListsDelete = &CommandSpec{Path: []string{"gtasks", "lists", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksListsDelete = &commandSpec{Path: []string{"gtasks", "lists", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksListParams are the parameters of `agentio gtasks list`.
 type GtasksListParams struct {
@@ -46,7 +46,7 @@ type GtasksListParams struct {
 	ShowHidden *bool `agentio:"showHidden"`
 }
 
-var specGtasksList = &CommandSpec{Path: []string{"gtasks", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "dueMin", Flag: "--due-min"}, {Kind: Value, Key: "dueMax", Flag: "--due-max"}, {Kind: Switch, Key: "showCompleted", On: "--show-completed", Off: "--no-show-completed"}, {Kind: Switch, Key: "showHidden", On: "--show-hidden"}}}
+var specGtasksList = &commandSpec{Path: []string{"gtasks", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "dueMin", Flag: "--due-min"}, {Kind: kindValue, Key: "dueMax", Flag: "--due-max"}, {Kind: kindSwitch, Key: "showCompleted", On: "--show-completed", Off: "--no-show-completed"}, {Kind: kindSwitch, Key: "showHidden", On: "--show-hidden"}}}
 
 // GtasksGetParams are the parameters of `agentio gtasks get`.
 type GtasksGetParams struct {
@@ -54,7 +54,7 @@ type GtasksGetParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksGet = &CommandSpec{Path: []string{"gtasks", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksGet = &commandSpec{Path: []string{"gtasks", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksAddParams are the parameters of `agentio gtasks add`.
 type GtasksAddParams struct {
@@ -72,7 +72,7 @@ type GtasksAddParams struct {
 	Previous string `agentio:"previous"`
 }
 
-var specGtasksAdd = &CommandSpec{Path: []string{"gtasks", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title", Required: true}, {Kind: Value, Key: "notes", Flag: "--notes"}, {Kind: Value, Key: "due", Flag: "--due"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "previous", Flag: "--previous"}}}
+var specGtasksAdd = &commandSpec{Path: []string{"gtasks", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title", Required: true}, {Kind: kindValue, Key: "notes", Flag: "--notes"}, {Kind: kindValue, Key: "due", Flag: "--due"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "previous", Flag: "--previous"}}}
 
 // GtasksUpdateParams are the parameters of `agentio gtasks update`.
 type GtasksUpdateParams struct {
@@ -88,7 +88,7 @@ type GtasksUpdateParams struct {
 	Status string `agentio:"status"`
 }
 
-var specGtasksUpdate = &CommandSpec{Path: []string{"gtasks", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "notes", Flag: "--notes"}, {Kind: Value, Key: "due", Flag: "--due"}, {Kind: Value, Key: "status", Flag: "--status"}}}
+var specGtasksUpdate = &commandSpec{Path: []string{"gtasks", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "notes", Flag: "--notes"}, {Kind: kindValue, Key: "due", Flag: "--due"}, {Kind: kindValue, Key: "status", Flag: "--status"}}}
 
 // GtasksDoneParams are the parameters of `agentio gtasks done`.
 type GtasksDoneParams struct {
@@ -96,7 +96,7 @@ type GtasksDoneParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksDone = &CommandSpec{Path: []string{"gtasks", "done"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksDone = &commandSpec{Path: []string{"gtasks", "done"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksUndoParams are the parameters of `agentio gtasks undo`.
 type GtasksUndoParams struct {
@@ -104,7 +104,7 @@ type GtasksUndoParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksUndo = &CommandSpec{Path: []string{"gtasks", "undo"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksUndo = &commandSpec{Path: []string{"gtasks", "undo"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksDeleteParams are the parameters of `agentio gtasks delete`.
 type GtasksDeleteParams struct {
@@ -112,7 +112,7 @@ type GtasksDeleteParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksDelete = &CommandSpec{Path: []string{"gtasks", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksDelete = &commandSpec{Path: []string{"gtasks", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksClearParams are the parameters of `agentio gtasks clear`.
 type GtasksClearParams struct {
@@ -120,7 +120,7 @@ type GtasksClearParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksClear = &CommandSpec{Path: []string{"gtasks", "clear"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGtasksClear = &commandSpec{Path: []string{"gtasks", "clear"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GtasksMoveParams are the parameters of `agentio gtasks move`.
 type GtasksMoveParams struct {
@@ -132,7 +132,7 @@ type GtasksMoveParams struct {
 	Previous string `agentio:"previous"`
 }
 
-var specGtasksMove = &CommandSpec{Path: []string{"gtasks", "move"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "previous", Flag: "--previous"}}}
+var specGtasksMove = &commandSpec{Path: []string{"gtasks", "move"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "previous", Flag: "--previous"}}}
 
 // GtasksProfileListParams are the parameters of `agentio gtasks profile list`.
 type GtasksProfileListParams struct {
@@ -140,7 +140,7 @@ type GtasksProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGtasksProfileList = &CommandSpec{Path: []string{"gtasks", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGtasksProfileList = &commandSpec{Path: []string{"gtasks", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GtasksProfileUpdateParams are the parameters of `agentio gtasks profile update`.
 type GtasksProfileUpdateParams struct {
@@ -150,7 +150,7 @@ type GtasksProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGtasksProfileUpdate = &CommandSpec{Path: []string{"gtasks", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGtasksProfileUpdate = &commandSpec{Path: []string{"gtasks", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GtasksProfileRenameParams are the parameters of `agentio gtasks profile rename`.
 type GtasksProfileRenameParams struct {
@@ -160,7 +160,7 @@ type GtasksProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGtasksProfileRename = &CommandSpec{Path: []string{"gtasks", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGtasksProfileRename = &commandSpec{Path: []string{"gtasks", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GtasksProfileRemoveParams are the parameters of `agentio gtasks profile remove`.
 type GtasksProfileRemoveParams struct {
@@ -168,7 +168,7 @@ type GtasksProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGtasksProfileRemove = &CommandSpec{Path: []string{"gtasks", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGtasksProfileRemove = &commandSpec{Path: []string{"gtasks", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GtasksProfileAddParams are the parameters of `agentio gtasks profile add`.
 type GtasksProfileAddParams struct {
@@ -178,7 +178,7 @@ type GtasksProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGtasksProfileAdd = &CommandSpec{Path: []string{"gtasks", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGtasksProfileAdd = &commandSpec{Path: []string{"gtasks", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GtasksService holds `agentio gtasks`.
 type GtasksService struct {

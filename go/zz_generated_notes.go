@@ -10,7 +10,7 @@ type NotesFoldersParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specNotesFolders = &CommandSpec{Path: []string{"notes", "folders"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specNotesFolders = &commandSpec{Path: []string{"notes", "folders"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // NotesListParams are the parameters of `agentio notes list`.
 type NotesListParams struct {
@@ -22,7 +22,7 @@ type NotesListParams struct {
 	Limit string `agentio:"limit"`
 }
 
-var specNotesList = &CommandSpec{Path: []string{"notes", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specNotesList = &commandSpec{Path: []string{"notes", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // NotesSearchParams are the parameters of `agentio notes search`.
 type NotesSearchParams struct {
@@ -36,7 +36,7 @@ type NotesSearchParams struct {
 	Query string `agentio:"query"`
 }
 
-var specNotesSearch = &CommandSpec{Path: []string{"notes", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Argument, Key: "query", Required: true}}}
+var specNotesSearch = &commandSpec{Path: []string{"notes", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindArgument, Key: "query", Required: true}}}
 
 // NotesGetParams are the parameters of `agentio notes get`.
 type NotesGetParams struct {
@@ -48,7 +48,7 @@ type NotesGetParams struct {
 	Id string `agentio:"id"`
 }
 
-var specNotesGet = &CommandSpec{Path: []string{"notes", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "id", Required: true}}}
+var specNotesGet = &commandSpec{Path: []string{"notes", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // NotesCreateParams are the parameters of `agentio notes create`.
 type NotesCreateParams struct {
@@ -66,7 +66,7 @@ type NotesCreateParams struct {
 	Folder string `agentio:"folder"`
 }
 
-var specNotesCreate = &CommandSpec{Path: []string{"notes", "create"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title", Required: true}, {Kind: Value, Key: "body", Flag: "--body"}, {Kind: Value, Key: "file", Flag: "--file"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Value, Key: "folder", Flag: "--folder"}}}
+var specNotesCreate = &commandSpec{Path: []string{"notes", "create"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title", Required: true}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}}}
 
 // NotesUpdateParams are the parameters of `agentio notes update`.
 type NotesUpdateParams struct {
@@ -86,7 +86,7 @@ type NotesUpdateParams struct {
 	Id string `agentio:"id"`
 }
 
-var specNotesUpdate = &CommandSpec{Path: []string{"notes", "update"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "body", Flag: "--body"}, {Kind: Value, Key: "file", Flag: "--file"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Argument, Key: "id", Required: true}}}
+var specNotesUpdate = &commandSpec{Path: []string{"notes", "update"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // NotesDeleteParams are the parameters of `agentio notes delete`.
 type NotesDeleteParams struct {
@@ -96,7 +96,7 @@ type NotesDeleteParams struct {
 	Id string `agentio:"id"`
 }
 
-var specNotesDelete = &CommandSpec{Path: []string{"notes", "delete"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}}}
+var specNotesDelete = &commandSpec{Path: []string{"notes", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // NotesProfileListParams are the parameters of `agentio notes profile list`.
 type NotesProfileListParams struct {
@@ -104,7 +104,7 @@ type NotesProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specNotesProfileList = &CommandSpec{Path: []string{"notes", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specNotesProfileList = &commandSpec{Path: []string{"notes", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // NotesProfileUpdateParams are the parameters of `agentio notes profile update`.
 type NotesProfileUpdateParams struct {
@@ -114,7 +114,7 @@ type NotesProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specNotesProfileUpdate = &CommandSpec{Path: []string{"notes", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specNotesProfileUpdate = &commandSpec{Path: []string{"notes", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // NotesProfileRenameParams are the parameters of `agentio notes profile rename`.
 type NotesProfileRenameParams struct {
@@ -124,7 +124,7 @@ type NotesProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specNotesProfileRename = &CommandSpec{Path: []string{"notes", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specNotesProfileRename = &commandSpec{Path: []string{"notes", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // NotesProfileRemoveParams are the parameters of `agentio notes profile remove`.
 type NotesProfileRemoveParams struct {
@@ -132,7 +132,7 @@ type NotesProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specNotesProfileRemove = &CommandSpec{Path: []string{"notes", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specNotesProfileRemove = &commandSpec{Path: []string{"notes", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // NotesProfileAddParams are the parameters of `agentio notes profile add`.
 type NotesProfileAddParams struct {
@@ -146,7 +146,7 @@ type NotesProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specNotesProfileAdd = &CommandSpec{Path: []string{"notes", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "url", Flag: "--url"}, {Kind: Value, Key: "apiKey", Flag: "--api-key"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specNotesProfileAdd = &commandSpec{Path: []string{"notes", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "url", Flag: "--url"}, {Kind: kindValue, Key: "apiKey", Flag: "--api-key"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // NotesService holds `agentio notes`.
 type NotesService struct {

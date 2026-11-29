@@ -18,7 +18,7 @@ type JevYesnoParams struct {
 	Question string `agentio:"question"`
 }
 
-var specJevYesno = &CommandSpec{Path: []string{"jev", "yesno"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "threshold", Flag: "--threshold"}, {Kind: Value, Key: "state", Flag: "--state"}, {Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "question", Required: true}}}
+var specJevYesno = &commandSpec{Path: []string{"jev", "yesno"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "threshold", Flag: "--threshold"}, {Kind: kindValue, Key: "state", Flag: "--state"}, {Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "question", Required: true}}}
 
 // JevChoiceParams are the parameters of `agentio jev choice`.
 type JevChoiceParams struct {
@@ -34,7 +34,7 @@ type JevChoiceParams struct {
 	Question string `agentio:"question"`
 }
 
-var specJevChoice = &CommandSpec{Path: []string{"jev", "choice"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "option", Flag: "--option", Variadic: true}, {Kind: Value, Key: "state", Flag: "--state"}, {Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "question", Required: true}}}
+var specJevChoice = &commandSpec{Path: []string{"jev", "choice"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "option", Flag: "--option", Variadic: true}, {Kind: kindValue, Key: "state", Flag: "--state"}, {Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "question", Required: true}}}
 
 // JevScoreParams are the parameters of `agentio jev score`.
 type JevScoreParams struct {
@@ -50,7 +50,7 @@ type JevScoreParams struct {
 	Question string `agentio:"question"`
 }
 
-var specJevScore = &CommandSpec{Path: []string{"jev", "score"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "level", Flag: "--level", Variadic: true}, {Kind: Value, Key: "state", Flag: "--state"}, {Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "question", Required: true}}}
+var specJevScore = &commandSpec{Path: []string{"jev", "score"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "level", Flag: "--level", Variadic: true}, {Kind: kindValue, Key: "state", Flag: "--state"}, {Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "question", Required: true}}}
 
 // JevProfileListParams are the parameters of `agentio jev profile list`.
 type JevProfileListParams struct {
@@ -58,7 +58,7 @@ type JevProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specJevProfileList = &CommandSpec{Path: []string{"jev", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specJevProfileList = &commandSpec{Path: []string{"jev", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // JevProfileUpdateParams are the parameters of `agentio jev profile update`.
 type JevProfileUpdateParams struct {
@@ -68,7 +68,7 @@ type JevProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specJevProfileUpdate = &CommandSpec{Path: []string{"jev", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specJevProfileUpdate = &commandSpec{Path: []string{"jev", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // JevProfileRenameParams are the parameters of `agentio jev profile rename`.
 type JevProfileRenameParams struct {
@@ -78,7 +78,7 @@ type JevProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specJevProfileRename = &CommandSpec{Path: []string{"jev", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specJevProfileRename = &commandSpec{Path: []string{"jev", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // JevProfileRemoveParams are the parameters of `agentio jev profile remove`.
 type JevProfileRemoveParams struct {
@@ -86,7 +86,7 @@ type JevProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specJevProfileRemove = &CommandSpec{Path: []string{"jev", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specJevProfileRemove = &commandSpec{Path: []string{"jev", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // JevProfileAddParams are the parameters of `agentio jev profile add`.
 type JevProfileAddParams struct {
@@ -100,7 +100,7 @@ type JevProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specJevProfileAdd = &CommandSpec{Path: []string{"jev", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "apiKey", Flag: "--api-key"}, {Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specJevProfileAdd = &commandSpec{Path: []string{"jev", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "apiKey", Flag: "--api-key"}, {Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // JevService holds `agentio jev`.
 type JevService struct {

@@ -12,7 +12,7 @@ type SpotifyAccountParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyAccount = &CommandSpec{Path: []string{"spotify", "account"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyAccount = &commandSpec{Path: []string{"spotify", "account"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifySearchParams are the parameters of `agentio spotify search`.
 type SpotifySearchParams struct {
@@ -34,7 +34,7 @@ type SpotifySearchParams struct {
 	Query string `agentio:"query"`
 }
 
-var specSpotifySearch = &CommandSpec{Path: []string{"spotify", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "market", Flag: "--market"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "query", Required: true}}}
+var specSpotifySearch = &commandSpec{Path: []string{"spotify", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "market", Flag: "--market"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "query", Required: true}}}
 
 // SpotifyGetParams are the parameters of `agentio spotify get`.
 type SpotifyGetParams struct {
@@ -48,7 +48,7 @@ type SpotifyGetParams struct {
 	UriOrUrl string `agentio:"uriOrUrl"`
 }
 
-var specSpotifyGet = &CommandSpec{Path: []string{"spotify", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "uriOrUrl", Required: true}}}
+var specSpotifyGet = &commandSpec{Path: []string{"spotify", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "uriOrUrl", Required: true}}}
 
 // SpotifyAlbumTracksParams are the parameters of `agentio spotify album tracks`.
 type SpotifyAlbumTracksParams struct {
@@ -66,7 +66,7 @@ type SpotifyAlbumTracksParams struct {
 	Album string `agentio:"album"`
 }
 
-var specSpotifyAlbumTracks = &CommandSpec{Path: []string{"spotify", "album", "tracks"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "album", Required: true}}}
+var specSpotifyAlbumTracks = &commandSpec{Path: []string{"spotify", "album", "tracks"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "album", Required: true}}}
 
 // SpotifyArtistAlbumsParams are the parameters of `agentio spotify artist albums`.
 type SpotifyArtistAlbumsParams struct {
@@ -86,7 +86,7 @@ type SpotifyArtistAlbumsParams struct {
 	Artist string `agentio:"artist"`
 }
 
-var specSpotifyArtistAlbums = &CommandSpec{Path: []string{"spotify", "artist", "albums"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "include", Flag: "--include"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "artist", Required: true}}}
+var specSpotifyArtistAlbums = &commandSpec{Path: []string{"spotify", "artist", "albums"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "include", Flag: "--include"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "artist", Required: true}}}
 
 // SpotifyShowEpisodesParams are the parameters of `agentio spotify show episodes`.
 type SpotifyShowEpisodesParams struct {
@@ -104,7 +104,7 @@ type SpotifyShowEpisodesParams struct {
 	Show string `agentio:"show"`
 }
 
-var specSpotifyShowEpisodes = &CommandSpec{Path: []string{"spotify", "show", "episodes"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "show", Required: true}}}
+var specSpotifyShowEpisodes = &commandSpec{Path: []string{"spotify", "show", "episodes"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "show", Required: true}}}
 
 // SpotifyAudiobookChaptersParams are the parameters of `agentio spotify audiobook chapters`.
 type SpotifyAudiobookChaptersParams struct {
@@ -122,7 +122,7 @@ type SpotifyAudiobookChaptersParams struct {
 	Audiobook string `agentio:"audiobook"`
 }
 
-var specSpotifyAudiobookChapters = &CommandSpec{Path: []string{"spotify", "audiobook", "chapters"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "audiobook", Required: true}}}
+var specSpotifyAudiobookChapters = &commandSpec{Path: []string{"spotify", "audiobook", "chapters"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "audiobook", Required: true}}}
 
 // SpotifyPlaylistListParams are the parameters of `agentio spotify playlist list`.
 type SpotifyPlaylistListParams struct {
@@ -142,7 +142,7 @@ type SpotifyPlaylistListParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyPlaylistList = &CommandSpec{Path: []string{"spotify", "playlist", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "owned", On: "--owned"}, {Kind: Switch, Key: "collaborative", On: "--collaborative"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyPlaylistList = &commandSpec{Path: []string{"spotify", "playlist", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "owned", On: "--owned"}, {Kind: kindSwitch, Key: "collaborative", On: "--collaborative"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyPlaylistFindParams are the parameters of `agentio spotify playlist find`.
 type SpotifyPlaylistFindParams struct {
@@ -154,7 +154,7 @@ type SpotifyPlaylistFindParams struct {
 	Text string `agentio:"text"`
 }
 
-var specSpotifyPlaylistFind = &CommandSpec{Path: []string{"spotify", "playlist", "find"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "text", Required: true}}}
+var specSpotifyPlaylistFind = &commandSpec{Path: []string{"spotify", "playlist", "find"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "text", Required: true}}}
 
 // SpotifyPlaylistGetParams are the parameters of `agentio spotify playlist get`.
 type SpotifyPlaylistGetParams struct {
@@ -166,7 +166,7 @@ type SpotifyPlaylistGetParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistGet = &CommandSpec{Path: []string{"spotify", "playlist", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistGet = &commandSpec{Path: []string{"spotify", "playlist", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistItemsParams are the parameters of `agentio spotify playlist items`.
 type SpotifyPlaylistItemsParams struct {
@@ -184,7 +184,7 @@ type SpotifyPlaylistItemsParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistItems = &CommandSpec{Path: []string{"spotify", "playlist", "items"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistItems = &commandSpec{Path: []string{"spotify", "playlist", "items"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistCreateParams are the parameters of `agentio spotify playlist create`.
 type SpotifyPlaylistCreateParams struct {
@@ -200,7 +200,7 @@ type SpotifyPlaylistCreateParams struct {
 	Name string `agentio:"name"`
 }
 
-var specSpotifyPlaylistCreate = &CommandSpec{Path: []string{"spotify", "playlist", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "description", Flag: "--description"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "public", On: "--public"}, {Kind: Switch, Key: "collaborative", On: "--collaborative"}, {Kind: Argument, Key: "name", Required: true}}}
+var specSpotifyPlaylistCreate = &commandSpec{Path: []string{"spotify", "playlist", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "public", On: "--public"}, {Kind: kindSwitch, Key: "collaborative", On: "--collaborative"}, {Kind: kindArgument, Key: "name", Required: true}}}
 
 // SpotifyPlaylistUpdateParams are the parameters of `agentio spotify playlist update`.
 type SpotifyPlaylistUpdateParams struct {
@@ -220,7 +220,7 @@ type SpotifyPlaylistUpdateParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistUpdate = &CommandSpec{Path: []string{"spotify", "playlist", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "description", Flag: "--description"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "public", On: "--public"}, {Kind: Switch, Key: "private", On: "--private"}, {Kind: Switch, Key: "collaborative", On: "--collaborative", Off: "--no-collaborative"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistUpdate = &commandSpec{Path: []string{"spotify", "playlist", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "public", On: "--public"}, {Kind: kindSwitch, Key: "private", On: "--private"}, {Kind: kindSwitch, Key: "collaborative", On: "--collaborative", Off: "--no-collaborative"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistAddParams are the parameters of `agentio spotify playlist add`.
 type SpotifyPlaylistAddParams struct {
@@ -236,7 +236,7 @@ type SpotifyPlaylistAddParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyPlaylistAdd = &CommandSpec{Path: []string{"spotify", "playlist", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "position", Flag: "--position"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "skipDuplicates", On: "--skip-duplicates"}, {Kind: Argument, Key: "playlist", Required: true}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyPlaylistAdd = &commandSpec{Path: []string{"spotify", "playlist", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "position", Flag: "--position"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "skipDuplicates", On: "--skip-duplicates"}, {Kind: kindArgument, Key: "playlist", Required: true}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyPlaylistRemoveParams are the parameters of `agentio spotify playlist remove`.
 type SpotifyPlaylistRemoveParams struct {
@@ -250,7 +250,7 @@ type SpotifyPlaylistRemoveParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyPlaylistRemove = &CommandSpec{Path: []string{"spotify", "playlist", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "snapshot", Flag: "--snapshot"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "playlist", Required: true}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyPlaylistRemove = &commandSpec{Path: []string{"spotify", "playlist", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "snapshot", Flag: "--snapshot"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "playlist", Required: true}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyPlaylistReorderParams are the parameters of `agentio spotify playlist reorder`.
 type SpotifyPlaylistReorderParams struct {
@@ -268,7 +268,7 @@ type SpotifyPlaylistReorderParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistReorder = &CommandSpec{Path: []string{"spotify", "playlist", "reorder"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "from", Flag: "--from", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}, {Kind: Value, Key: "count", Flag: "--count"}, {Kind: Value, Key: "snapshot", Flag: "--snapshot"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistReorder = &commandSpec{Path: []string{"spotify", "playlist", "reorder"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "from", Flag: "--from", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}, {Kind: kindValue, Key: "count", Flag: "--count"}, {Kind: kindValue, Key: "snapshot", Flag: "--snapshot"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistReplaceParams are the parameters of `agentio spotify playlist replace`.
 type SpotifyPlaylistReplaceParams struct {
@@ -282,7 +282,7 @@ type SpotifyPlaylistReplaceParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyPlaylistReplace = &CommandSpec{Path: []string{"spotify", "playlist", "replace"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "yes", On: "--yes"}, {Kind: Argument, Key: "playlist", Required: true}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyPlaylistReplace = &commandSpec{Path: []string{"spotify", "playlist", "replace"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "yes", On: "--yes"}, {Kind: kindArgument, Key: "playlist", Required: true}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyPlaylistDedupeParams are the parameters of `agentio spotify playlist dedupe`.
 type SpotifyPlaylistDedupeParams struct {
@@ -294,7 +294,7 @@ type SpotifyPlaylistDedupeParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistDedupe = &CommandSpec{Path: []string{"spotify", "playlist", "dedupe"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistDedupe = &commandSpec{Path: []string{"spotify", "playlist", "dedupe"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistCoverParams are the parameters of `agentio spotify playlist cover`.
 type SpotifyPlaylistCoverParams struct {
@@ -308,7 +308,7 @@ type SpotifyPlaylistCoverParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistCover = &CommandSpec{Path: []string{"spotify", "playlist", "cover"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "set", Flag: "--set"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistCover = &commandSpec{Path: []string{"spotify", "playlist", "cover"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "set", Flag: "--set"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistDeleteParams are the parameters of `agentio spotify playlist delete`.
 type SpotifyPlaylistDeleteParams struct {
@@ -320,7 +320,7 @@ type SpotifyPlaylistDeleteParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistDelete = &CommandSpec{Path: []string{"spotify", "playlist", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "yes", On: "--yes"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistDelete = &commandSpec{Path: []string{"spotify", "playlist", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "yes", On: "--yes"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyPlaylistExportParams are the parameters of `agentio spotify playlist export`.
 type SpotifyPlaylistExportParams struct {
@@ -332,7 +332,7 @@ type SpotifyPlaylistExportParams struct {
 	Playlist string `agentio:"playlist"`
 }
 
-var specSpotifyPlaylistExport = &CommandSpec{Path: []string{"spotify", "playlist", "export"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "format", Flag: "--format"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "playlist", Required: true}}}
+var specSpotifyPlaylistExport = &commandSpec{Path: []string{"spotify", "playlist", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "playlist", Required: true}}}
 
 // SpotifyLibraryListParams are the parameters of `agentio spotify library list`.
 type SpotifyLibraryListParams struct {
@@ -350,7 +350,7 @@ type SpotifyLibraryListParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyLibraryList = &CommandSpec{Path: []string{"spotify", "library", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyLibraryList = &commandSpec{Path: []string{"spotify", "library", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyLibrarySearchParams are the parameters of `agentio spotify library search`.
 type SpotifyLibrarySearchParams struct {
@@ -366,7 +366,7 @@ type SpotifyLibrarySearchParams struct {
 	Text string `agentio:"text"`
 }
 
-var specSpotifyLibrarySearch = &CommandSpec{Path: []string{"spotify", "library", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "inPlaylists", On: "--in-playlists"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}, {Kind: Argument, Key: "text", Required: true}}}
+var specSpotifyLibrarySearch = &commandSpec{Path: []string{"spotify", "library", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "inPlaylists", On: "--in-playlists"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "text", Required: true}}}
 
 // SpotifyLibrarySaveParams are the parameters of `agentio spotify library save`.
 type SpotifyLibrarySaveParams struct {
@@ -376,7 +376,7 @@ type SpotifyLibrarySaveParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyLibrarySave = &CommandSpec{Path: []string{"spotify", "library", "save"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyLibrarySave = &commandSpec{Path: []string{"spotify", "library", "save"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyLibraryRemoveParams are the parameters of `agentio spotify library remove`.
 type SpotifyLibraryRemoveParams struct {
@@ -386,7 +386,7 @@ type SpotifyLibraryRemoveParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyLibraryRemove = &CommandSpec{Path: []string{"spotify", "library", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyLibraryRemove = &commandSpec{Path: []string{"spotify", "library", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyLibraryContainsParams are the parameters of `agentio spotify library contains`.
 type SpotifyLibraryContainsParams struct {
@@ -396,7 +396,7 @@ type SpotifyLibraryContainsParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyLibraryContains = &CommandSpec{Path: []string{"spotify", "library", "contains"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyLibraryContains = &commandSpec{Path: []string{"spotify", "library", "contains"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyHistoryParams are the parameters of `agentio spotify history`.
 type SpotifyHistoryParams struct {
@@ -412,7 +412,7 @@ type SpotifyHistoryParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyHistory = &CommandSpec{Path: []string{"spotify", "history"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "after", Flag: "--after"}, {Kind: Value, Key: "before", Flag: "--before"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyHistory = &commandSpec{Path: []string{"spotify", "history"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "after", Flag: "--after"}, {Kind: kindValue, Key: "before", Flag: "--before"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyTopTracksParams are the parameters of `agentio spotify top tracks`.
 type SpotifyTopTracksParams struct {
@@ -430,7 +430,7 @@ type SpotifyTopTracksParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyTopTracks = &CommandSpec{Path: []string{"spotify", "top", "tracks"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "range", Flag: "--range"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyTopTracks = &commandSpec{Path: []string{"spotify", "top", "tracks"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "range", Flag: "--range"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyTopArtistsParams are the parameters of `agentio spotify top artists`.
 type SpotifyTopArtistsParams struct {
@@ -448,7 +448,7 @@ type SpotifyTopArtistsParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyTopArtists = &CommandSpec{Path: []string{"spotify", "top", "artists"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "range", Flag: "--range"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "all", On: "--all"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyTopArtists = &commandSpec{Path: []string{"spotify", "top", "artists"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "range", Flag: "--range"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyPlayerStatusParams are the parameters of `agentio spotify player status`.
 type SpotifyPlayerStatusParams struct {
@@ -458,7 +458,7 @@ type SpotifyPlayerStatusParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyPlayerStatus = &CommandSpec{Path: []string{"spotify", "player", "status"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyPlayerStatus = &commandSpec{Path: []string{"spotify", "player", "status"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyPlayerDevicesParams are the parameters of `agentio spotify player devices`.
 type SpotifyPlayerDevicesParams struct {
@@ -468,7 +468,7 @@ type SpotifyPlayerDevicesParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyPlayerDevices = &CommandSpec{Path: []string{"spotify", "player", "devices"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyPlayerDevices = &commandSpec{Path: []string{"spotify", "player", "devices"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyPlayerPlayParams are the parameters of `agentio spotify player play`.
 type SpotifyPlayerPlayParams struct {
@@ -486,7 +486,7 @@ type SpotifyPlayerPlayParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyPlayerPlay = &CommandSpec{Path: []string{"spotify", "player", "play"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "context", Flag: "--context"}, {Kind: Value, Key: "offset", Flag: "--offset"}, {Kind: Value, Key: "position", Flag: "--position"}, {Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "items", Variadic: true}}}
+var specSpotifyPlayerPlay = &commandSpec{Path: []string{"spotify", "player", "play"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "context", Flag: "--context"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "position", Flag: "--position"}, {Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "items", Variadic: true}}}
 
 // SpotifyPlayerPauseParams are the parameters of `agentio spotify player pause`.
 type SpotifyPlayerPauseParams struct {
@@ -496,7 +496,7 @@ type SpotifyPlayerPauseParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSpotifyPlayerPause = &CommandSpec{Path: []string{"spotify", "player", "pause"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specSpotifyPlayerPause = &commandSpec{Path: []string{"spotify", "player", "pause"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // SpotifyPlayerNextParams are the parameters of `agentio spotify player next`.
 type SpotifyPlayerNextParams struct {
@@ -506,7 +506,7 @@ type SpotifyPlayerNextParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSpotifyPlayerNext = &CommandSpec{Path: []string{"spotify", "player", "next"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specSpotifyPlayerNext = &commandSpec{Path: []string{"spotify", "player", "next"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // SpotifyPlayerPreviousParams are the parameters of `agentio spotify player previous`.
 type SpotifyPlayerPreviousParams struct {
@@ -516,7 +516,7 @@ type SpotifyPlayerPreviousParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSpotifyPlayerPrevious = &CommandSpec{Path: []string{"spotify", "player", "previous"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specSpotifyPlayerPrevious = &commandSpec{Path: []string{"spotify", "player", "previous"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // SpotifyPlayerSeekParams are the parameters of `agentio spotify player seek`.
 type SpotifyPlayerSeekParams struct {
@@ -528,7 +528,7 @@ type SpotifyPlayerSeekParams struct {
 	Position string `agentio:"position"`
 }
 
-var specSpotifyPlayerSeek = &CommandSpec{Path: []string{"spotify", "player", "seek"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "position", Required: true}}}
+var specSpotifyPlayerSeek = &commandSpec{Path: []string{"spotify", "player", "seek"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "position", Required: true}}}
 
 // SpotifyPlayerVolumeParams are the parameters of `agentio spotify player volume`.
 type SpotifyPlayerVolumeParams struct {
@@ -540,7 +540,7 @@ type SpotifyPlayerVolumeParams struct {
 	Percent string `agentio:"percent"`
 }
 
-var specSpotifyPlayerVolume = &CommandSpec{Path: []string{"spotify", "player", "volume"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "percent", Required: true}}}
+var specSpotifyPlayerVolume = &commandSpec{Path: []string{"spotify", "player", "volume"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "percent", Required: true}}}
 
 // SpotifyPlayerShuffleParams are the parameters of `agentio spotify player shuffle`.
 type SpotifyPlayerShuffleParams struct {
@@ -552,7 +552,7 @@ type SpotifyPlayerShuffleParams struct {
 	State string `agentio:"state"`
 }
 
-var specSpotifyPlayerShuffle = &CommandSpec{Path: []string{"spotify", "player", "shuffle"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "state", Required: true}}}
+var specSpotifyPlayerShuffle = &commandSpec{Path: []string{"spotify", "player", "shuffle"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "state", Required: true}}}
 
 // SpotifyPlayerRepeatParams are the parameters of `agentio spotify player repeat`.
 type SpotifyPlayerRepeatParams struct {
@@ -564,7 +564,7 @@ type SpotifyPlayerRepeatParams struct {
 	State string `agentio:"state"`
 }
 
-var specSpotifyPlayerRepeat = &CommandSpec{Path: []string{"spotify", "player", "repeat"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "state", Required: true}}}
+var specSpotifyPlayerRepeat = &commandSpec{Path: []string{"spotify", "player", "repeat"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "state", Required: true}}}
 
 // SpotifyPlayerQueueParams are the parameters of `agentio spotify player queue`.
 type SpotifyPlayerQueueParams struct {
@@ -574,7 +574,7 @@ type SpotifyPlayerQueueParams struct {
 	UrisOnly *bool `agentio:"urisOnly"`
 }
 
-var specSpotifyPlayerQueue = &CommandSpec{Path: []string{"spotify", "player", "queue"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "urisOnly", On: "--uris-only"}}}
+var specSpotifyPlayerQueue = &commandSpec{Path: []string{"spotify", "player", "queue"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
 
 // SpotifyPlayerQueueAddParams are the parameters of `agentio spotify player queue add`.
 type SpotifyPlayerQueueAddParams struct {
@@ -586,7 +586,7 @@ type SpotifyPlayerQueueAddParams struct {
 	Items []string `agentio:"items"`
 }
 
-var specSpotifyPlayerQueueAdd = &CommandSpec{Path: []string{"spotify", "player", "queue", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "device", Flag: "--device"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "items", Required: true, Variadic: true}}}
+var specSpotifyPlayerQueueAdd = &commandSpec{Path: []string{"spotify", "player", "queue", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "device", Flag: "--device"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "items", Required: true, Variadic: true}}}
 
 // SpotifyPlayerTransferParams are the parameters of `agentio spotify player transfer`.
 type SpotifyPlayerTransferParams struct {
@@ -598,7 +598,7 @@ type SpotifyPlayerTransferParams struct {
 	Device string `agentio:"device"`
 }
 
-var specSpotifyPlayerTransfer = &CommandSpec{Path: []string{"spotify", "player", "transfer"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "play", On: "--play"}, {Kind: Argument, Key: "device", Required: true}}}
+var specSpotifyPlayerTransfer = &commandSpec{Path: []string{"spotify", "player", "transfer"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "play", On: "--play"}, {Kind: kindArgument, Key: "device", Required: true}}}
 
 // SpotifyProfileListParams are the parameters of `agentio spotify profile list`.
 type SpotifyProfileListParams struct {
@@ -606,7 +606,7 @@ type SpotifyProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specSpotifyProfileList = &CommandSpec{Path: []string{"spotify", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specSpotifyProfileList = &commandSpec{Path: []string{"spotify", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // SpotifyProfileUpdateParams are the parameters of `agentio spotify profile update`.
 type SpotifyProfileUpdateParams struct {
@@ -616,7 +616,7 @@ type SpotifyProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSpotifyProfileUpdate = &CommandSpec{Path: []string{"spotify", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specSpotifyProfileUpdate = &commandSpec{Path: []string{"spotify", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // SpotifyProfileRenameParams are the parameters of `agentio spotify profile rename`.
 type SpotifyProfileRenameParams struct {
@@ -626,7 +626,7 @@ type SpotifyProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specSpotifyProfileRename = &CommandSpec{Path: []string{"spotify", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specSpotifyProfileRename = &commandSpec{Path: []string{"spotify", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // SpotifyProfileRemoveParams are the parameters of `agentio spotify profile remove`.
 type SpotifyProfileRemoveParams struct {
@@ -634,7 +634,7 @@ type SpotifyProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSpotifyProfileRemove = &CommandSpec{Path: []string{"spotify", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specSpotifyProfileRemove = &commandSpec{Path: []string{"spotify", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // SpotifyProfileAddParams are the parameters of `agentio spotify profile add`.
 type SpotifyProfileAddParams struct {
@@ -648,7 +648,7 @@ type SpotifyProfileAddParams struct {
 	Browser *bool `agentio:"browser"`
 }
 
-var specSpotifyProfileAdd = &CommandSpec{Path: []string{"spotify", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "clientId", Flag: "--client-id"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}, {Kind: Switch, Key: "browser", Off: "--no-browser"}}}
+var specSpotifyProfileAdd = &commandSpec{Path: []string{"spotify", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "clientId", Flag: "--client-id"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}, {Kind: kindSwitch, Key: "browser", Off: "--no-browser"}}}
 
 // SpotifyService holds `agentio spotify`.
 type SpotifyService struct {

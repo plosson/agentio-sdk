@@ -22,7 +22,7 @@ type KitePublishParams struct {
 	File string `agentio:"file"`
 }
 
-var specKitePublish = &CommandSpec{Path: []string{"kite", "publish"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "id", Flag: "--id"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "description", Flag: "--description"}, {Kind: Value, Key: "summary", Flag: "--summary"}, {Kind: Value, Key: "summaryFile", Flag: "--summary-file"}, {Kind: Argument, Key: "file", Required: true}}}
+var specKitePublish = &commandSpec{Path: []string{"kite", "publish"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "id", Flag: "--id"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "summary", Flag: "--summary"}, {Kind: kindValue, Key: "summaryFile", Flag: "--summary-file"}, {Kind: kindArgument, Key: "file", Required: true}}}
 
 // KiteGetParams are the parameters of `agentio kite get`.
 type KiteGetParams struct {
@@ -34,7 +34,7 @@ type KiteGetParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteGet = &CommandSpec{Path: []string{"kite", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteGet = &commandSpec{Path: []string{"kite", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteVersionsListParams are the parameters of `agentio kite versions list`.
 type KiteVersionsListParams struct {
@@ -44,7 +44,7 @@ type KiteVersionsListParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteVersionsList = &CommandSpec{Path: []string{"kite", "versions", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteVersionsList = &commandSpec{Path: []string{"kite", "versions", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteVersionsGetParams are the parameters of `agentio kite versions get`.
 type KiteVersionsGetParams struct {
@@ -58,7 +58,7 @@ type KiteVersionsGetParams struct {
 	Version string `agentio:"version"`
 }
 
-var specKiteVersionsGet = &CommandSpec{Path: []string{"kite", "versions", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "version", Required: true}}}
+var specKiteVersionsGet = &commandSpec{Path: []string{"kite", "versions", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "version", Required: true}}}
 
 // KiteCanvasCreateParams are the parameters of `agentio kite canvas create`.
 type KiteCanvasCreateParams struct {
@@ -76,7 +76,7 @@ type KiteCanvasCreateParams struct {
 	File string `agentio:"file"`
 }
 
-var specKiteCanvasCreate = &CommandSpec{Path: []string{"kite", "canvas", "create"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "description", Flag: "--description", Required: true}, {Kind: Value, Key: "summary", Flag: "--summary"}, {Kind: Value, Key: "summaryFile", Flag: "--summary-file"}, {Kind: Argument, Key: "file"}}}
+var specKiteCanvasCreate = &commandSpec{Path: []string{"kite", "canvas", "create"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "description", Flag: "--description", Required: true}, {Kind: kindValue, Key: "summary", Flag: "--summary"}, {Kind: kindValue, Key: "summaryFile", Flag: "--summary-file"}, {Kind: kindArgument, Key: "file"}}}
 
 // KiteCanvasGetParams are the parameters of `agentio kite canvas get`.
 type KiteCanvasGetParams struct {
@@ -90,7 +90,7 @@ type KiteCanvasGetParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteCanvasGet = &CommandSpec{Path: []string{"kite", "canvas", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Switch, Key: "strict", On: "--strict"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteCanvasGet = &commandSpec{Path: []string{"kite", "canvas", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindSwitch, Key: "strict", On: "--strict"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteCanvasOutlineParams are the parameters of `agentio kite canvas outline`.
 type KiteCanvasOutlineParams struct {
@@ -104,7 +104,7 @@ type KiteCanvasOutlineParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteCanvasOutline = &CommandSpec{Path: []string{"kite", "canvas", "outline"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "frame", Flag: "--frame"}, {Kind: Value, Key: "depth", Flag: "--depth"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteCanvasOutline = &commandSpec{Path: []string{"kite", "canvas", "outline"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "frame", Flag: "--frame"}, {Kind: kindValue, Key: "depth", Flag: "--depth"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteCanvasImageParams are the parameters of `agentio kite canvas image`.
 type KiteCanvasImageParams struct {
@@ -128,7 +128,7 @@ type KiteCanvasImageParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteCanvasImage = &CommandSpec{Path: []string{"kite", "canvas", "image"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Value, Key: "version", Flag: "--version"}, {Kind: Value, Key: "node", Flag: "--node"}, {Kind: Value, Key: "scale", Flag: "--scale"}, {Kind: Value, Key: "padding", Flag: "--padding"}, {Kind: Switch, Key: "transparent", On: "--transparent"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteCanvasImage = &commandSpec{Path: []string{"kite", "canvas", "image"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "version", Flag: "--version"}, {Kind: kindValue, Key: "node", Flag: "--node"}, {Kind: kindValue, Key: "scale", Flag: "--scale"}, {Kind: kindValue, Key: "padding", Flag: "--padding"}, {Kind: kindSwitch, Key: "transparent", On: "--transparent"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteCanvasOpsParams are the parameters of `agentio kite canvas ops`.
 type KiteCanvasOpsParams struct {
@@ -146,7 +146,7 @@ type KiteCanvasOpsParams struct {
 	File string `agentio:"file"`
 }
 
-var specKiteCanvasOps = &CommandSpec{Path: []string{"kite", "canvas", "ops"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "ops", Flag: "--ops"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "file"}}}
+var specKiteCanvasOps = &commandSpec{Path: []string{"kite", "canvas", "ops"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "ops", Flag: "--ops"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "file"}}}
 
 // KiteCanvasAddParams are the parameters of `agentio kite canvas add`.
 type KiteCanvasAddParams struct {
@@ -228,7 +228,7 @@ type KiteCanvasAddParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteCanvasAdd = &CommandSpec{Path: []string{"kite", "canvas", "add"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "text", Flag: "--text"}, {Kind: Value, Key: "link", Flag: "--link"}, {Kind: Value, Key: "doc", Flag: "--doc"}, {Kind: Value, Key: "view", Flag: "--view"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "near", Flag: "--near"}, {Kind: Value, Key: "side", Flag: "--side"}, {Kind: Value, Key: "in", Flag: "--in"}, {Kind: Value, Key: "at", Flag: "--at"}, {Kind: Value, Key: "width", Flag: "--width"}, {Kind: Value, Key: "height", Flag: "--height"}, {Kind: Value, Key: "color", Flag: "--color"}, {Kind: Value, Key: "fill", Flag: "--fill"}, {Kind: Value, Key: "border", Flag: "--border"}, {Kind: Value, Key: "borderWidth", Flag: "--border-width"}, {Kind: Value, Key: "borderStyle", Flag: "--border-style"}, {Kind: Value, Key: "radius", Flag: "--radius"}, {Kind: Value, Key: "shadow", Flag: "--shadow"}, {Kind: Value, Key: "textColor", Flag: "--text-color"}, {Kind: Value, Key: "font", Flag: "--font"}, {Kind: Value, Key: "fontSize", Flag: "--font-size"}, {Kind: Value, Key: "weight", Flag: "--weight"}, {Kind: Value, Key: "align", Flag: "--align"}, {Kind: Value, Key: "valign", Flag: "--valign"}, {Kind: Value, Key: "labelColor", Flag: "--label-color"}, {Kind: Value, Key: "labelFont", Flag: "--label-font"}, {Kind: Value, Key: "labelSize", Flag: "--label-size"}, {Kind: Value, Key: "labelWeight", Flag: "--label-weight"}, {Kind: Value, Key: "labelBackground", Flag: "--label-background"}, {Kind: Value, Key: "icon", Flag: "--icon"}, {Kind: Value, Key: "iconSvg", Flag: "--icon-svg"}, {Kind: Value, Key: "iconPosition", Flag: "--icon-position"}, {Kind: Value, Key: "iconSize", Flag: "--icon-size"}, {Kind: Value, Key: "iconColor", Flag: "--icon-color"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteCanvasAdd = &commandSpec{Path: []string{"kite", "canvas", "add"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "text", Flag: "--text"}, {Kind: kindValue, Key: "link", Flag: "--link"}, {Kind: kindValue, Key: "doc", Flag: "--doc"}, {Kind: kindValue, Key: "view", Flag: "--view"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "near", Flag: "--near"}, {Kind: kindValue, Key: "side", Flag: "--side"}, {Kind: kindValue, Key: "in", Flag: "--in"}, {Kind: kindValue, Key: "at", Flag: "--at"}, {Kind: kindValue, Key: "width", Flag: "--width"}, {Kind: kindValue, Key: "height", Flag: "--height"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "fill", Flag: "--fill"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "borderWidth", Flag: "--border-width"}, {Kind: kindValue, Key: "borderStyle", Flag: "--border-style"}, {Kind: kindValue, Key: "radius", Flag: "--radius"}, {Kind: kindValue, Key: "shadow", Flag: "--shadow"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "font", Flag: "--font"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "weight", Flag: "--weight"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "icon", Flag: "--icon"}, {Kind: kindValue, Key: "iconSvg", Flag: "--icon-svg"}, {Kind: kindValue, Key: "iconPosition", Flag: "--icon-position"}, {Kind: kindValue, Key: "iconSize", Flag: "--icon-size"}, {Kind: kindValue, Key: "iconColor", Flag: "--icon-color"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteCanvasUpdateParams are the parameters of `agentio kite canvas update`.
 type KiteCanvasUpdateParams struct {
@@ -314,7 +314,7 @@ type KiteCanvasUpdateParams struct {
 	NodeOrEdgeId string `agentio:"nodeOrEdgeId"`
 }
 
-var specKiteCanvasUpdate = &CommandSpec{Path: []string{"kite", "canvas", "update"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "text", Flag: "--text"}, {Kind: Value, Key: "link", Flag: "--link"}, {Kind: Value, Key: "label", Flag: "--label"}, {Kind: Value, Key: "color", Flag: "--color"}, {Kind: Value, Key: "fromSide", Flag: "--from-side"}, {Kind: Value, Key: "toSide", Flag: "--to-side"}, {Kind: Value, Key: "unset", Flag: "--unset", Variadic: true}, {Kind: Value, Key: "fill", Flag: "--fill"}, {Kind: Value, Key: "border", Flag: "--border"}, {Kind: Value, Key: "borderWidth", Flag: "--border-width"}, {Kind: Value, Key: "borderStyle", Flag: "--border-style"}, {Kind: Value, Key: "radius", Flag: "--radius"}, {Kind: Value, Key: "shadow", Flag: "--shadow"}, {Kind: Value, Key: "textColor", Flag: "--text-color"}, {Kind: Value, Key: "font", Flag: "--font"}, {Kind: Value, Key: "fontSize", Flag: "--font-size"}, {Kind: Value, Key: "weight", Flag: "--weight"}, {Kind: Value, Key: "align", Flag: "--align"}, {Kind: Value, Key: "valign", Flag: "--valign"}, {Kind: Value, Key: "labelColor", Flag: "--label-color"}, {Kind: Value, Key: "labelFont", Flag: "--label-font"}, {Kind: Value, Key: "labelSize", Flag: "--label-size"}, {Kind: Value, Key: "labelWeight", Flag: "--label-weight"}, {Kind: Value, Key: "labelBackground", Flag: "--label-background"}, {Kind: Value, Key: "icon", Flag: "--icon"}, {Kind: Value, Key: "iconSvg", Flag: "--icon-svg"}, {Kind: Value, Key: "iconPosition", Flag: "--icon-position"}, {Kind: Value, Key: "iconSize", Flag: "--icon-size"}, {Kind: Value, Key: "iconColor", Flag: "--icon-color"}, {Kind: Value, Key: "lineWidth", Flag: "--line-width"}, {Kind: Value, Key: "line", Flag: "--line"}, {Kind: Value, Key: "curve", Flag: "--curve"}, {Kind: Value, Key: "arrow", Flag: "--arrow"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dashed", On: "--dashed"}, {Kind: Switch, Key: "dotted", On: "--dotted"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "nodeOrEdgeId", Required: true}}}
+var specKiteCanvasUpdate = &commandSpec{Path: []string{"kite", "canvas", "update"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "text", Flag: "--text"}, {Kind: kindValue, Key: "link", Flag: "--link"}, {Kind: kindValue, Key: "label", Flag: "--label"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "fromSide", Flag: "--from-side"}, {Kind: kindValue, Key: "toSide", Flag: "--to-side"}, {Kind: kindValue, Key: "unset", Flag: "--unset", Variadic: true}, {Kind: kindValue, Key: "fill", Flag: "--fill"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "borderWidth", Flag: "--border-width"}, {Kind: kindValue, Key: "borderStyle", Flag: "--border-style"}, {Kind: kindValue, Key: "radius", Flag: "--radius"}, {Kind: kindValue, Key: "shadow", Flag: "--shadow"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "font", Flag: "--font"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "weight", Flag: "--weight"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "icon", Flag: "--icon"}, {Kind: kindValue, Key: "iconSvg", Flag: "--icon-svg"}, {Kind: kindValue, Key: "iconPosition", Flag: "--icon-position"}, {Kind: kindValue, Key: "iconSize", Flag: "--icon-size"}, {Kind: kindValue, Key: "iconColor", Flag: "--icon-color"}, {Kind: kindValue, Key: "lineWidth", Flag: "--line-width"}, {Kind: kindValue, Key: "line", Flag: "--line"}, {Kind: kindValue, Key: "curve", Flag: "--curve"}, {Kind: kindValue, Key: "arrow", Flag: "--arrow"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dashed", On: "--dashed"}, {Kind: kindSwitch, Key: "dotted", On: "--dotted"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "nodeOrEdgeId", Required: true}}}
 
 // KiteCanvasMoveParams are the parameters of `agentio kite canvas move`.
 type KiteCanvasMoveParams struct {
@@ -334,7 +334,7 @@ type KiteCanvasMoveParams struct {
 	Y string `agentio:"y"`
 }
 
-var specKiteCanvasMove = &CommandSpec{Path: []string{"kite", "canvas", "move"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "nodeId", Required: true}, {Kind: Argument, Key: "x", Required: true}, {Kind: Argument, Key: "y", Required: true}}}
+var specKiteCanvasMove = &commandSpec{Path: []string{"kite", "canvas", "move"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "nodeId", Required: true}, {Kind: kindArgument, Key: "x", Required: true}, {Kind: kindArgument, Key: "y", Required: true}}}
 
 // KiteCanvasResizeParams are the parameters of `agentio kite canvas resize`.
 type KiteCanvasResizeParams struct {
@@ -354,7 +354,7 @@ type KiteCanvasResizeParams struct {
 	Height string `agentio:"height"`
 }
 
-var specKiteCanvasResize = &CommandSpec{Path: []string{"kite", "canvas", "resize"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "nodeId", Required: true}, {Kind: Argument, Key: "width", Required: true}, {Kind: Argument, Key: "height", Required: true}}}
+var specKiteCanvasResize = &commandSpec{Path: []string{"kite", "canvas", "resize"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "nodeId", Required: true}, {Kind: kindArgument, Key: "width", Required: true}, {Kind: kindArgument, Key: "height", Required: true}}}
 
 // KiteCanvasDeleteParams are the parameters of `agentio kite canvas delete`.
 type KiteCanvasDeleteParams struct {
@@ -370,7 +370,7 @@ type KiteCanvasDeleteParams struct {
 	Ids []string `agentio:"ids"`
 }
 
-var specKiteCanvasDelete = &CommandSpec{Path: []string{"kite", "canvas", "delete"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "ids", Required: true, Variadic: true}}}
+var specKiteCanvasDelete = &commandSpec{Path: []string{"kite", "canvas", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "ids", Required: true, Variadic: true}}}
 
 // KiteCanvasConnectParams are the parameters of `agentio kite canvas connect`.
 type KiteCanvasConnectParams struct {
@@ -418,7 +418,7 @@ type KiteCanvasConnectParams struct {
 	To string `agentio:"to"`
 }
 
-var specKiteCanvasConnect = &CommandSpec{Path: []string{"kite", "canvas", "connect"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "label", Flag: "--label"}, {Kind: Value, Key: "fromSide", Flag: "--from-side"}, {Kind: Value, Key: "toSide", Flag: "--to-side"}, {Kind: Value, Key: "labelColor", Flag: "--label-color"}, {Kind: Value, Key: "labelFont", Flag: "--label-font"}, {Kind: Value, Key: "labelSize", Flag: "--label-size"}, {Kind: Value, Key: "labelWeight", Flag: "--label-weight"}, {Kind: Value, Key: "labelBackground", Flag: "--label-background"}, {Kind: Value, Key: "lineWidth", Flag: "--line-width"}, {Kind: Value, Key: "line", Flag: "--line"}, {Kind: Value, Key: "curve", Flag: "--curve"}, {Kind: Value, Key: "arrow", Flag: "--arrow"}, {Kind: Value, Key: "color", Flag: "--color"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dashed", On: "--dashed"}, {Kind: Switch, Key: "dotted", On: "--dotted"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "from", Required: true}, {Kind: Argument, Key: "to", Required: true}}}
+var specKiteCanvasConnect = &commandSpec{Path: []string{"kite", "canvas", "connect"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "label", Flag: "--label"}, {Kind: kindValue, Key: "fromSide", Flag: "--from-side"}, {Kind: kindValue, Key: "toSide", Flag: "--to-side"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "lineWidth", Flag: "--line-width"}, {Kind: kindValue, Key: "line", Flag: "--line"}, {Kind: kindValue, Key: "curve", Flag: "--curve"}, {Kind: kindValue, Key: "arrow", Flag: "--arrow"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dashed", On: "--dashed"}, {Kind: kindSwitch, Key: "dotted", On: "--dotted"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "from", Required: true}, {Kind: kindArgument, Key: "to", Required: true}}}
 
 // KiteCanvasThemeParams are the parameters of `agentio kite canvas theme`.
 type KiteCanvasThemeParams struct {
@@ -492,7 +492,7 @@ type KiteCanvasThemeParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteCanvasTheme = &CommandSpec{Path: []string{"kite", "canvas", "theme"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "background", Flag: "--background"}, {Kind: Value, Key: "grid", Flag: "--grid"}, {Kind: Value, Key: "gridColor", Flag: "--grid-color"}, {Kind: Value, Key: "fill", Flag: "--fill"}, {Kind: Value, Key: "border", Flag: "--border"}, {Kind: Value, Key: "borderWidth", Flag: "--border-width"}, {Kind: Value, Key: "borderStyle", Flag: "--border-style"}, {Kind: Value, Key: "radius", Flag: "--radius"}, {Kind: Value, Key: "shadow", Flag: "--shadow"}, {Kind: Value, Key: "textColor", Flag: "--text-color"}, {Kind: Value, Key: "font", Flag: "--font"}, {Kind: Value, Key: "fontSize", Flag: "--font-size"}, {Kind: Value, Key: "weight", Flag: "--weight"}, {Kind: Value, Key: "align", Flag: "--align"}, {Kind: Value, Key: "valign", Flag: "--valign"}, {Kind: Value, Key: "groupFill", Flag: "--group-fill"}, {Kind: Value, Key: "groupBorder", Flag: "--group-border"}, {Kind: Value, Key: "labelColor", Flag: "--label-color"}, {Kind: Value, Key: "labelFont", Flag: "--label-font"}, {Kind: Value, Key: "labelSize", Flag: "--label-size"}, {Kind: Value, Key: "labelWeight", Flag: "--label-weight"}, {Kind: Value, Key: "labelBackground", Flag: "--label-background"}, {Kind: Value, Key: "lineWidth", Flag: "--line-width"}, {Kind: Value, Key: "line", Flag: "--line"}, {Kind: Value, Key: "curve", Flag: "--curve"}, {Kind: Value, Key: "edgeColor", Flag: "--edge-color"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dashed", On: "--dashed"}, {Kind: Switch, Key: "dotted", On: "--dotted"}, {Kind: Switch, Key: "reset", On: "--reset"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteCanvasTheme = &commandSpec{Path: []string{"kite", "canvas", "theme"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "background", Flag: "--background"}, {Kind: kindValue, Key: "grid", Flag: "--grid"}, {Kind: kindValue, Key: "gridColor", Flag: "--grid-color"}, {Kind: kindValue, Key: "fill", Flag: "--fill"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "borderWidth", Flag: "--border-width"}, {Kind: kindValue, Key: "borderStyle", Flag: "--border-style"}, {Kind: kindValue, Key: "radius", Flag: "--radius"}, {Kind: kindValue, Key: "shadow", Flag: "--shadow"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "font", Flag: "--font"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "weight", Flag: "--weight"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "groupFill", Flag: "--group-fill"}, {Kind: kindValue, Key: "groupBorder", Flag: "--group-border"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "lineWidth", Flag: "--line-width"}, {Kind: kindValue, Key: "line", Flag: "--line"}, {Kind: kindValue, Key: "curve", Flag: "--curve"}, {Kind: kindValue, Key: "edgeColor", Flag: "--edge-color"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dashed", On: "--dashed"}, {Kind: kindSwitch, Key: "dotted", On: "--dotted"}, {Kind: kindSwitch, Key: "reset", On: "--reset"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteCanvasDisconnectParams are the parameters of `agentio kite canvas disconnect`.
 type KiteCanvasDisconnectParams struct {
@@ -508,7 +508,7 @@ type KiteCanvasDisconnectParams struct {
 	EdgeId string `agentio:"edgeId"`
 }
 
-var specKiteCanvasDisconnect = &CommandSpec{Path: []string{"kite", "canvas", "disconnect"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "edgeId", Required: true}}}
+var specKiteCanvasDisconnect = &commandSpec{Path: []string{"kite", "canvas", "disconnect"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "edgeId", Required: true}}}
 
 // KiteCanvasVersionsListParams are the parameters of `agentio kite canvas versions list`.
 type KiteCanvasVersionsListParams struct {
@@ -518,7 +518,7 @@ type KiteCanvasVersionsListParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteCanvasVersionsList = &CommandSpec{Path: []string{"kite", "canvas", "versions", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "idOrLink", Required: true}}}
+var specKiteCanvasVersionsList = &commandSpec{Path: []string{"kite", "canvas", "versions", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
 
 // KiteCanvasVersionsGetParams are the parameters of `agentio kite canvas versions get`.
 type KiteCanvasVersionsGetParams struct {
@@ -532,7 +532,7 @@ type KiteCanvasVersionsGetParams struct {
 	Version string `agentio:"version"`
 }
 
-var specKiteCanvasVersionsGet = &CommandSpec{Path: []string{"kite", "canvas", "versions", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "version", Required: true}}}
+var specKiteCanvasVersionsGet = &commandSpec{Path: []string{"kite", "canvas", "versions", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "version", Required: true}}}
 
 // KiteCanvasRestoreParams are the parameters of `agentio kite canvas restore`.
 type KiteCanvasRestoreParams struct {
@@ -546,7 +546,7 @@ type KiteCanvasRestoreParams struct {
 	Version string `agentio:"version"`
 }
 
-var specKiteCanvasRestore = &CommandSpec{Path: []string{"kite", "canvas", "restore"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "baseVersion", Flag: "--base-version"}, {Kind: Argument, Key: "idOrLink", Required: true}, {Kind: Argument, Key: "version", Required: true}}}
+var specKiteCanvasRestore = &commandSpec{Path: []string{"kite", "canvas", "restore"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "version", Required: true}}}
 
 // KiteViewsParams are the parameters of `agentio kite views`.
 type KiteViewsParams struct {
@@ -556,7 +556,7 @@ type KiteViewsParams struct {
 	IdOrLink string `agentio:"idOrLink"`
 }
 
-var specKiteViews = &CommandSpec{Path: []string{"kite", "views"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "idOrLink"}}}
+var specKiteViews = &commandSpec{Path: []string{"kite", "views"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrLink"}}}
 
 // KiteListParams are the parameters of `agentio kite list`.
 type KiteListParams struct {
@@ -564,7 +564,7 @@ type KiteListParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specKiteList = &CommandSpec{Path: []string{"kite", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specKiteList = &commandSpec{Path: []string{"kite", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // KiteDeleteParams are the parameters of `agentio kite delete`.
 type KiteDeleteParams struct {
@@ -576,7 +576,7 @@ type KiteDeleteParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteDelete = &CommandSpec{Path: []string{"kite", "delete"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "confirm", On: "--confirm"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteDelete = &commandSpec{Path: []string{"kite", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "confirm", On: "--confirm"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteDescribeParams are the parameters of `agentio kite describe`.
 type KiteDescribeParams struct {
@@ -594,7 +594,7 @@ type KiteDescribeParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteDescribe = &CommandSpec{Path: []string{"kite", "describe"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "description", Flag: "--description"}, {Kind: Value, Key: "summary", Flag: "--summary"}, {Kind: Value, Key: "summaryFile", Flag: "--summary-file"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteDescribe = &commandSpec{Path: []string{"kite", "describe"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "summary", Flag: "--summary"}, {Kind: kindValue, Key: "summaryFile", Flag: "--summary-file"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteMoveParams are the parameters of `agentio kite move`.
 type KiteMoveParams struct {
@@ -606,7 +606,7 @@ type KiteMoveParams struct {
 	Workspace string `agentio:"workspace"`
 }
 
-var specKiteMove = &CommandSpec{Path: []string{"kite", "move"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "workspace", Required: true}}}
+var specKiteMove = &commandSpec{Path: []string{"kite", "move"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "workspace", Required: true}}}
 
 // KiteOrganizeParams are the parameters of `agentio kite organize`.
 type KiteOrganizeParams struct {
@@ -614,7 +614,7 @@ type KiteOrganizeParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specKiteOrganize = &CommandSpec{Path: []string{"kite", "organize"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specKiteOrganize = &commandSpec{Path: []string{"kite", "organize"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // KiteWorkspacesListParams are the parameters of `agentio kite workspaces list`.
 type KiteWorkspacesListParams struct {
@@ -622,7 +622,7 @@ type KiteWorkspacesListParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specKiteWorkspacesList = &CommandSpec{Path: []string{"kite", "workspaces", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specKiteWorkspacesList = &commandSpec{Path: []string{"kite", "workspaces", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // KiteWorkspacesCreateParams are the parameters of `agentio kite workspaces create`.
 type KiteWorkspacesCreateParams struct {
@@ -634,7 +634,7 @@ type KiteWorkspacesCreateParams struct {
 	Name string `agentio:"name"`
 }
 
-var specKiteWorkspacesCreate = &CommandSpec{Path: []string{"kite", "workspaces", "create"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "description", Flag: "--description", Required: true}, {Kind: Argument, Key: "name", Required: true}}}
+var specKiteWorkspacesCreate = &commandSpec{Path: []string{"kite", "workspaces", "create"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "description", Flag: "--description", Required: true}, {Kind: kindArgument, Key: "name", Required: true}}}
 
 // KiteShareShowParams are the parameters of `agentio kite share show`.
 type KiteShareShowParams struct {
@@ -644,7 +644,7 @@ type KiteShareShowParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteShareShow = &CommandSpec{Path: []string{"kite", "share", "show"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteShareShow = &commandSpec{Path: []string{"kite", "share", "show"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteShareAddParams are the parameters of `agentio kite share add`.
 type KiteShareAddParams struct {
@@ -656,7 +656,7 @@ type KiteShareAddParams struct {
 	EmailOrDomain string `agentio:"emailOrDomain"`
 }
 
-var specKiteShareAdd = &CommandSpec{Path: []string{"kite", "share", "add"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "emailOrDomain", Required: true}}}
+var specKiteShareAdd = &commandSpec{Path: []string{"kite", "share", "add"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "emailOrDomain", Required: true}}}
 
 // KiteShareRemoveParams are the parameters of `agentio kite share remove`.
 type KiteShareRemoveParams struct {
@@ -668,7 +668,7 @@ type KiteShareRemoveParams struct {
 	EmailOrDomain string `agentio:"emailOrDomain"`
 }
 
-var specKiteShareRemove = &CommandSpec{Path: []string{"kite", "share", "remove"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "emailOrDomain", Required: true}}}
+var specKiteShareRemove = &commandSpec{Path: []string{"kite", "share", "remove"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "emailOrDomain", Required: true}}}
 
 // KiteSharePublicParams are the parameters of `agentio kite share public`.
 type KiteSharePublicParams struct {
@@ -678,7 +678,7 @@ type KiteSharePublicParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteSharePublic = &CommandSpec{Path: []string{"kite", "share", "public"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteSharePublic = &commandSpec{Path: []string{"kite", "share", "public"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteSharePrivateParams are the parameters of `agentio kite share private`.
 type KiteSharePrivateParams struct {
@@ -688,7 +688,7 @@ type KiteSharePrivateParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteSharePrivate = &CommandSpec{Path: []string{"kite", "share", "private"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteSharePrivate = &commandSpec{Path: []string{"kite", "share", "private"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteShareExpiryParams are the parameters of `agentio kite share expiry`.
 type KiteShareExpiryParams struct {
@@ -700,7 +700,7 @@ type KiteShareExpiryParams struct {
 	Duration string `agentio:"duration"`
 }
 
-var specKiteShareExpiry = &CommandSpec{Path: []string{"kite", "share", "expiry"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "duration", Required: true}}}
+var specKiteShareExpiry = &commandSpec{Path: []string{"kite", "share", "expiry"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "duration", Required: true}}}
 
 // KiteCommentsListParams are the parameters of `agentio kite comments list`.
 type KiteCommentsListParams struct {
@@ -714,7 +714,7 @@ type KiteCommentsListParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteCommentsList = &CommandSpec{Path: []string{"kite", "comments", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "status", Flag: "--status"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteCommentsList = &commandSpec{Path: []string{"kite", "comments", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "status", Flag: "--status"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteCommentsAddParams are the parameters of `agentio kite comments add`.
 type KiteCommentsAddParams struct {
@@ -732,7 +732,7 @@ type KiteCommentsAddParams struct {
 	Id string `agentio:"id"`
 }
 
-var specKiteCommentsAdd = &CommandSpec{Path: []string{"kite", "comments", "add"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "body", Flag: "--body", Required: true}, {Kind: Value, Key: "snippet", Flag: "--snippet"}, {Kind: Value, Key: "heading", Flag: "--heading"}, {Kind: Value, Key: "elementId", Flag: "--element-id"}, {Kind: Argument, Key: "id", Required: true}}}
+var specKiteCommentsAdd = &commandSpec{Path: []string{"kite", "comments", "add"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "body", Flag: "--body", Required: true}, {Kind: kindValue, Key: "snippet", Flag: "--snippet"}, {Kind: kindValue, Key: "heading", Flag: "--heading"}, {Kind: kindValue, Key: "elementId", Flag: "--element-id"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // KiteCommentsReplyParams are the parameters of `agentio kite comments reply`.
 type KiteCommentsReplyParams struct {
@@ -744,7 +744,7 @@ type KiteCommentsReplyParams struct {
 	ThreadId string `agentio:"threadId"`
 }
 
-var specKiteCommentsReply = &CommandSpec{Path: []string{"kite", "comments", "reply"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "body", Flag: "--body", Required: true}, {Kind: Argument, Key: "threadId", Required: true}}}
+var specKiteCommentsReply = &commandSpec{Path: []string{"kite", "comments", "reply"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "body", Flag: "--body", Required: true}, {Kind: kindArgument, Key: "threadId", Required: true}}}
 
 // KiteCommentsResolveParams are the parameters of `agentio kite comments resolve`.
 type KiteCommentsResolveParams struct {
@@ -754,7 +754,7 @@ type KiteCommentsResolveParams struct {
 	ThreadId string `agentio:"threadId"`
 }
 
-var specKiteCommentsResolve = &CommandSpec{Path: []string{"kite", "comments", "resolve"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "threadId", Required: true}}}
+var specKiteCommentsResolve = &commandSpec{Path: []string{"kite", "comments", "resolve"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "threadId", Required: true}}}
 
 // KiteCommentsReopenParams are the parameters of `agentio kite comments reopen`.
 type KiteCommentsReopenParams struct {
@@ -764,7 +764,7 @@ type KiteCommentsReopenParams struct {
 	ThreadId string `agentio:"threadId"`
 }
 
-var specKiteCommentsReopen = &CommandSpec{Path: []string{"kite", "comments", "reopen"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "threadId", Required: true}}}
+var specKiteCommentsReopen = &commandSpec{Path: []string{"kite", "comments", "reopen"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "threadId", Required: true}}}
 
 // KiteProfileListParams are the parameters of `agentio kite profile list`.
 type KiteProfileListParams struct {
@@ -772,7 +772,7 @@ type KiteProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specKiteProfileList = &CommandSpec{Path: []string{"kite", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specKiteProfileList = &commandSpec{Path: []string{"kite", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // KiteProfileUpdateParams are the parameters of `agentio kite profile update`.
 type KiteProfileUpdateParams struct {
@@ -782,7 +782,7 @@ type KiteProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specKiteProfileUpdate = &CommandSpec{Path: []string{"kite", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specKiteProfileUpdate = &commandSpec{Path: []string{"kite", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // KiteProfileRenameParams are the parameters of `agentio kite profile rename`.
 type KiteProfileRenameParams struct {
@@ -792,7 +792,7 @@ type KiteProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specKiteProfileRename = &CommandSpec{Path: []string{"kite", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specKiteProfileRename = &commandSpec{Path: []string{"kite", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // KiteProfileRemoveParams are the parameters of `agentio kite profile remove`.
 type KiteProfileRemoveParams struct {
@@ -800,7 +800,7 @@ type KiteProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specKiteProfileRemove = &CommandSpec{Path: []string{"kite", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specKiteProfileRemove = &commandSpec{Path: []string{"kite", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // KiteProfileAddParams are the parameters of `agentio kite profile add`.
 type KiteProfileAddParams struct {
@@ -814,7 +814,7 @@ type KiteProfileAddParams struct {
 	Browser *bool `agentio:"browser"`
 }
 
-var specKiteProfileAdd = &CommandSpec{Path: []string{"kite", "profile", "add"}, Output: "events", Params: []ParamSpec{{Kind: Value, Key: "url", Flag: "--url"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}, {Kind: Switch, Key: "browser", Off: "--no-browser"}}, Events: &EventsSpec{Progress: []string{"code"}, Success: []string{}, Failure: []string{"error"}}}
+var specKiteProfileAdd = &commandSpec{Path: []string{"kite", "profile", "add"}, Output: "events", Params: []paramSpec{{Kind: kindValue, Key: "url", Flag: "--url"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}, {Kind: kindSwitch, Key: "browser", Off: "--no-browser"}}, Events: &eventsSpec{Progress: []string{"code"}, Success: []string{}, Failure: []string{"error"}}}
 
 // KiteProfileAddHandle follows `agentio kite profile add`.
 type KiteProfileAddHandle struct{ *EventHandle }

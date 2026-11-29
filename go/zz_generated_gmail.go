@@ -16,7 +16,7 @@ type GmailListParams struct {
 	Label []string `agentio:"label"`
 }
 
-var specGmailList = &CommandSpec{Path: []string{"gmail", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "query", Flag: "--query"}, {Kind: Value, Key: "label", Flag: "--label", Variadic: true}}}
+var specGmailList = &commandSpec{Path: []string{"gmail", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "query", Flag: "--query"}, {Kind: kindValue, Key: "label", Flag: "--label", Variadic: true}}}
 
 // GmailGetParams are the parameters of `agentio gmail get`.
 type GmailGetParams struct {
@@ -30,7 +30,7 @@ type GmailGetParams struct {
 	MessageId string `agentio:"messageId"`
 }
 
-var specGmailGet = &CommandSpec{Path: []string{"gmail", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Switch, Key: "bodyOnly", On: "--body-only"}, {Kind: Argument, Key: "messageId", Required: true}}}
+var specGmailGet = &commandSpec{Path: []string{"gmail", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindSwitch, Key: "bodyOnly", On: "--body-only"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
 
 // GmailSearchParams are the parameters of `agentio gmail search`.
 type GmailSearchParams struct {
@@ -44,7 +44,7 @@ type GmailSearchParams struct {
 	IdsOnly *bool `agentio:"idsOnly"`
 }
 
-var specGmailSearch = &CommandSpec{Path: []string{"gmail", "search"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "query", Flag: "--query", Required: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Switch, Key: "idsOnly", On: "--ids-only"}}}
+var specGmailSearch = &commandSpec{Path: []string{"gmail", "search"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "query", Flag: "--query", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindSwitch, Key: "idsOnly", On: "--ids-only"}}}
 
 // GmailSendParams are the parameters of `agentio gmail send`.
 type GmailSendParams struct {
@@ -76,7 +76,7 @@ type GmailSendParams struct {
 	Html *bool `agentio:"html"`
 }
 
-var specGmailSend = &CommandSpec{Path: []string{"gmail", "send"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "to", Flag: "--to", Variadic: true}, {Kind: Value, Key: "cc", Flag: "--cc", Variadic: true}, {Kind: Value, Key: "bcc", Flag: "--bcc", Variadic: true}, {Kind: Value, Key: "subject", Flag: "--subject"}, {Kind: Value, Key: "subjectFile", Flag: "--subject-file"}, {Kind: Value, Key: "body", Flag: "--body"}, {Kind: Value, Key: "bodyFile", Flag: "--body-file"}, {Kind: Value, Key: "spec", Flag: "--spec"}, {Kind: Value, Key: "replyTo", Flag: "--reply-to"}, {Kind: Value, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: Value, Key: "inline", Flag: "--inline", Variadic: true}, {Kind: Switch, Key: "html", On: "--html"}}}
+var specGmailSend = &commandSpec{Path: []string{"gmail", "send"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to", Variadic: true}, {Kind: kindValue, Key: "cc", Flag: "--cc", Variadic: true}, {Kind: kindValue, Key: "bcc", Flag: "--bcc", Variadic: true}, {Kind: kindValue, Key: "subject", Flag: "--subject"}, {Kind: kindValue, Key: "subjectFile", Flag: "--subject-file"}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "bodyFile", Flag: "--body-file"}, {Kind: kindValue, Key: "spec", Flag: "--spec"}, {Kind: kindValue, Key: "replyTo", Flag: "--reply-to"}, {Kind: kindValue, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: kindValue, Key: "inline", Flag: "--inline", Variadic: true}, {Kind: kindSwitch, Key: "html", On: "--html"}}}
 
 // GmailDraftParams are the parameters of `agentio gmail draft`.
 type GmailDraftParams struct {
@@ -110,7 +110,7 @@ type GmailDraftParams struct {
 	DraftId string `agentio:"draftId"`
 }
 
-var specGmailDraft = &CommandSpec{Path: []string{"gmail", "draft"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "to", Flag: "--to", Variadic: true}, {Kind: Value, Key: "cc", Flag: "--cc", Variadic: true}, {Kind: Value, Key: "bcc", Flag: "--bcc", Variadic: true}, {Kind: Value, Key: "subject", Flag: "--subject"}, {Kind: Value, Key: "subjectFile", Flag: "--subject-file"}, {Kind: Value, Key: "body", Flag: "--body"}, {Kind: Value, Key: "bodyFile", Flag: "--body-file"}, {Kind: Value, Key: "spec", Flag: "--spec"}, {Kind: Value, Key: "replyTo", Flag: "--reply-to"}, {Kind: Value, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: Value, Key: "inline", Flag: "--inline", Variadic: true}, {Kind: Switch, Key: "html", On: "--html"}, {Kind: Argument, Key: "draftId"}}}
+var specGmailDraft = &commandSpec{Path: []string{"gmail", "draft"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to", Variadic: true}, {Kind: kindValue, Key: "cc", Flag: "--cc", Variadic: true}, {Kind: kindValue, Key: "bcc", Flag: "--bcc", Variadic: true}, {Kind: kindValue, Key: "subject", Flag: "--subject"}, {Kind: kindValue, Key: "subjectFile", Flag: "--subject-file"}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "bodyFile", Flag: "--body-file"}, {Kind: kindValue, Key: "spec", Flag: "--spec"}, {Kind: kindValue, Key: "replyTo", Flag: "--reply-to"}, {Kind: kindValue, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: kindValue, Key: "inline", Flag: "--inline", Variadic: true}, {Kind: kindSwitch, Key: "html", On: "--html"}, {Kind: kindArgument, Key: "draftId"}}}
 
 // GmailDraftDeleteParams are the parameters of `agentio gmail draft delete`.
 type GmailDraftDeleteParams struct {
@@ -120,7 +120,7 @@ type GmailDraftDeleteParams struct {
 	DraftId []string `agentio:"draftId"`
 }
 
-var specGmailDraftDelete = &CommandSpec{Path: []string{"gmail", "draft", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "draftId", Required: true, Variadic: true}}}
+var specGmailDraftDelete = &commandSpec{Path: []string{"gmail", "draft", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "draftId", Required: true, Variadic: true}}}
 
 // GmailArchiveParams are the parameters of `agentio gmail archive`.
 type GmailArchiveParams struct {
@@ -136,7 +136,7 @@ type GmailArchiveParams struct {
 	MessageId []string `agentio:"messageId"`
 }
 
-var specGmailArchive = &CommandSpec{Path: []string{"gmail", "archive"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "chunkSize", Flag: "--chunk-size"}, {Kind: Value, Key: "maxRetries", Flag: "--max-retries"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "messageId", Variadic: true}}}
+var specGmailArchive = &commandSpec{Path: []string{"gmail", "archive"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "chunkSize", Flag: "--chunk-size"}, {Kind: kindValue, Key: "maxRetries", Flag: "--max-retries"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "messageId", Variadic: true}}}
 
 // GmailMarkParams are the parameters of `agentio gmail mark`.
 type GmailMarkParams struct {
@@ -150,7 +150,7 @@ type GmailMarkParams struct {
 	MessageId []string `agentio:"messageId"`
 }
 
-var specGmailMark = &CommandSpec{Path: []string{"gmail", "mark"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "read", On: "--read"}, {Kind: Switch, Key: "unread", On: "--unread"}, {Kind: Argument, Key: "messageId", Required: true, Variadic: true}}}
+var specGmailMark = &commandSpec{Path: []string{"gmail", "mark"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "read", On: "--read"}, {Kind: kindSwitch, Key: "unread", On: "--unread"}, {Kind: kindArgument, Key: "messageId", Required: true, Variadic: true}}}
 
 // GmailLabelsListParams are the parameters of `agentio gmail labels list`.
 type GmailLabelsListParams struct {
@@ -158,7 +158,7 @@ type GmailLabelsListParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGmailLabelsList = &CommandSpec{Path: []string{"gmail", "labels", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGmailLabelsList = &commandSpec{Path: []string{"gmail", "labels", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GmailLabelsCreateParams are the parameters of `agentio gmail labels create`.
 type GmailLabelsCreateParams struct {
@@ -168,7 +168,7 @@ type GmailLabelsCreateParams struct {
 	Name string `agentio:"name"`
 }
 
-var specGmailLabelsCreate = &CommandSpec{Path: []string{"gmail", "labels", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "name", Required: true}}}
+var specGmailLabelsCreate = &commandSpec{Path: []string{"gmail", "labels", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "name", Required: true}}}
 
 // GmailLabelsDeleteParams are the parameters of `agentio gmail labels delete`.
 type GmailLabelsDeleteParams struct {
@@ -178,7 +178,7 @@ type GmailLabelsDeleteParams struct {
 	NameOrId string `agentio:"nameOrId"`
 }
 
-var specGmailLabelsDelete = &CommandSpec{Path: []string{"gmail", "labels", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "nameOrId", Required: true}}}
+var specGmailLabelsDelete = &commandSpec{Path: []string{"gmail", "labels", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "nameOrId", Required: true}}}
 
 // GmailLabelsRenameParams are the parameters of `agentio gmail labels rename`.
 type GmailLabelsRenameParams struct {
@@ -190,7 +190,7 @@ type GmailLabelsRenameParams struct {
 	New string `agentio:"new"`
 }
 
-var specGmailLabelsRename = &CommandSpec{Path: []string{"gmail", "labels", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "old", Required: true}, {Kind: Argument, Key: "new", Required: true}}}
+var specGmailLabelsRename = &commandSpec{Path: []string{"gmail", "labels", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "old", Required: true}, {Kind: kindArgument, Key: "new", Required: true}}}
 
 // GmailFiltersListParams are the parameters of `agentio gmail filters list`.
 type GmailFiltersListParams struct {
@@ -198,7 +198,7 @@ type GmailFiltersListParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGmailFiltersList = &CommandSpec{Path: []string{"gmail", "filters", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGmailFiltersList = &commandSpec{Path: []string{"gmail", "filters", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GmailFiltersGetParams are the parameters of `agentio gmail filters get`.
 type GmailFiltersGetParams struct {
@@ -208,7 +208,7 @@ type GmailFiltersGetParams struct {
 	Id string `agentio:"id"`
 }
 
-var specGmailFiltersGet = &CommandSpec{Path: []string{"gmail", "filters", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}}}
+var specGmailFiltersGet = &commandSpec{Path: []string{"gmail", "filters", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // GmailFiltersCreateParams are the parameters of `agentio gmail filters create`.
 type GmailFiltersCreateParams struct {
@@ -240,7 +240,7 @@ type GmailFiltersCreateParams struct {
 	ExcludeChats *bool `agentio:"excludeChats"`
 }
 
-var specGmailFiltersCreate = &CommandSpec{Path: []string{"gmail", "filters", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "subject", Flag: "--subject"}, {Kind: Value, Key: "query", Flag: "--query"}, {Kind: Value, Key: "negatedQuery", Flag: "--negated-query"}, {Kind: Value, Key: "size", Flag: "--size"}, {Kind: Value, Key: "sizeComparison", Flag: "--size-comparison"}, {Kind: Value, Key: "apply", Flag: "--apply", Variadic: true}, {Kind: Value, Key: "remove", Flag: "--remove", Variadic: true}, {Kind: Value, Key: "forward", Flag: "--forward"}, {Kind: Switch, Key: "hasAttachment", On: "--has-attachment"}, {Kind: Switch, Key: "excludeChats", On: "--exclude-chats"}}}
+var specGmailFiltersCreate = &commandSpec{Path: []string{"gmail", "filters", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "subject", Flag: "--subject"}, {Kind: kindValue, Key: "query", Flag: "--query"}, {Kind: kindValue, Key: "negatedQuery", Flag: "--negated-query"}, {Kind: kindValue, Key: "size", Flag: "--size"}, {Kind: kindValue, Key: "sizeComparison", Flag: "--size-comparison"}, {Kind: kindValue, Key: "apply", Flag: "--apply", Variadic: true}, {Kind: kindValue, Key: "remove", Flag: "--remove", Variadic: true}, {Kind: kindValue, Key: "forward", Flag: "--forward"}, {Kind: kindSwitch, Key: "hasAttachment", On: "--has-attachment"}, {Kind: kindSwitch, Key: "excludeChats", On: "--exclude-chats"}}}
 
 // GmailFiltersDeleteParams are the parameters of `agentio gmail filters delete`.
 type GmailFiltersDeleteParams struct {
@@ -250,7 +250,7 @@ type GmailFiltersDeleteParams struct {
 	Id []string `agentio:"id"`
 }
 
-var specGmailFiltersDelete = &CommandSpec{Path: []string{"gmail", "filters", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true, Variadic: true}}}
+var specGmailFiltersDelete = &commandSpec{Path: []string{"gmail", "filters", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true, Variadic: true}}}
 
 // GmailLabelParams are the parameters of `agentio gmail label`.
 type GmailLabelParams struct {
@@ -272,7 +272,7 @@ type GmailLabelParams struct {
 	Id []string `agentio:"id"`
 }
 
-var specGmailLabel = &CommandSpec{Path: []string{"gmail", "label"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "apply", Flag: "--apply", Variadic: true}, {Kind: Value, Key: "remove", Flag: "--remove", Variadic: true}, {Kind: Value, Key: "chunkSize", Flag: "--chunk-size"}, {Kind: Value, Key: "maxRetries", Flag: "--max-retries"}, {Kind: Switch, Key: "thread", On: "--thread"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "id", Variadic: true}}}
+var specGmailLabel = &commandSpec{Path: []string{"gmail", "label"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "apply", Flag: "--apply", Variadic: true}, {Kind: kindValue, Key: "remove", Flag: "--remove", Variadic: true}, {Kind: kindValue, Key: "chunkSize", Flag: "--chunk-size"}, {Kind: kindValue, Key: "maxRetries", Flag: "--max-retries"}, {Kind: kindSwitch, Key: "thread", On: "--thread"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "id", Variadic: true}}}
 
 // GmailAttachmentParams are the parameters of `agentio gmail attachment`.
 type GmailAttachmentParams struct {
@@ -286,7 +286,7 @@ type GmailAttachmentParams struct {
 	MessageId string `agentio:"messageId"`
 }
 
-var specGmailAttachment = &CommandSpec{Path: []string{"gmail", "attachment"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Argument, Key: "messageId", Required: true}}}
+var specGmailAttachment = &commandSpec{Path: []string{"gmail", "attachment"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
 
 // GmailExportParams are the parameters of `agentio gmail export`.
 type GmailExportParams struct {
@@ -298,7 +298,7 @@ type GmailExportParams struct {
 	MessageId string `agentio:"messageId"`
 }
 
-var specGmailExport = &CommandSpec{Path: []string{"gmail", "export"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Argument, Key: "messageId", Required: true}}}
+var specGmailExport = &commandSpec{Path: []string{"gmail", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
 
 // GmailProfileListParams are the parameters of `agentio gmail profile list`.
 type GmailProfileListParams struct {
@@ -306,7 +306,7 @@ type GmailProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGmailProfileList = &CommandSpec{Path: []string{"gmail", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGmailProfileList = &commandSpec{Path: []string{"gmail", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GmailProfileUpdateParams are the parameters of `agentio gmail profile update`.
 type GmailProfileUpdateParams struct {
@@ -316,7 +316,7 @@ type GmailProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGmailProfileUpdate = &CommandSpec{Path: []string{"gmail", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGmailProfileUpdate = &commandSpec{Path: []string{"gmail", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GmailProfileRenameParams are the parameters of `agentio gmail profile rename`.
 type GmailProfileRenameParams struct {
@@ -326,7 +326,7 @@ type GmailProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGmailProfileRename = &CommandSpec{Path: []string{"gmail", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGmailProfileRename = &commandSpec{Path: []string{"gmail", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GmailProfileRemoveParams are the parameters of `agentio gmail profile remove`.
 type GmailProfileRemoveParams struct {
@@ -334,7 +334,7 @@ type GmailProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGmailProfileRemove = &CommandSpec{Path: []string{"gmail", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGmailProfileRemove = &commandSpec{Path: []string{"gmail", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GmailProfileAddParams are the parameters of `agentio gmail profile add`.
 type GmailProfileAddParams struct {
@@ -344,7 +344,7 @@ type GmailProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGmailProfileAdd = &CommandSpec{Path: []string{"gmail", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGmailProfileAdd = &commandSpec{Path: []string{"gmail", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GmailService holds `agentio gmail`.
 type GmailService struct {

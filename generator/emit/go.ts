@@ -7,7 +7,7 @@ const HANDLE_METHODS = new Set(['Next', 'Done', 'Events', 'Cancel']);
 /** The exported names of the hand-written runtime in go/; a generated name must not equal one (tests keep this list current). */
 export const RUNTIME_EXPORTS: ReadonlySet<string> = new Set([
   'Client', 'New', 'GeneratedVersion', 'Error', 'Result', 'Event', 'EventHandle', 'Option', 'CallOption',
-  'CommandSpec', 'ParamSpec', 'EventsSpec', 'ParamKind', 'Argument', 'Value', 'Switch', 'Bool', 'String',
+  'Bool', 'String',
   'WithBin', 'WithHome', 'WithToken', 'WithProfile', 'WithDir', 'WithTimeout', 'WithEnv', 'WithVersionCheck', 'WithWarn',
   'WithStdin', 'WithCallDir',
 ]);
@@ -63,10 +63,10 @@ function fieldDoc(p: ParamModel): string {
 }
 
 function paramSpec(p: ParamModel): string {
-  if (p.kind === 'switch') return `{Kind: Switch, Key: ${quote(p.key)}${p.on ? `, On: ${quote(p.on)}` : ''}${p.off ? `, Off: ${quote(p.off)}` : ''}}`;
+  if (p.kind === 'switch') return `{Kind: kindSwitch, Key: ${quote(p.key)}${p.on ? `, On: ${quote(p.on)}` : ''}${p.off ? `, Off: ${quote(p.off)}` : ''}}`;
   const common = `${p.required ? ', Required: true' : ''}${p.variadic ? ', Variadic: true' : ''}`;
-  if (p.kind === 'value') return `{Kind: Value, Key: ${quote(p.key)}, Flag: ${quote(p.flag)}${common}${p.optionalValue ? ', OptionalValue: true' : ''}}`;
-  return `{Kind: Argument, Key: ${quote(p.key)}${common}}`;
+  if (p.kind === 'value') return `{Kind: kindValue, Key: ${quote(p.key)}, Flag: ${quote(p.flag)}${common}${p.optionalValue ? ', OptionalValue: true' : ''}}`;
+  return `{Kind: kindArgument, Key: ${quote(p.key)}${common}}`;
 }
 
 const list = (items: string[]) => `[]string{${items.map(quote).join(', ')}}`;
@@ -88,9 +88,9 @@ function commandTypes(cmd: CommandModel): string {
   }
   out += '}\n\n';
   const events = cmd.events
-    ? `, Events: &EventsSpec{Progress: ${list(cmd.events.progress)}, Success: ${list(cmd.events.success ?? [])}, Failure: ${list(cmd.events.failure ?? [])}}`
+    ? `, Events: &eventsSpec{Progress: ${list(cmd.events.progress)}, Success: ${list(cmd.events.success ?? [])}, Failure: ${list(cmd.events.failure ?? [])}}`
     : '';
-  out += `var spec${cmd.typeName} = &CommandSpec{Path: ${list(cmd.path)}, Output: ${quote(cmd.output)}, Params: []ParamSpec{${cmd.params.map(paramSpec).join(', ')}}${events}}\n\n`;
+  out += `var spec${cmd.typeName} = &commandSpec{Path: ${list(cmd.path)}, Output: ${quote(cmd.output)}, Params: []paramSpec{${cmd.params.map(paramSpec).join(', ')}}${events}}\n\n`;
   if (cmd.output === 'events') {
     out += comment(`${cmd.typeName}Handle follows \`agentio ${cmd.path.join(' ')}\`.`, '');
     out += `type ${cmd.typeName}Handle struct{ *EventHandle }\n\n`;

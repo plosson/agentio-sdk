@@ -22,8 +22,8 @@ func fakeBin(t *testing.T) string {
 }
 
 // testSpec is a command whose first word picks the fake's behaviour.
-func testSpec(mode, output string, params ...ParamSpec) *CommandSpec {
-	return &CommandSpec{Path: []string{mode}, Output: output, Params: params}
+func testSpec(mode, output string, params ...paramSpec) *commandSpec {
+	return &commandSpec{Path: []string{mode}, Output: output, Params: params}
 }
 
 func codeOf(t *testing.T, err error) string {

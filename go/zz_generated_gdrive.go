@@ -28,7 +28,7 @@ type GdriveListParams struct {
 	FollowShortcuts *bool `agentio:"followShortcuts"`
 }
 
-var specGdriveList = &CommandSpec{Path: []string{"gdrive", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Value, Key: "query", Flag: "--query"}, {Kind: Value, Key: "order", Flag: "--order"}, {Kind: Value, Key: "maxDepth", Flag: "--max-depth"}, {Kind: Value, Key: "fields", Flag: "--fields"}, {Kind: Switch, Key: "trash", On: "--trash"}, {Kind: Switch, Key: "recursive", On: "--recursive"}, {Kind: Switch, Key: "followShortcuts", On: "--follow-shortcuts"}}}
+var specGdriveList = &commandSpec{Path: []string{"gdrive", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "query", Flag: "--query"}, {Kind: kindValue, Key: "order", Flag: "--order"}, {Kind: kindValue, Key: "maxDepth", Flag: "--max-depth"}, {Kind: kindValue, Key: "fields", Flag: "--fields"}, {Kind: kindSwitch, Key: "trash", On: "--trash"}, {Kind: kindSwitch, Key: "recursive", On: "--recursive"}, {Kind: kindSwitch, Key: "followShortcuts", On: "--follow-shortcuts"}}}
 
 // GdriveFoldersParams are the parameters of `agentio gdrive folders`.
 type GdriveFoldersParams struct {
@@ -42,7 +42,7 @@ type GdriveFoldersParams struct {
 	Query string `agentio:"query"`
 }
 
-var specGdriveFolders = &CommandSpec{Path: []string{"gdrive", "folders"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "query", Flag: "--query"}}}
+var specGdriveFolders = &commandSpec{Path: []string{"gdrive", "folders"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "query", Flag: "--query"}}}
 
 // GdriveGetParams are the parameters of `agentio gdrive get`.
 type GdriveGetParams struct {
@@ -52,7 +52,7 @@ type GdriveGetParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdriveGet = &CommandSpec{Path: []string{"gdrive", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdriveGet = &commandSpec{Path: []string{"gdrive", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdriveSearchParams are the parameters of `agentio gdrive search`.
 type GdriveSearchParams struct {
@@ -70,7 +70,7 @@ type GdriveSearchParams struct {
 	Fields string `agentio:"fields"`
 }
 
-var specGdriveSearch = &CommandSpec{Path: []string{"gdrive", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "query", Flag: "--query", Required: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Value, Key: "fields", Flag: "--fields"}}}
+var specGdriveSearch = &commandSpec{Path: []string{"gdrive", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "query", Flag: "--query", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "fields", Flag: "--fields"}}}
 
 // GdriveDownloadParams are the parameters of `agentio gdrive download`.
 type GdriveDownloadParams struct {
@@ -84,7 +84,7 @@ type GdriveDownloadParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdriveDownload = &CommandSpec{Path: []string{"gdrive", "download"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "output", Flag: "--output", Required: true}, {Kind: Value, Key: "export", Flag: "--export"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdriveDownload = &commandSpec{Path: []string{"gdrive", "download"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "export", Flag: "--export"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdrivePutParams are the parameters of `agentio gdrive put`.
 type GdrivePutParams struct {
@@ -104,7 +104,7 @@ type GdrivePutParams struct {
 	FilePath string `agentio:"filePath"`
 }
 
-var specGdrivePut = &CommandSpec{Path: []string{"gdrive", "put"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Value, Key: "type", Flag: "--type"}, {Kind: Switch, Key: "convert", On: "--convert"}, {Kind: Switch, Key: "public", On: "--public"}, {Kind: Argument, Key: "filePath", Required: true}}}
+var specGdrivePut = &commandSpec{Path: []string{"gdrive", "put"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindSwitch, Key: "convert", On: "--convert"}, {Kind: kindSwitch, Key: "public", On: "--public"}, {Kind: kindArgument, Key: "filePath", Required: true}}}
 
 // GdriveCopyParams are the parameters of `agentio gdrive copy`.
 type GdriveCopyParams struct {
@@ -118,7 +118,7 @@ type GdriveCopyParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdriveCopy = &CommandSpec{Path: []string{"gdrive", "copy"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdriveCopy = &commandSpec{Path: []string{"gdrive", "copy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdriveMkdirParams are the parameters of `agentio gdrive mkdir`.
 type GdriveMkdirParams struct {
@@ -130,7 +130,7 @@ type GdriveMkdirParams struct {
 	Name string `agentio:"name"`
 }
 
-var specGdriveMkdir = &CommandSpec{Path: []string{"gdrive", "mkdir"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Argument, Key: "name", Required: true}}}
+var specGdriveMkdir = &commandSpec{Path: []string{"gdrive", "mkdir"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindArgument, Key: "name", Required: true}}}
 
 // GdriveRenameParams are the parameters of `agentio gdrive rename`.
 type GdriveRenameParams struct {
@@ -142,7 +142,7 @@ type GdriveRenameParams struct {
 	NewName string `agentio:"newName"`
 }
 
-var specGdriveRename = &CommandSpec{Path: []string{"gdrive", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}, {Kind: Argument, Key: "newName", Required: true}}}
+var specGdriveRename = &commandSpec{Path: []string{"gdrive", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}, {Kind: kindArgument, Key: "newName", Required: true}}}
 
 // GdriveMoveParams are the parameters of `agentio gdrive move`.
 type GdriveMoveParams struct {
@@ -160,7 +160,7 @@ type GdriveMoveParams struct {
 	Ids []string `agentio:"ids"`
 }
 
-var specGdriveMove = &CommandSpec{Path: []string{"gdrive", "move"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "batch", Flag: "--batch"}, {Kind: Value, Key: "chunk", Flag: "--chunk"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "ids", Variadic: true}}}
+var specGdriveMove = &commandSpec{Path: []string{"gdrive", "move"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "batch", Flag: "--batch"}, {Kind: kindValue, Key: "chunk", Flag: "--chunk"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "ids", Variadic: true}}}
 
 // GdriveShortcutParams are the parameters of `agentio gdrive shortcut`.
 type GdriveShortcutParams struct {
@@ -182,7 +182,7 @@ type GdriveShortcutParams struct {
 	TargetIdOrUrl string `agentio:"targetIdOrUrl"`
 }
 
-var specGdriveShortcut = &CommandSpec{Path: []string{"gdrive", "shortcut"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "batch", Flag: "--batch"}, {Kind: Value, Key: "chunk", Flag: "--chunk"}, {Kind: Switch, Key: "allowDuplicates", On: "--allow-duplicates"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "targetIdOrUrl"}}}
+var specGdriveShortcut = &commandSpec{Path: []string{"gdrive", "shortcut"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "batch", Flag: "--batch"}, {Kind: kindValue, Key: "chunk", Flag: "--chunk"}, {Kind: kindSwitch, Key: "allowDuplicates", On: "--allow-duplicates"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "targetIdOrUrl"}}}
 
 // GdriveTrashParams are the parameters of `agentio gdrive trash`.
 type GdriveTrashParams struct {
@@ -192,7 +192,7 @@ type GdriveTrashParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdriveTrash = &CommandSpec{Path: []string{"gdrive", "trash"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdriveTrash = &commandSpec{Path: []string{"gdrive", "trash"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdrivePermissionsParams are the parameters of `agentio gdrive permissions`.
 type GdrivePermissionsParams struct {
@@ -202,7 +202,7 @@ type GdrivePermissionsParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdrivePermissions = &CommandSpec{Path: []string{"gdrive", "permissions"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdrivePermissions = &commandSpec{Path: []string{"gdrive", "permissions"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdriveShareParams are the parameters of `agentio gdrive share`.
 type GdriveShareParams struct {
@@ -228,7 +228,7 @@ type GdriveShareParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdriveShare = &CommandSpec{Path: []string{"gdrive", "share"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "user", Flag: "--user"}, {Kind: Value, Key: "domain", Flag: "--domain"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "role", Flag: "--role"}, {Kind: Value, Key: "message", Flag: "--message"}, {Kind: Switch, Key: "anyone", On: "--anyone"}, {Kind: Switch, Key: "notify", On: "--notify"}, {Kind: Switch, Key: "allowDiscovery", On: "--allow-discovery"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdriveShare = &commandSpec{Path: []string{"gdrive", "share"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "user", Flag: "--user"}, {Kind: kindValue, Key: "domain", Flag: "--domain"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "role", Flag: "--role"}, {Kind: kindValue, Key: "message", Flag: "--message"}, {Kind: kindSwitch, Key: "anyone", On: "--anyone"}, {Kind: kindSwitch, Key: "notify", On: "--notify"}, {Kind: kindSwitch, Key: "allowDiscovery", On: "--allow-discovery"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdriveUnshareParams are the parameters of `agentio gdrive unshare`.
 type GdriveUnshareParams struct {
@@ -242,7 +242,7 @@ type GdriveUnshareParams struct {
 	FileIdOrUrl string `agentio:"fileIdOrUrl"`
 }
 
-var specGdriveUnshare = &CommandSpec{Path: []string{"gdrive", "unshare"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "permissionId", Flag: "--permission-id"}, {Kind: Switch, Key: "anyone", On: "--anyone"}, {Kind: Argument, Key: "fileIdOrUrl", Required: true}}}
+var specGdriveUnshare = &commandSpec{Path: []string{"gdrive", "unshare"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "permissionId", Flag: "--permission-id"}, {Kind: kindSwitch, Key: "anyone", On: "--anyone"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
 
 // GdriveProfileListParams are the parameters of `agentio gdrive profile list`.
 type GdriveProfileListParams struct {
@@ -250,7 +250,7 @@ type GdriveProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGdriveProfileList = &CommandSpec{Path: []string{"gdrive", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGdriveProfileList = &commandSpec{Path: []string{"gdrive", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GdriveProfileUpdateParams are the parameters of `agentio gdrive profile update`.
 type GdriveProfileUpdateParams struct {
@@ -260,7 +260,7 @@ type GdriveProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGdriveProfileUpdate = &CommandSpec{Path: []string{"gdrive", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGdriveProfileUpdate = &commandSpec{Path: []string{"gdrive", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GdriveProfileRenameParams are the parameters of `agentio gdrive profile rename`.
 type GdriveProfileRenameParams struct {
@@ -270,7 +270,7 @@ type GdriveProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGdriveProfileRename = &CommandSpec{Path: []string{"gdrive", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGdriveProfileRename = &commandSpec{Path: []string{"gdrive", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GdriveProfileRemoveParams are the parameters of `agentio gdrive profile remove`.
 type GdriveProfileRemoveParams struct {
@@ -278,7 +278,7 @@ type GdriveProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGdriveProfileRemove = &CommandSpec{Path: []string{"gdrive", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGdriveProfileRemove = &commandSpec{Path: []string{"gdrive", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GdriveProfileAddParams are the parameters of `agentio gdrive profile add`.
 type GdriveProfileAddParams struct {
@@ -292,7 +292,7 @@ type GdriveProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGdriveProfileAdd = &CommandSpec{Path: []string{"gdrive", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readonly", On: "--readonly"}, {Kind: Switch, Key: "full", On: "--full"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGdriveProfileAdd = &commandSpec{Path: []string{"gdrive", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readonly", On: "--readonly"}, {Kind: kindSwitch, Key: "full", On: "--full"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GdriveService holds `agentio gdrive`.
 type GdriveService struct {

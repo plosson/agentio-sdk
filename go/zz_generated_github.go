@@ -10,7 +10,7 @@ type GithubProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGithubProfileList = &CommandSpec{Path: []string{"github", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGithubProfileList = &commandSpec{Path: []string{"github", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GithubProfileUpdateParams are the parameters of `agentio github profile update`.
 type GithubProfileUpdateParams struct {
@@ -20,7 +20,7 @@ type GithubProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGithubProfileUpdate = &CommandSpec{Path: []string{"github", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGithubProfileUpdate = &commandSpec{Path: []string{"github", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GithubProfileRenameParams are the parameters of `agentio github profile rename`.
 type GithubProfileRenameParams struct {
@@ -30,7 +30,7 @@ type GithubProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGithubProfileRename = &CommandSpec{Path: []string{"github", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGithubProfileRename = &commandSpec{Path: []string{"github", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GithubProfileRemoveParams are the parameters of `agentio github profile remove`.
 type GithubProfileRemoveParams struct {
@@ -38,7 +38,7 @@ type GithubProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGithubProfileRemove = &CommandSpec{Path: []string{"github", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGithubProfileRemove = &commandSpec{Path: []string{"github", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GithubProfileAddParams are the parameters of `agentio github profile add`.
 type GithubProfileAddParams struct {
@@ -48,7 +48,7 @@ type GithubProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGithubProfileAdd = &CommandSpec{Path: []string{"github", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGithubProfileAdd = &commandSpec{Path: []string{"github", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GithubInstallParams are the parameters of `agentio github install`.
 type GithubInstallParams struct {
@@ -58,7 +58,7 @@ type GithubInstallParams struct {
 	Repo string `agentio:"repo"`
 }
 
-var specGithubInstall = &CommandSpec{Path: []string{"github", "install"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "repo", Required: true}}}
+var specGithubInstall = &commandSpec{Path: []string{"github", "install"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "repo", Required: true}}}
 
 // GithubUninstallParams are the parameters of `agentio github uninstall`.
 type GithubUninstallParams struct {
@@ -68,7 +68,7 @@ type GithubUninstallParams struct {
 	Repo string `agentio:"repo"`
 }
 
-var specGithubUninstall = &CommandSpec{Path: []string{"github", "uninstall"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "repo", Required: true}}}
+var specGithubUninstall = &commandSpec{Path: []string{"github", "uninstall"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "repo", Required: true}}}
 
 // GithubService holds `agentio github`.
 type GithubService struct {

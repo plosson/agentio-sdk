@@ -14,7 +14,7 @@ type ConfluenceSpacesParams struct {
 	Type string `agentio:"type"`
 }
 
-var specConfluenceSpaces = &CommandSpec{Path: []string{"confluence", "spaces"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "type", Flag: "--type"}}}
+var specConfluenceSpaces = &commandSpec{Path: []string{"confluence", "spaces"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "type", Flag: "--type"}}}
 
 // ConfluencePagesParams are the parameters of `agentio confluence pages`.
 type ConfluencePagesParams struct {
@@ -30,7 +30,7 @@ type ConfluencePagesParams struct {
 	Limit string `agentio:"limit"`
 }
 
-var specConfluencePages = &CommandSpec{Path: []string{"confluence", "pages"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space"}, {Kind: Value, Key: "spaceId", Flag: "--space-id"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specConfluencePages = &commandSpec{Path: []string{"confluence", "pages"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space"}, {Kind: kindValue, Key: "spaceId", Flag: "--space-id"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // ConfluenceGetParams are the parameters of `agentio confluence get`.
 type ConfluenceGetParams struct {
@@ -42,7 +42,7 @@ type ConfluenceGetParams struct {
 	PageId string `agentio:"pageId"`
 }
 
-var specConfluenceGet = &CommandSpec{Path: []string{"confluence", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "pageId", Required: true}}}
+var specConfluenceGet = &commandSpec{Path: []string{"confluence", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "pageId", Required: true}}}
 
 // ConfluenceSearchParams are the parameters of `agentio confluence search`.
 type ConfluenceSearchParams struct {
@@ -60,7 +60,7 @@ type ConfluenceSearchParams struct {
 	Limit string `agentio:"limit"`
 }
 
-var specConfluenceSearch = &CommandSpec{Path: []string{"confluence", "search"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "cql", Flag: "--cql"}, {Kind: Value, Key: "space", Flag: "--space"}, {Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "text", Flag: "--text"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specConfluenceSearch = &commandSpec{Path: []string{"confluence", "search"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "cql", Flag: "--cql"}, {Kind: kindValue, Key: "space", Flag: "--space"}, {Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "text", Flag: "--text"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // ConfluenceCreateParams are the parameters of `agentio confluence create`.
 type ConfluenceCreateParams struct {
@@ -78,7 +78,7 @@ type ConfluenceCreateParams struct {
 	Content string `agentio:"content"`
 }
 
-var specConfluenceCreate = &CommandSpec{Path: []string{"confluence", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "title", Flag: "--title", Required: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space"}, {Kind: Value, Key: "spaceId", Flag: "--space-id"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "content", Flag: "--content"}}}
+var specConfluenceCreate = &commandSpec{Path: []string{"confluence", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "title", Flag: "--title", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space"}, {Kind: kindValue, Key: "spaceId", Flag: "--space-id"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "content", Flag: "--content"}}}
 
 // ConfluenceUpdateParams are the parameters of `agentio confluence update`.
 type ConfluenceUpdateParams struct {
@@ -92,7 +92,7 @@ type ConfluenceUpdateParams struct {
 	PageId string `agentio:"pageId"`
 }
 
-var specConfluenceUpdate = &CommandSpec{Path: []string{"confluence", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "content", Flag: "--content"}, {Kind: Argument, Key: "pageId", Required: true}}}
+var specConfluenceUpdate = &commandSpec{Path: []string{"confluence", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "content", Flag: "--content"}, {Kind: kindArgument, Key: "pageId", Required: true}}}
 
 // ConfluenceCommentsParams are the parameters of `agentio confluence comments`.
 type ConfluenceCommentsParams struct {
@@ -102,7 +102,7 @@ type ConfluenceCommentsParams struct {
 	PageId string `agentio:"pageId"`
 }
 
-var specConfluenceComments = &CommandSpec{Path: []string{"confluence", "comments"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "pageId", Required: true}}}
+var specConfluenceComments = &commandSpec{Path: []string{"confluence", "comments"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "pageId", Required: true}}}
 
 // ConfluenceCommentParams are the parameters of `agentio confluence comment`.
 type ConfluenceCommentParams struct {
@@ -114,7 +114,7 @@ type ConfluenceCommentParams struct {
 	Body string `agentio:"body"`
 }
 
-var specConfluenceComment = &CommandSpec{Path: []string{"confluence", "comment"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "pageId", Required: true}, {Kind: Argument, Key: "body"}}}
+var specConfluenceComment = &commandSpec{Path: []string{"confluence", "comment"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "pageId", Required: true}, {Kind: kindArgument, Key: "body"}}}
 
 // ConfluenceProfileListParams are the parameters of `agentio confluence profile list`.
 type ConfluenceProfileListParams struct {
@@ -122,7 +122,7 @@ type ConfluenceProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specConfluenceProfileList = &CommandSpec{Path: []string{"confluence", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specConfluenceProfileList = &commandSpec{Path: []string{"confluence", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // ConfluenceProfileUpdateParams are the parameters of `agentio confluence profile update`.
 type ConfluenceProfileUpdateParams struct {
@@ -132,7 +132,7 @@ type ConfluenceProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specConfluenceProfileUpdate = &CommandSpec{Path: []string{"confluence", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specConfluenceProfileUpdate = &commandSpec{Path: []string{"confluence", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // ConfluenceProfileRenameParams are the parameters of `agentio confluence profile rename`.
 type ConfluenceProfileRenameParams struct {
@@ -142,7 +142,7 @@ type ConfluenceProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specConfluenceProfileRename = &CommandSpec{Path: []string{"confluence", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specConfluenceProfileRename = &commandSpec{Path: []string{"confluence", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // ConfluenceProfileRemoveParams are the parameters of `agentio confluence profile remove`.
 type ConfluenceProfileRemoveParams struct {
@@ -150,7 +150,7 @@ type ConfluenceProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specConfluenceProfileRemove = &CommandSpec{Path: []string{"confluence", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specConfluenceProfileRemove = &commandSpec{Path: []string{"confluence", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // ConfluenceProfileAddParams are the parameters of `agentio confluence profile add`.
 type ConfluenceProfileAddParams struct {
@@ -160,7 +160,7 @@ type ConfluenceProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specConfluenceProfileAdd = &CommandSpec{Path: []string{"confluence", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specConfluenceProfileAdd = &commandSpec{Path: []string{"confluence", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // ConfluenceService holds `agentio confluence`.
 type ConfluenceService struct {

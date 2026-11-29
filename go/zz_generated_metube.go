@@ -26,7 +26,7 @@ type MetubeGetParams struct {
 	Url []string `agentio:"url"`
 }
 
-var specMetubeGet = &CommandSpec{Path: []string{"metube", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "quality", Flag: "--quality"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Value, Key: "folder", Flag: "--folder"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "audio", On: "--audio"}, {Kind: Switch, Key: "keep", On: "--keep"}, {Kind: Switch, Key: "wait", Off: "--no-wait"}, {Kind: Argument, Key: "url", Required: true, Variadic: true}}}
+var specMetubeGet = &commandSpec{Path: []string{"metube", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "quality", Flag: "--quality"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "audio", On: "--audio"}, {Kind: kindSwitch, Key: "keep", On: "--keep"}, {Kind: kindSwitch, Key: "wait", Off: "--no-wait"}, {Kind: kindArgument, Key: "url", Required: true, Variadic: true}}}
 
 // MetubeListParams are the parameters of `agentio metube list`.
 type MetubeListParams struct {
@@ -40,7 +40,7 @@ type MetubeListParams struct {
 	Failed *bool `agentio:"failed"`
 }
 
-var specMetubeList = &CommandSpec{Path: []string{"metube", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "queue", On: "--queue"}, {Kind: Switch, Key: "done", On: "--done"}, {Kind: Switch, Key: "failed", On: "--failed"}}}
+var specMetubeList = &commandSpec{Path: []string{"metube", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "queue", On: "--queue"}, {Kind: kindSwitch, Key: "done", On: "--done"}, {Kind: kindSwitch, Key: "failed", On: "--failed"}}}
 
 // MetubeStatusParams are the parameters of `agentio metube status`.
 type MetubeStatusParams struct {
@@ -52,7 +52,7 @@ type MetubeStatusParams struct {
 	Id string `agentio:"id"`
 }
 
-var specMetubeStatus = &CommandSpec{Path: []string{"metube", "status"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "follow", On: "--follow"}, {Kind: Argument, Key: "id", Required: true}}}
+var specMetubeStatus = &commandSpec{Path: []string{"metube", "status"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "follow", On: "--follow"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // MetubeFetchParams are the parameters of `agentio metube fetch`.
 type MetubeFetchParams struct {
@@ -66,7 +66,7 @@ type MetubeFetchParams struct {
 	Id []string `agentio:"id"`
 }
 
-var specMetubeFetch = &CommandSpec{Path: []string{"metube", "fetch"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "output", Flag: "--output"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "keep", On: "--keep"}, {Kind: Argument, Key: "id", Required: true, Variadic: true}}}
+var specMetubeFetch = &commandSpec{Path: []string{"metube", "fetch"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "keep", On: "--keep"}, {Kind: kindArgument, Key: "id", Required: true, Variadic: true}}}
 
 // MetubeDeleteParams are the parameters of `agentio metube delete`.
 type MetubeDeleteParams struct {
@@ -76,7 +76,7 @@ type MetubeDeleteParams struct {
 	Id []string `agentio:"id"`
 }
 
-var specMetubeDelete = &CommandSpec{Path: []string{"metube", "delete"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true, Variadic: true}}}
+var specMetubeDelete = &commandSpec{Path: []string{"metube", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true, Variadic: true}}}
 
 // MetubeClearParams are the parameters of `agentio metube clear`.
 type MetubeClearParams struct {
@@ -88,7 +88,7 @@ type MetubeClearParams struct {
 	Failed *bool `agentio:"failed"`
 }
 
-var specMetubeClear = &CommandSpec{Path: []string{"metube", "clear"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "done", On: "--done"}, {Kind: Switch, Key: "failed", On: "--failed"}}}
+var specMetubeClear = &commandSpec{Path: []string{"metube", "clear"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "done", On: "--done"}, {Kind: kindSwitch, Key: "failed", On: "--failed"}}}
 
 // MetubeProfileListParams are the parameters of `agentio metube profile list`.
 type MetubeProfileListParams struct {
@@ -96,7 +96,7 @@ type MetubeProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specMetubeProfileList = &CommandSpec{Path: []string{"metube", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specMetubeProfileList = &commandSpec{Path: []string{"metube", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // MetubeProfileUpdateParams are the parameters of `agentio metube profile update`.
 type MetubeProfileUpdateParams struct {
@@ -106,7 +106,7 @@ type MetubeProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specMetubeProfileUpdate = &CommandSpec{Path: []string{"metube", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specMetubeProfileUpdate = &commandSpec{Path: []string{"metube", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // MetubeProfileRenameParams are the parameters of `agentio metube profile rename`.
 type MetubeProfileRenameParams struct {
@@ -116,7 +116,7 @@ type MetubeProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specMetubeProfileRename = &CommandSpec{Path: []string{"metube", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specMetubeProfileRename = &commandSpec{Path: []string{"metube", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // MetubeProfileRemoveParams are the parameters of `agentio metube profile remove`.
 type MetubeProfileRemoveParams struct {
@@ -124,7 +124,7 @@ type MetubeProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specMetubeProfileRemove = &CommandSpec{Path: []string{"metube", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specMetubeProfileRemove = &commandSpec{Path: []string{"metube", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // MetubeProfileAddParams are the parameters of `agentio metube profile add`.
 type MetubeProfileAddParams struct {
@@ -140,7 +140,7 @@ type MetubeProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specMetubeProfileAdd = &CommandSpec{Path: []string{"metube", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "url", Flag: "--url"}, {Kind: Value, Key: "username", Flag: "--username"}, {Kind: Value, Key: "password", Flag: "--password"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specMetubeProfileAdd = &commandSpec{Path: []string{"metube", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "url", Flag: "--url"}, {Kind: kindValue, Key: "username", Flag: "--username"}, {Kind: kindValue, Key: "password", Flag: "--password"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // MetubeService holds `agentio metube`.
 type MetubeService struct {

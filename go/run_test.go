@@ -49,7 +49,7 @@ func TestRunArgumentsEnvAndDir(t *testing.T) {
 	type p struct {
 		A string `agentio:"a"`
 	}
-	spec := testSpec("echo", "text", ParamSpec{Kind: Argument, Key: "a", Required: true})
+	spec := testSpec("echo", "text", paramSpec{Kind: kindArgument, Key: "a", Required: true})
 	res, err := r.run(ctx, spec, p{A: "$(touch pwned); `id` * ~"}, nil)
 	if err != nil {
 		t.Fatal(err)

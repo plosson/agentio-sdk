@@ -8,18 +8,18 @@ import (
 	"time"
 )
 
-var loginSpec = &CommandSpec{
+var loginSpec = &commandSpec{
 	Path:   []string{"login"},
 	Output: "events",
-	Params: []ParamSpec{{Kind: Argument, Key: "hubUrl", Required: true}},
-	Events: &EventsSpec{Progress: []string{"code"}, Success: []string{"approved"}, Failure: []string{"denied", "expired", "error"}},
+	Params: []paramSpec{{Kind: kindArgument, Key: "hubUrl", Required: true}},
+	Events: &eventsSpec{Progress: []string{"code"}, Success: []string{"approved"}, Failure: []string{"denied", "expired", "error"}},
 }
 
 type loginParams struct {
 	HubUrl string `agentio:"hubUrl"`
 }
 
-func startLogin(t *testing.T, how string, spec *CommandSpec, extra ...string) *EventHandle {
+func startLogin(t *testing.T, how string, spec *commandSpec, extra ...string) *EventHandle {
 	t.Helper()
 	r := testRunner(t, WithEnv(append(append(os.Environ(), "FAKE_LOGIN="+how), extra...)))
 	h, err := r.events(context.Background(), spec, loginParams{HubUrl: "https://hub"}, nil)
@@ -98,7 +98,7 @@ func TestEventsCrashBeforeCode(t *testing.T) {
 }
 
 func TestEventsSuccessByExit(t *testing.T) {
-	noSuccess := &CommandSpec{Path: loginSpec.Path, Output: "events", Params: loginSpec.Params, Events: &EventsSpec{Progress: []string{"code"}, Failure: []string{"error"}}}
+	noSuccess := &commandSpec{Path: loginSpec.Path, Output: "events", Params: loginSpec.Params, Events: &eventsSpec{Progress: []string{"code"}, Failure: []string{"error"}}}
 	if done, err := startLogin(t, "quiet-success", noSuccess).Done(context.Background()); err != nil || done != nil {
 		t.Fatalf("exit 0 without success events: %v %v", done, err)
 	}

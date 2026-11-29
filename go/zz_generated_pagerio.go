@@ -22,7 +22,7 @@ type PagerioSendParams struct {
 	Message string `agentio:"message"`
 }
 
-var specPagerioSend = &CommandSpec{Path: []string{"pagerio", "send"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "details", Flag: "--details"}, {Kind: Value, Key: "link", Flag: "--link"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "idempotencyKey", Flag: "--idempotency-key"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "message"}}}
+var specPagerioSend = &commandSpec{Path: []string{"pagerio", "send"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "details", Flag: "--details"}, {Kind: kindValue, Key: "link", Flag: "--link"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "idempotencyKey", Flag: "--idempotency-key"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "message"}}}
 
 // PagerioProfileListParams are the parameters of `agentio pagerio profile list`.
 type PagerioProfileListParams struct {
@@ -30,7 +30,7 @@ type PagerioProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specPagerioProfileList = &CommandSpec{Path: []string{"pagerio", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specPagerioProfileList = &commandSpec{Path: []string{"pagerio", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // PagerioProfileUpdateParams are the parameters of `agentio pagerio profile update`.
 type PagerioProfileUpdateParams struct {
@@ -40,7 +40,7 @@ type PagerioProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specPagerioProfileUpdate = &CommandSpec{Path: []string{"pagerio", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specPagerioProfileUpdate = &commandSpec{Path: []string{"pagerio", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // PagerioProfileRenameParams are the parameters of `agentio pagerio profile rename`.
 type PagerioProfileRenameParams struct {
@@ -50,7 +50,7 @@ type PagerioProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specPagerioProfileRename = &CommandSpec{Path: []string{"pagerio", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specPagerioProfileRename = &commandSpec{Path: []string{"pagerio", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // PagerioProfileRemoveParams are the parameters of `agentio pagerio profile remove`.
 type PagerioProfileRemoveParams struct {
@@ -58,7 +58,7 @@ type PagerioProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specPagerioProfileRemove = &CommandSpec{Path: []string{"pagerio", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specPagerioProfileRemove = &commandSpec{Path: []string{"pagerio", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // PagerioProfileAddParams are the parameters of `agentio pagerio profile add`.
 type PagerioProfileAddParams struct {
@@ -70,7 +70,7 @@ type PagerioProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specPagerioProfileAdd = &CommandSpec{Path: []string{"pagerio", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "url", Flag: "--url"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specPagerioProfileAdd = &commandSpec{Path: []string{"pagerio", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "url", Flag: "--url"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // PagerioService holds `agentio pagerio`.
 type PagerioService struct {

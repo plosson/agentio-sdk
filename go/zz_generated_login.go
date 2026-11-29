@@ -16,7 +16,7 @@ type LoginParams struct {
 	HubUrl string `agentio:"hubUrl"`
 }
 
-var specLogin = &CommandSpec{Path: []string{"login"}, Output: "events", Params: []ParamSpec{{Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "scope", Flag: "--scope", Variadic: true}, {Kind: Switch, Key: "browser", Off: "--no-browser"}, {Kind: Argument, Key: "hubUrl", Required: true}}, Events: &EventsSpec{Progress: []string{"code"}, Success: []string{"approved"}, Failure: []string{"denied", "expired", "error"}}}
+var specLogin = &commandSpec{Path: []string{"login"}, Output: "events", Params: []paramSpec{{Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "scope", Flag: "--scope", Variadic: true}, {Kind: kindSwitch, Key: "browser", Off: "--no-browser"}, {Kind: kindArgument, Key: "hubUrl", Required: true}}, Events: &eventsSpec{Progress: []string{"code"}, Success: []string{"approved"}, Failure: []string{"denied", "expired", "error"}}}
 
 // LoginHandle follows `agentio login`.
 type LoginHandle struct{ *EventHandle }

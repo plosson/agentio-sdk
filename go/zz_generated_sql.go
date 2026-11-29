@@ -14,7 +14,7 @@ type SqlQueryParams struct {
 	Query string `agentio:"query"`
 }
 
-var specSqlQuery = &CommandSpec{Path: []string{"sql", "query"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Argument, Key: "query"}}}
+var specSqlQuery = &commandSpec{Path: []string{"sql", "query"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindArgument, Key: "query"}}}
 
 // SqlProfileListParams are the parameters of `agentio sql profile list`.
 type SqlProfileListParams struct {
@@ -22,7 +22,7 @@ type SqlProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specSqlProfileList = &CommandSpec{Path: []string{"sql", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specSqlProfileList = &commandSpec{Path: []string{"sql", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // SqlProfileUpdateParams are the parameters of `agentio sql profile update`.
 type SqlProfileUpdateParams struct {
@@ -32,7 +32,7 @@ type SqlProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSqlProfileUpdate = &CommandSpec{Path: []string{"sql", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specSqlProfileUpdate = &commandSpec{Path: []string{"sql", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // SqlProfileRenameParams are the parameters of `agentio sql profile rename`.
 type SqlProfileRenameParams struct {
@@ -42,7 +42,7 @@ type SqlProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specSqlProfileRename = &CommandSpec{Path: []string{"sql", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specSqlProfileRename = &commandSpec{Path: []string{"sql", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // SqlProfileRemoveParams are the parameters of `agentio sql profile remove`.
 type SqlProfileRemoveParams struct {
@@ -50,7 +50,7 @@ type SqlProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSqlProfileRemove = &CommandSpec{Path: []string{"sql", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specSqlProfileRemove = &commandSpec{Path: []string{"sql", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // SqlProfileAddParams are the parameters of `agentio sql profile add`.
 type SqlProfileAddParams struct {
@@ -62,7 +62,7 @@ type SqlProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSqlProfileAdd = &CommandSpec{Path: []string{"sql", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "interactive", On: "--interactive"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specSqlProfileAdd = &commandSpec{Path: []string{"sql", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "interactive", On: "--interactive"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // SqlService holds `agentio sql`.
 type SqlService struct {

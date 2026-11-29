@@ -15,7 +15,7 @@ type GmailListParams struct {
 	Limit string \`agentio:"limit"\`
 }
 
-var specGmailList = &CommandSpec{Path: []string{"gmail", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specGmailList = &commandSpec{Path: []string{"gmail", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // GmailDraftParams are the parameters of \`agentio gmail draft\`.
 type GmailDraftParams struct {
@@ -25,7 +25,7 @@ type GmailDraftParams struct {
 	Cc []string \`agentio:"cc"\`
 }
 
-var specGmailDraft = &CommandSpec{Path: []string{"gmail", "draft"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "cc", Flag: "--cc", Variadic: true}}}
+var specGmailDraft = &commandSpec{Path: []string{"gmail", "draft"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "cc", Flag: "--cc", Variadic: true}}}
 
 // GmailDraftDeleteParams are the parameters of \`agentio gmail draft delete\`.
 type GmailDraftDeleteParams struct {
@@ -33,7 +33,7 @@ type GmailDraftDeleteParams struct {
 	DraftId string \`agentio:"draftId"\`
 }
 
-var specGmailDraftDelete = &CommandSpec{Path: []string{"gmail", "draft", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Argument, Key: "draftId", Required: true}}}
+var specGmailDraftDelete = &commandSpec{Path: []string{"gmail", "draft", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "draftId", Required: true}}}
 
 // GmailProfileUpdateParams are the parameters of \`agentio gmail profile update\`.
 type GmailProfileUpdateParams struct {
@@ -41,7 +41,7 @@ type GmailProfileUpdateParams struct {
 	ReadOnly *bool \`agentio:"readOnly"\`
 }
 
-var specGmailProfileUpdate = &CommandSpec{Path: []string{"gmail", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGmailProfileUpdate = &commandSpec{Path: []string{"gmail", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GmailService holds \`agentio gmail\`.
 type GmailService struct {

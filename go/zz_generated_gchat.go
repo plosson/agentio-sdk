@@ -20,7 +20,7 @@ type GchatSendParams struct {
 	Message string `agentio:"message"`
 }
 
-var specGchatSend = &CommandSpec{Path: []string{"gchat", "send"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space"}, {Kind: Value, Key: "thread", Flag: "--thread"}, {Kind: Value, Key: "json", Flag: "--json", OptionalValue: true}, {Kind: Value, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: Argument, Key: "message"}}}
+var specGchatSend = &commandSpec{Path: []string{"gchat", "send"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space"}, {Kind: kindValue, Key: "thread", Flag: "--thread"}, {Kind: kindValue, Key: "json", Flag: "--json", OptionalValue: true}, {Kind: kindValue, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: kindArgument, Key: "message"}}}
 
 // GchatListParams are the parameters of `agentio gchat list`.
 type GchatListParams struct {
@@ -40,7 +40,7 @@ type GchatListParams struct {
 	Format string `agentio:"format"`
 }
 
-var specGchatList = &CommandSpec{Path: []string{"gchat", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space", Required: true}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "thread", Flag: "--thread"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "until", Flag: "--until"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specGchatList = &commandSpec{Path: []string{"gchat", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space", Required: true}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "thread", Flag: "--thread"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "until", Flag: "--until"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // GchatGetParams are the parameters of `agentio gchat get`.
 type GchatGetParams struct {
@@ -54,7 +54,7 @@ type GchatGetParams struct {
 	MessageId string `agentio:"messageId"`
 }
 
-var specGchatGet = &CommandSpec{Path: []string{"gchat", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space", Required: true}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "messageId", Required: true}}}
+var specGchatGet = &commandSpec{Path: []string{"gchat", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space", Required: true}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
 
 // GchatAttachmentsParams are the parameters of `agentio gchat attachments`.
 type GchatAttachmentsParams struct {
@@ -74,7 +74,7 @@ type GchatAttachmentsParams struct {
 	DryRun *bool `agentio:"dryRun"`
 }
 
-var specGchatAttachments = &CommandSpec{Path: []string{"gchat", "attachments"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space", Required: true}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "until", Flag: "--until"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}}}
+var specGchatAttachments = &commandSpec{Path: []string{"gchat", "attachments"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space", Required: true}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "until", Flag: "--until"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}}}
 
 // GchatDownloadParams are the parameters of `agentio gchat download`.
 type GchatDownloadParams struct {
@@ -86,7 +86,7 @@ type GchatDownloadParams struct {
 	Attachment string `agentio:"attachment"`
 }
 
-var specGchatDownload = &CommandSpec{Path: []string{"gchat", "download"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Argument, Key: "attachment", Required: true}}}
+var specGchatDownload = &commandSpec{Path: []string{"gchat", "download"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindArgument, Key: "attachment", Required: true}}}
 
 // GchatSpacesParams are the parameters of `agentio gchat spaces`.
 type GchatSpacesParams struct {
@@ -98,7 +98,7 @@ type GchatSpacesParams struct {
 	With string `agentio:"with"`
 }
 
-var specGchatSpaces = &CommandSpec{Path: []string{"gchat", "spaces"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "filter", Flag: "--filter"}, {Kind: Value, Key: "with", Flag: "--with"}}}
+var specGchatSpaces = &commandSpec{Path: []string{"gchat", "spaces"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "filter", Flag: "--filter"}, {Kind: kindValue, Key: "with", Flag: "--with"}}}
 
 // GchatMembersParams are the parameters of `agentio gchat members`.
 type GchatMembersParams struct {
@@ -108,7 +108,7 @@ type GchatMembersParams struct {
 	Space string `agentio:"space"`
 }
 
-var specGchatMembers = &CommandSpec{Path: []string{"gchat", "members"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "space", Flag: "--space", Required: true}}}
+var specGchatMembers = &commandSpec{Path: []string{"gchat", "members"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space", Required: true}}}
 
 // GchatUserParams are the parameters of `agentio gchat user`.
 type GchatUserParams struct {
@@ -118,7 +118,7 @@ type GchatUserParams struct {
 	UserId string `agentio:"userId"`
 }
 
-var specGchatUser = &CommandSpec{Path: []string{"gchat", "user"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "userId", Required: true}}}
+var specGchatUser = &commandSpec{Path: []string{"gchat", "user"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "userId", Required: true}}}
 
 // GchatDirectoryRefreshParams are the parameters of `agentio gchat directory refresh`.
 type GchatDirectoryRefreshParams struct {
@@ -126,7 +126,7 @@ type GchatDirectoryRefreshParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGchatDirectoryRefresh = &CommandSpec{Path: []string{"gchat", "directory", "refresh"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGchatDirectoryRefresh = &commandSpec{Path: []string{"gchat", "directory", "refresh"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GchatProfileListParams are the parameters of `agentio gchat profile list`.
 type GchatProfileListParams struct {
@@ -134,7 +134,7 @@ type GchatProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGchatProfileList = &CommandSpec{Path: []string{"gchat", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGchatProfileList = &commandSpec{Path: []string{"gchat", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GchatProfileUpdateParams are the parameters of `agentio gchat profile update`.
 type GchatProfileUpdateParams struct {
@@ -144,7 +144,7 @@ type GchatProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGchatProfileUpdate = &CommandSpec{Path: []string{"gchat", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGchatProfileUpdate = &commandSpec{Path: []string{"gchat", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GchatProfileRenameParams are the parameters of `agentio gchat profile rename`.
 type GchatProfileRenameParams struct {
@@ -154,7 +154,7 @@ type GchatProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGchatProfileRename = &CommandSpec{Path: []string{"gchat", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGchatProfileRename = &commandSpec{Path: []string{"gchat", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GchatProfileRemoveParams are the parameters of `agentio gchat profile remove`.
 type GchatProfileRemoveParams struct {
@@ -162,7 +162,7 @@ type GchatProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGchatProfileRemove = &CommandSpec{Path: []string{"gchat", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGchatProfileRemove = &commandSpec{Path: []string{"gchat", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GchatProfileAddParams are the parameters of `agentio gchat profile add`.
 type GchatProfileAddParams struct {
@@ -172,7 +172,7 @@ type GchatProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGchatProfileAdd = &CommandSpec{Path: []string{"gchat", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGchatProfileAdd = &commandSpec{Path: []string{"gchat", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GchatService holds `agentio gchat`.
 type GchatService struct {

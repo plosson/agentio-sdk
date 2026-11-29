@@ -1,21 +1,21 @@
 package agentio
 
-// ParamKind says how a parameter reaches the command line.
-type ParamKind int
+// paramKind says how a parameter reaches the command line.
+type paramKind int
 
 const (
-	// Argument is positional; arguments follow -- on the command line.
-	Argument ParamKind = iota
-	// Value is an option with a value: --flag value.
-	Value
-	// Switch is an option without a value: On for true, Off for false.
-	Switch
+	// kindArgument is positional; arguments follow -- on the command line.
+	kindArgument paramKind = iota
+	// kindValue is an option with a value: --flag value.
+	kindValue
+	// kindSwitch is an option without a value: On for true, Off for false.
+	kindSwitch
 )
 
-// ParamSpec describes one parameter of an agentio command; Key matches the
+// paramSpec describes one parameter of an agentio command; Key matches the
 // `agentio:"key"` tag of the command's parameters struct.
-type ParamSpec struct {
-	Kind          ParamKind
+type paramSpec struct {
+	Kind          paramKind
 	Key           string
 	Flag          string
 	Required      bool
@@ -24,17 +24,17 @@ type ParamSpec struct {
 	On, Off       string
 }
 
-// EventsSpec names the events an event command prints, one JSON object per line.
+// eventsSpec names the events an event command prints, one JSON object per line.
 // Without Success events, exiting 0 is the success.
-type EventsSpec struct {
+type eventsSpec struct {
 	Progress, Success, Failure []string
 }
 
-// CommandSpec describes how one agentio command is called. The generated
+// commandSpec describes how one agentio command is called. The generated
 // code holds one per command.
-type CommandSpec struct {
+type commandSpec struct {
 	Path   []string
 	Output string // "json", "text" or "events"
-	Params []ParamSpec
-	Events *EventsSpec
+	Params []paramSpec
+	Events *eventsSpec
 }

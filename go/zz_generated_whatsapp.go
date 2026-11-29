@@ -10,7 +10,7 @@ type WhatsappStatusParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specWhatsappStatus = &CommandSpec{Path: []string{"whatsapp", "status"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specWhatsappStatus = &commandSpec{Path: []string{"whatsapp", "status"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // WhatsappConversationsParams are the parameters of `agentio whatsapp conversations`.
 type WhatsappConversationsParams struct {
@@ -22,7 +22,7 @@ type WhatsappConversationsParams struct {
 	UnreadOnly *bool `agentio:"unreadOnly"`
 }
 
-var specWhatsappConversations = &CommandSpec{Path: []string{"whatsapp", "conversations"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "unreadOnly", On: "--unread-only"}}}
+var specWhatsappConversations = &commandSpec{Path: []string{"whatsapp", "conversations"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "unreadOnly", On: "--unread-only"}}}
 
 // WhatsappSendParams are the parameters of `agentio whatsapp send`.
 type WhatsappSendParams struct {
@@ -34,7 +34,7 @@ type WhatsappSendParams struct {
 	Message string `agentio:"message"`
 }
 
-var specWhatsappSend = &CommandSpec{Path: []string{"whatsapp", "send"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "recipient", Required: true}, {Kind: Argument, Key: "message"}}}
+var specWhatsappSend = &commandSpec{Path: []string{"whatsapp", "send"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "recipient", Required: true}, {Kind: kindArgument, Key: "message"}}}
 
 // WhatsappReadParams are the parameters of `agentio whatsapp read`.
 type WhatsappReadParams struct {
@@ -50,7 +50,7 @@ type WhatsappReadParams struct {
 	Chat string `agentio:"chat"`
 }
 
-var specWhatsappRead = &CommandSpec{Path: []string{"whatsapp", "read"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "last", Flag: "--last"}, {Kind: Value, Key: "downloadMedia", Flag: "--download-media"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readReceipts", Off: "--no-read-receipts"}, {Kind: Argument, Key: "chat", Required: true}}}
+var specWhatsappRead = &commandSpec{Path: []string{"whatsapp", "read"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "last", Flag: "--last"}, {Kind: kindValue, Key: "downloadMedia", Flag: "--download-media"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readReceipts", Off: "--no-read-receipts"}, {Kind: kindArgument, Key: "chat", Required: true}}}
 
 // WhatsappDownloadParams are the parameters of `agentio whatsapp download`.
 type WhatsappDownloadParams struct {
@@ -64,7 +64,7 @@ type WhatsappDownloadParams struct {
 	Messageid string `agentio:"messageid"`
 }
 
-var specWhatsappDownload = &CommandSpec{Path: []string{"whatsapp", "download"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "out", Flag: "--out"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "chat", Required: true}, {Kind: Argument, Key: "messageid", Required: true}}}
+var specWhatsappDownload = &commandSpec{Path: []string{"whatsapp", "download"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "chat", Required: true}, {Kind: kindArgument, Key: "messageid", Required: true}}}
 
 // WhatsappContactsParams are the parameters of `agentio whatsapp contacts`.
 type WhatsappContactsParams struct {
@@ -74,7 +74,7 @@ type WhatsappContactsParams struct {
 	Query string `agentio:"query"`
 }
 
-var specWhatsappContacts = &CommandSpec{Path: []string{"whatsapp", "contacts"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "query"}}}
+var specWhatsappContacts = &commandSpec{Path: []string{"whatsapp", "contacts"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "query"}}}
 
 // WhatsappProfileListParams are the parameters of `agentio whatsapp profile list`.
 type WhatsappProfileListParams struct {
@@ -82,7 +82,7 @@ type WhatsappProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specWhatsappProfileList = &CommandSpec{Path: []string{"whatsapp", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specWhatsappProfileList = &commandSpec{Path: []string{"whatsapp", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // WhatsappProfileUpdateParams are the parameters of `agentio whatsapp profile update`.
 type WhatsappProfileUpdateParams struct {
@@ -92,7 +92,7 @@ type WhatsappProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specWhatsappProfileUpdate = &CommandSpec{Path: []string{"whatsapp", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specWhatsappProfileUpdate = &commandSpec{Path: []string{"whatsapp", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // WhatsappProfileRenameParams are the parameters of `agentio whatsapp profile rename`.
 type WhatsappProfileRenameParams struct {
@@ -102,7 +102,7 @@ type WhatsappProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specWhatsappProfileRename = &CommandSpec{Path: []string{"whatsapp", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specWhatsappProfileRename = &commandSpec{Path: []string{"whatsapp", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // WhatsappProfileRemoveParams are the parameters of `agentio whatsapp profile remove`.
 type WhatsappProfileRemoveParams struct {
@@ -110,7 +110,7 @@ type WhatsappProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specWhatsappProfileRemove = &CommandSpec{Path: []string{"whatsapp", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specWhatsappProfileRemove = &commandSpec{Path: []string{"whatsapp", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // WhatsappProfileAddParams are the parameters of `agentio whatsapp profile add`.
 type WhatsappProfileAddParams struct {
@@ -122,7 +122,7 @@ type WhatsappProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specWhatsappProfileAdd = &CommandSpec{Path: []string{"whatsapp", "profile", "add"}, Output: "events", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "phone", Flag: "--phone"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}, Events: &EventsSpec{Progress: []string{"qr", "code"}, Success: []string{"paired"}, Failure: []string{"expired", "error"}}}
+var specWhatsappProfileAdd = &commandSpec{Path: []string{"whatsapp", "profile", "add"}, Output: "events", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "phone", Flag: "--phone"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}, Events: &eventsSpec{Progress: []string{"qr", "code"}, Success: []string{"paired"}, Failure: []string{"expired", "error"}}}
 
 // WhatsappProfileAddHandle follows `agentio whatsapp profile add`.
 type WhatsappProfileAddHandle struct{ *EventHandle }

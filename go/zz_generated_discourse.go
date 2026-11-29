@@ -14,7 +14,7 @@ type DiscourseListParams struct {
 	Page string `agentio:"page"`
 }
 
-var specDiscourseList = &CommandSpec{Path: []string{"discourse", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "category", Flag: "--category"}, {Kind: Value, Key: "page", Flag: "--page"}}}
+var specDiscourseList = &commandSpec{Path: []string{"discourse", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "category", Flag: "--category"}, {Kind: kindValue, Key: "page", Flag: "--page"}}}
 
 // DiscourseGetParams are the parameters of `agentio discourse get`.
 type DiscourseGetParams struct {
@@ -24,7 +24,7 @@ type DiscourseGetParams struct {
 	TopicId string `agentio:"topicId"`
 }
 
-var specDiscourseGet = &CommandSpec{Path: []string{"discourse", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "topicId", Required: true}}}
+var specDiscourseGet = &commandSpec{Path: []string{"discourse", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "topicId", Required: true}}}
 
 // DiscourseCategoriesParams are the parameters of `agentio discourse categories`.
 type DiscourseCategoriesParams struct {
@@ -32,7 +32,7 @@ type DiscourseCategoriesParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specDiscourseCategories = &CommandSpec{Path: []string{"discourse", "categories"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specDiscourseCategories = &commandSpec{Path: []string{"discourse", "categories"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // DiscourseProfileListParams are the parameters of `agentio discourse profile list`.
 type DiscourseProfileListParams struct {
@@ -40,7 +40,7 @@ type DiscourseProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specDiscourseProfileList = &CommandSpec{Path: []string{"discourse", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specDiscourseProfileList = &commandSpec{Path: []string{"discourse", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // DiscourseProfileUpdateParams are the parameters of `agentio discourse profile update`.
 type DiscourseProfileUpdateParams struct {
@@ -50,7 +50,7 @@ type DiscourseProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specDiscourseProfileUpdate = &CommandSpec{Path: []string{"discourse", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specDiscourseProfileUpdate = &commandSpec{Path: []string{"discourse", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // DiscourseProfileRenameParams are the parameters of `agentio discourse profile rename`.
 type DiscourseProfileRenameParams struct {
@@ -60,7 +60,7 @@ type DiscourseProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specDiscourseProfileRename = &CommandSpec{Path: []string{"discourse", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specDiscourseProfileRename = &commandSpec{Path: []string{"discourse", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // DiscourseProfileRemoveParams are the parameters of `agentio discourse profile remove`.
 type DiscourseProfileRemoveParams struct {
@@ -68,7 +68,7 @@ type DiscourseProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specDiscourseProfileRemove = &CommandSpec{Path: []string{"discourse", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specDiscourseProfileRemove = &commandSpec{Path: []string{"discourse", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // DiscourseProfileAddParams are the parameters of `agentio discourse profile add`.
 type DiscourseProfileAddParams struct {
@@ -78,7 +78,7 @@ type DiscourseProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specDiscourseProfileAdd = &CommandSpec{Path: []string{"discourse", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specDiscourseProfileAdd = &commandSpec{Path: []string{"discourse", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // DiscourseService holds `agentio discourse`.
 type DiscourseService struct {

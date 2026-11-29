@@ -16,7 +16,7 @@ type FalcoPeppolListParams struct {
 	Format string `agentio:"format"`
 }
 
-var specFalcoPeppolList = &CommandSpec{Path: []string{"falco", "peppol", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "sender", Flag: "--sender"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specFalcoPeppolList = &commandSpec{Path: []string{"falco", "peppol", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "sender", Flag: "--sender"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // FalcoPeppolGetParams are the parameters of `agentio falco peppol get`.
 type FalcoPeppolGetParams struct {
@@ -30,7 +30,7 @@ type FalcoPeppolGetParams struct {
 	Id string `agentio:"id"`
 }
 
-var specFalcoPeppolGet = &CommandSpec{Path: []string{"falco", "peppol", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Switch, Key: "extractPdf", On: "--extract-pdf"}, {Kind: Argument, Key: "id", Required: true}}}
+var specFalcoPeppolGet = &commandSpec{Path: []string{"falco", "peppol", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindSwitch, Key: "extractPdf", On: "--extract-pdf"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // FalcoPeppolSyncParams are the parameters of `agentio falco peppol sync`.
 type FalcoPeppolSyncParams struct {
@@ -48,7 +48,7 @@ type FalcoPeppolSyncParams struct {
 	Force *bool `agentio:"force"`
 }
 
-var specFalcoPeppolSync = &CommandSpec{Path: []string{"falco", "peppol", "sync"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "output", Flag: "--output", Required: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "sender", Flag: "--sender"}, {Kind: Switch, Key: "extractPdf", On: "--extract-pdf"}, {Kind: Switch, Key: "force", On: "--force"}}}
+var specFalcoPeppolSync = &commandSpec{Path: []string{"falco", "peppol", "sync"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "sender", Flag: "--sender"}, {Kind: kindSwitch, Key: "extractPdf", On: "--extract-pdf"}, {Kind: kindSwitch, Key: "force", On: "--force"}}}
 
 // FalcoPeppolMarkPaidParams are the parameters of `agentio falco peppol mark-paid`.
 type FalcoPeppolMarkPaidParams struct {
@@ -64,7 +64,7 @@ type FalcoPeppolMarkPaidParams struct {
 	Ref string `agentio:"ref"`
 }
 
-var specFalcoPeppolMarkPaid = &CommandSpec{Path: []string{"falco", "peppol", "mark-paid"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "status", Flag: "--status"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Switch, Key: "unpaid", On: "--unpaid"}, {Kind: Argument, Key: "ref", Required: true}}}
+var specFalcoPeppolMarkPaid = &commandSpec{Path: []string{"falco", "peppol", "mark-paid"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "status", Flag: "--status"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindSwitch, Key: "unpaid", On: "--unpaid"}, {Kind: kindArgument, Key: "ref", Required: true}}}
 
 // FalcoPeppolImportParams are the parameters of `agentio falco peppol import`.
 type FalcoPeppolImportParams struct {
@@ -78,7 +78,7 @@ type FalcoPeppolImportParams struct {
 	Ref string `agentio:"ref"`
 }
 
-var specFalcoPeppolImport = &CommandSpec{Path: []string{"falco", "peppol", "import"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}, {Kind: Argument, Key: "ref", Required: true}}}
+var specFalcoPeppolImport = &commandSpec{Path: []string{"falco", "peppol", "import"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "ref", Required: true}}}
 
 // FalcoInvoicesSyncParams are the parameters of `agentio falco invoices sync`.
 type FalcoInvoicesSyncParams struct {
@@ -96,7 +96,7 @@ type FalcoInvoicesSyncParams struct {
 	Force *bool `agentio:"force"`
 }
 
-var specFalcoInvoicesSync = &CommandSpec{Path: []string{"falco", "invoices", "sync"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "output", Flag: "--output", Required: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "customer", Flag: "--customer"}, {Kind: Value, Key: "include", Flag: "--include"}, {Kind: Switch, Key: "force", On: "--force"}}}
+var specFalcoInvoicesSync = &commandSpec{Path: []string{"falco", "invoices", "sync"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "customer", Flag: "--customer"}, {Kind: kindValue, Key: "include", Flag: "--include"}, {Kind: kindSwitch, Key: "force", On: "--force"}}}
 
 // FalcoProfileListParams are the parameters of `agentio falco profile list`.
 type FalcoProfileListParams struct {
@@ -104,7 +104,7 @@ type FalcoProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specFalcoProfileList = &CommandSpec{Path: []string{"falco", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specFalcoProfileList = &commandSpec{Path: []string{"falco", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // FalcoProfileUpdateParams are the parameters of `agentio falco profile update`.
 type FalcoProfileUpdateParams struct {
@@ -114,7 +114,7 @@ type FalcoProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specFalcoProfileUpdate = &CommandSpec{Path: []string{"falco", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specFalcoProfileUpdate = &commandSpec{Path: []string{"falco", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // FalcoProfileRenameParams are the parameters of `agentio falco profile rename`.
 type FalcoProfileRenameParams struct {
@@ -124,7 +124,7 @@ type FalcoProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specFalcoProfileRename = &CommandSpec{Path: []string{"falco", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specFalcoProfileRename = &commandSpec{Path: []string{"falco", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // FalcoProfileRemoveParams are the parameters of `agentio falco profile remove`.
 type FalcoProfileRemoveParams struct {
@@ -132,7 +132,7 @@ type FalcoProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specFalcoProfileRemove = &CommandSpec{Path: []string{"falco", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specFalcoProfileRemove = &commandSpec{Path: []string{"falco", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // FalcoProfileAddParams are the parameters of `agentio falco profile add`.
 type FalcoProfileAddParams struct {
@@ -142,7 +142,7 @@ type FalcoProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specFalcoProfileAdd = &CommandSpec{Path: []string{"falco", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specFalcoProfileAdd = &commandSpec{Path: []string{"falco", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // FalcoService holds `agentio falco`.
 type FalcoService struct {

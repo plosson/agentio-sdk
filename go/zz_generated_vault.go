@@ -8,7 +8,7 @@ import "context"
 type VaultStatusParams struct {
 }
 
-var specVaultStatus = &CommandSpec{Path: []string{"vault", "status"}, Output: "json", Params: []ParamSpec{}}
+var specVaultStatus = &commandSpec{Path: []string{"vault", "status"}, Output: "json", Params: []paramSpec{}}
 
 // VaultService holds `agentio vault`.
 type VaultService struct {

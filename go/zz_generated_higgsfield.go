@@ -20,7 +20,7 @@ type HiggsfieldRunParams struct {
 	ModelId string `agentio:"modelId"`
 }
 
-var specHiggsfieldRun = &CommandSpec{Path: []string{"higgsfield", "run"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "arg", Flag: "--arg", Variadic: true}, {Kind: Value, Key: "jsonBody", Flag: "--json-body"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "wait", Off: "--no-wait"}, {Kind: Argument, Key: "modelId", Required: true}}}
+var specHiggsfieldRun = &commandSpec{Path: []string{"higgsfield", "run"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "arg", Flag: "--arg", Variadic: true}, {Kind: kindValue, Key: "jsonBody", Flag: "--json-body"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "wait", Off: "--no-wait"}, {Kind: kindArgument, Key: "modelId", Required: true}}}
 
 // HiggsfieldEstimateParams are the parameters of `agentio higgsfield estimate`.
 type HiggsfieldEstimateParams struct {
@@ -34,7 +34,7 @@ type HiggsfieldEstimateParams struct {
 	ModelId string `agentio:"modelId"`
 }
 
-var specHiggsfieldEstimate = &CommandSpec{Path: []string{"higgsfield", "estimate"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "arg", Flag: "--arg", Variadic: true}, {Kind: Value, Key: "jsonBody", Flag: "--json-body"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "modelId", Required: true}}}
+var specHiggsfieldEstimate = &commandSpec{Path: []string{"higgsfield", "estimate"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "arg", Flag: "--arg", Variadic: true}, {Kind: kindValue, Key: "jsonBody", Flag: "--json-body"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "modelId", Required: true}}}
 
 // HiggsfieldUploadParams are the parameters of `agentio higgsfield upload`.
 type HiggsfieldUploadParams struct {
@@ -44,7 +44,7 @@ type HiggsfieldUploadParams struct {
 	File []string `agentio:"file"`
 }
 
-var specHiggsfieldUpload = &CommandSpec{Path: []string{"higgsfield", "upload"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "file", Required: true, Variadic: true}}}
+var specHiggsfieldUpload = &commandSpec{Path: []string{"higgsfield", "upload"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "file", Required: true, Variadic: true}}}
 
 // HiggsfieldStatusParams are the parameters of `agentio higgsfield status`.
 type HiggsfieldStatusParams struct {
@@ -56,7 +56,7 @@ type HiggsfieldStatusParams struct {
 	RequestId string `agentio:"requestId"`
 }
 
-var specHiggsfieldStatus = &CommandSpec{Path: []string{"higgsfield", "status"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "follow", On: "--follow"}, {Kind: Argument, Key: "requestId", Required: true}}}
+var specHiggsfieldStatus = &commandSpec{Path: []string{"higgsfield", "status"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "follow", On: "--follow"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
 
 // HiggsfieldFetchParams are the parameters of `agentio higgsfield fetch`.
 type HiggsfieldFetchParams struct {
@@ -70,7 +70,7 @@ type HiggsfieldFetchParams struct {
 	RequestId string `agentio:"requestId"`
 }
 
-var specHiggsfieldFetch = &CommandSpec{Path: []string{"higgsfield", "fetch"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "output", Flag: "--output"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "wait", On: "--wait"}, {Kind: Argument, Key: "requestId", Required: true}}}
+var specHiggsfieldFetch = &commandSpec{Path: []string{"higgsfield", "fetch"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "wait", On: "--wait"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
 
 // HiggsfieldCancelParams are the parameters of `agentio higgsfield cancel`.
 type HiggsfieldCancelParams struct {
@@ -80,7 +80,7 @@ type HiggsfieldCancelParams struct {
 	RequestId string `agentio:"requestId"`
 }
 
-var specHiggsfieldCancel = &CommandSpec{Path: []string{"higgsfield", "cancel"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "requestId", Required: true}}}
+var specHiggsfieldCancel = &commandSpec{Path: []string{"higgsfield", "cancel"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
 
 // HiggsfieldDeleteParams are the parameters of `agentio higgsfield delete`.
 type HiggsfieldDeleteParams struct {
@@ -90,7 +90,7 @@ type HiggsfieldDeleteParams struct {
 	RequestId string `agentio:"requestId"`
 }
 
-var specHiggsfieldDelete = &CommandSpec{Path: []string{"higgsfield", "delete"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "requestId", Required: true}}}
+var specHiggsfieldDelete = &commandSpec{Path: []string{"higgsfield", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
 
 // HiggsfieldListParams are the parameters of `agentio higgsfield list`.
 type HiggsfieldListParams struct {
@@ -100,7 +100,7 @@ type HiggsfieldListParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specHiggsfieldList = &CommandSpec{Path: []string{"higgsfield", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specHiggsfieldList = &commandSpec{Path: []string{"higgsfield", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // HiggsfieldProfileListParams are the parameters of `agentio higgsfield profile list`.
 type HiggsfieldProfileListParams struct {
@@ -108,7 +108,7 @@ type HiggsfieldProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specHiggsfieldProfileList = &CommandSpec{Path: []string{"higgsfield", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specHiggsfieldProfileList = &commandSpec{Path: []string{"higgsfield", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // HiggsfieldProfileUpdateParams are the parameters of `agentio higgsfield profile update`.
 type HiggsfieldProfileUpdateParams struct {
@@ -118,7 +118,7 @@ type HiggsfieldProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specHiggsfieldProfileUpdate = &CommandSpec{Path: []string{"higgsfield", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specHiggsfieldProfileUpdate = &commandSpec{Path: []string{"higgsfield", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // HiggsfieldProfileRenameParams are the parameters of `agentio higgsfield profile rename`.
 type HiggsfieldProfileRenameParams struct {
@@ -128,7 +128,7 @@ type HiggsfieldProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specHiggsfieldProfileRename = &CommandSpec{Path: []string{"higgsfield", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specHiggsfieldProfileRename = &commandSpec{Path: []string{"higgsfield", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // HiggsfieldProfileRemoveParams are the parameters of `agentio higgsfield profile remove`.
 type HiggsfieldProfileRemoveParams struct {
@@ -136,7 +136,7 @@ type HiggsfieldProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specHiggsfieldProfileRemove = &CommandSpec{Path: []string{"higgsfield", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specHiggsfieldProfileRemove = &commandSpec{Path: []string{"higgsfield", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // HiggsfieldProfileAddParams are the parameters of `agentio higgsfield profile add`.
 type HiggsfieldProfileAddParams struct {
@@ -148,7 +148,7 @@ type HiggsfieldProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specHiggsfieldProfileAdd = &CommandSpec{Path: []string{"higgsfield", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "key", Flag: "--key"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specHiggsfieldProfileAdd = &commandSpec{Path: []string{"higgsfield", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "key", Flag: "--key"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // HiggsfieldService holds `agentio higgsfield`.
 type HiggsfieldService struct {

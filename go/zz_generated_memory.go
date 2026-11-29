@@ -22,7 +22,7 @@ type MemoryAddParams struct {
 	Time string `agentio:"time"`
 }
 
-var specMemoryAdd = &CommandSpec{Path: []string{"memory", "add"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "ref", Flag: "--ref", Required: true}, {Kind: Value, Key: "url", Flag: "--url"}, {Kind: Value, Key: "text", Flag: "--text"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "time", Flag: "--time"}}}
+var specMemoryAdd = &commandSpec{Path: []string{"memory", "add"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "ref", Flag: "--ref", Required: true}, {Kind: kindValue, Key: "url", Flag: "--url"}, {Kind: kindValue, Key: "text", Flag: "--text"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "time", Flag: "--time"}}}
 
 // MemorySearchParams are the parameters of `agentio memory search`.
 type MemorySearchParams struct {
@@ -38,7 +38,7 @@ type MemorySearchParams struct {
 	Query string `agentio:"query"`
 }
 
-var specMemorySearch = &CommandSpec{Path: []string{"memory", "search"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "group", Flag: "--group", Variadic: true}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "scan", Flag: "--scan"}, {Kind: Argument, Key: "query", Required: true}}}
+var specMemorySearch = &commandSpec{Path: []string{"memory", "search"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "group", Flag: "--group", Variadic: true}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "scan", Flag: "--scan"}, {Kind: kindArgument, Key: "query", Required: true}}}
 
 // MemoryEntityParams are the parameters of `agentio memory entity`.
 type MemoryEntityParams struct {
@@ -54,7 +54,7 @@ type MemoryEntityParams struct {
 	Name string `agentio:"name"`
 }
 
-var specMemoryEntity = &CommandSpec{Path: []string{"memory", "entity"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "scan", Flag: "--scan"}, {Kind: Argument, Key: "name", Required: true}}}
+var specMemoryEntity = &commandSpec{Path: []string{"memory", "entity"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "scan", Flag: "--scan"}, {Kind: kindArgument, Key: "name", Required: true}}}
 
 // MemoryEpisodesParams are the parameters of `agentio memory episodes`.
 type MemoryEpisodesParams struct {
@@ -70,7 +70,7 @@ type MemoryEpisodesParams struct {
 	Scan string `agentio:"scan"`
 }
 
-var specMemoryEpisodes = &CommandSpec{Path: []string{"memory", "episodes"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "ref", Flag: "--ref"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "scan", Flag: "--scan"}}}
+var specMemoryEpisodes = &commandSpec{Path: []string{"memory", "episodes"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "ref", Flag: "--ref"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "scan", Flag: "--scan"}}}
 
 // MemoryForgetParams are the parameters of `agentio memory forget`.
 type MemoryForgetParams struct {
@@ -88,7 +88,7 @@ type MemoryForgetParams struct {
 	Yes *bool `agentio:"yes"`
 }
 
-var specMemoryForget = &CommandSpec{Path: []string{"memory", "forget"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "ref", Flag: "--ref", Required: true}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "scan", Flag: "--scan"}, {Kind: Switch, Key: "keepFacts", On: "--keep-facts"}, {Kind: Switch, Key: "yes", On: "--yes"}}}
+var specMemoryForget = &commandSpec{Path: []string{"memory", "forget"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "ref", Flag: "--ref", Required: true}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "scan", Flag: "--scan"}, {Kind: kindSwitch, Key: "keepFacts", On: "--keep-facts"}, {Kind: kindSwitch, Key: "yes", On: "--yes"}}}
 
 // MemoryProfileListParams are the parameters of `agentio memory profile list`.
 type MemoryProfileListParams struct {
@@ -96,7 +96,7 @@ type MemoryProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specMemoryProfileList = &CommandSpec{Path: []string{"memory", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specMemoryProfileList = &commandSpec{Path: []string{"memory", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // MemoryProfileUpdateParams are the parameters of `agentio memory profile update`.
 type MemoryProfileUpdateParams struct {
@@ -106,7 +106,7 @@ type MemoryProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specMemoryProfileUpdate = &CommandSpec{Path: []string{"memory", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specMemoryProfileUpdate = &commandSpec{Path: []string{"memory", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // MemoryProfileRenameParams are the parameters of `agentio memory profile rename`.
 type MemoryProfileRenameParams struct {
@@ -116,7 +116,7 @@ type MemoryProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specMemoryProfileRename = &CommandSpec{Path: []string{"memory", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specMemoryProfileRename = &commandSpec{Path: []string{"memory", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // MemoryProfileRemoveParams are the parameters of `agentio memory profile remove`.
 type MemoryProfileRemoveParams struct {
@@ -124,7 +124,7 @@ type MemoryProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specMemoryProfileRemove = &CommandSpec{Path: []string{"memory", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specMemoryProfileRemove = &commandSpec{Path: []string{"memory", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // MemoryProfileAddParams are the parameters of `agentio memory profile add`.
 type MemoryProfileAddParams struct {
@@ -142,7 +142,7 @@ type MemoryProfileAddParams struct {
 	Name string `agentio:"name"`
 }
 
-var specMemoryProfileAdd = &CommandSpec{Path: []string{"memory", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "url", Flag: "--url"}, {Kind: Value, Key: "group", Flag: "--group"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "tokenStdin", On: "--token-stdin"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}, {Kind: Argument, Key: "name"}}}
+var specMemoryProfileAdd = &commandSpec{Path: []string{"memory", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "url", Flag: "--url"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "tokenStdin", On: "--token-stdin"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}, {Kind: kindArgument, Key: "name"}}}
 
 // MemoryService holds `agentio memory`.
 type MemoryService struct {

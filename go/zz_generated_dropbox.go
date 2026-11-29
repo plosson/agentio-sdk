@@ -18,7 +18,7 @@ type DropboxListParams struct {
 	Path string `agentio:"path"`
 }
 
-var specDropboxList = &CommandSpec{Path: []string{"dropbox", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Switch, Key: "recursive", On: "--recursive"}, {Kind: Switch, Key: "folders", On: "--folders"}, {Kind: Argument, Key: "path"}}}
+var specDropboxList = &commandSpec{Path: []string{"dropbox", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindSwitch, Key: "recursive", On: "--recursive"}, {Kind: kindSwitch, Key: "folders", On: "--folders"}, {Kind: kindArgument, Key: "path"}}}
 
 // DropboxGetParams are the parameters of `agentio dropbox get`.
 type DropboxGetParams struct {
@@ -28,7 +28,7 @@ type DropboxGetParams struct {
 	Path string `agentio:"path"`
 }
 
-var specDropboxGet = &CommandSpec{Path: []string{"dropbox", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "path", Required: true}}}
+var specDropboxGet = &commandSpec{Path: []string{"dropbox", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "path", Required: true}}}
 
 // DropboxSearchParams are the parameters of `agentio dropbox search`.
 type DropboxSearchParams struct {
@@ -44,7 +44,7 @@ type DropboxSearchParams struct {
 	FilenameOnly *bool `agentio:"filenameOnly"`
 }
 
-var specDropboxSearch = &CommandSpec{Path: []string{"dropbox", "search"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "query", Flag: "--query", Required: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "path", Flag: "--path"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Switch, Key: "filenameOnly", On: "--filename-only"}}}
+var specDropboxSearch = &commandSpec{Path: []string{"dropbox", "search"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "query", Flag: "--query", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "path", Flag: "--path"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindSwitch, Key: "filenameOnly", On: "--filename-only"}}}
 
 // DropboxDownloadParams are the parameters of `agentio dropbox download`.
 type DropboxDownloadParams struct {
@@ -56,7 +56,7 @@ type DropboxDownloadParams struct {
 	Path string `agentio:"path"`
 }
 
-var specDropboxDownload = &CommandSpec{Path: []string{"dropbox", "download"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Argument, Key: "path", Required: true}}}
+var specDropboxDownload = &commandSpec{Path: []string{"dropbox", "download"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "path", Required: true}}}
 
 // DropboxPutParams are the parameters of `agentio dropbox put`.
 type DropboxPutParams struct {
@@ -70,7 +70,7 @@ type DropboxPutParams struct {
 	FilePath string `agentio:"filePath"`
 }
 
-var specDropboxPut = &CommandSpec{Path: []string{"dropbox", "put"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "path", Flag: "--path"}, {Kind: Switch, Key: "overwrite", On: "--overwrite"}, {Kind: Argument, Key: "filePath", Required: true}}}
+var specDropboxPut = &commandSpec{Path: []string{"dropbox", "put"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "path", Flag: "--path"}, {Kind: kindSwitch, Key: "overwrite", On: "--overwrite"}, {Kind: kindArgument, Key: "filePath", Required: true}}}
 
 // DropboxMkdirParams are the parameters of `agentio dropbox mkdir`.
 type DropboxMkdirParams struct {
@@ -80,7 +80,7 @@ type DropboxMkdirParams struct {
 	Path string `agentio:"path"`
 }
 
-var specDropboxMkdir = &CommandSpec{Path: []string{"dropbox", "mkdir"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "path", Required: true}}}
+var specDropboxMkdir = &commandSpec{Path: []string{"dropbox", "mkdir"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "path", Required: true}}}
 
 // DropboxMoveParams are the parameters of `agentio dropbox move`.
 type DropboxMoveParams struct {
@@ -92,7 +92,7 @@ type DropboxMoveParams struct {
 	To string `agentio:"to"`
 }
 
-var specDropboxMove = &CommandSpec{Path: []string{"dropbox", "move"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "from", Required: true}, {Kind: Argument, Key: "to", Required: true}}}
+var specDropboxMove = &commandSpec{Path: []string{"dropbox", "move"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "from", Required: true}, {Kind: kindArgument, Key: "to", Required: true}}}
 
 // DropboxCopyParams are the parameters of `agentio dropbox copy`.
 type DropboxCopyParams struct {
@@ -104,7 +104,7 @@ type DropboxCopyParams struct {
 	To string `agentio:"to"`
 }
 
-var specDropboxCopy = &CommandSpec{Path: []string{"dropbox", "copy"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "from", Required: true}, {Kind: Argument, Key: "to", Required: true}}}
+var specDropboxCopy = &commandSpec{Path: []string{"dropbox", "copy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "from", Required: true}, {Kind: kindArgument, Key: "to", Required: true}}}
 
 // DropboxDeleteParams are the parameters of `agentio dropbox delete`.
 type DropboxDeleteParams struct {
@@ -116,7 +116,7 @@ type DropboxDeleteParams struct {
 	Path string `agentio:"path"`
 }
 
-var specDropboxDelete = &CommandSpec{Path: []string{"dropbox", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "path", Required: true}}}
+var specDropboxDelete = &commandSpec{Path: []string{"dropbox", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "path", Required: true}}}
 
 // DropboxLinkParams are the parameters of `agentio dropbox link`.
 type DropboxLinkParams struct {
@@ -128,7 +128,7 @@ type DropboxLinkParams struct {
 	Path string `agentio:"path"`
 }
 
-var specDropboxLink = &CommandSpec{Path: []string{"dropbox", "link"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "temporary", On: "--temporary"}, {Kind: Argument, Key: "path", Required: true}}}
+var specDropboxLink = &commandSpec{Path: []string{"dropbox", "link"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "temporary", On: "--temporary"}, {Kind: kindArgument, Key: "path", Required: true}}}
 
 // DropboxAccountParams are the parameters of `agentio dropbox account`.
 type DropboxAccountParams struct {
@@ -136,7 +136,7 @@ type DropboxAccountParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specDropboxAccount = &CommandSpec{Path: []string{"dropbox", "account"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specDropboxAccount = &commandSpec{Path: []string{"dropbox", "account"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // DropboxProfileListParams are the parameters of `agentio dropbox profile list`.
 type DropboxProfileListParams struct {
@@ -144,7 +144,7 @@ type DropboxProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specDropboxProfileList = &CommandSpec{Path: []string{"dropbox", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specDropboxProfileList = &commandSpec{Path: []string{"dropbox", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // DropboxProfileUpdateParams are the parameters of `agentio dropbox profile update`.
 type DropboxProfileUpdateParams struct {
@@ -154,7 +154,7 @@ type DropboxProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specDropboxProfileUpdate = &CommandSpec{Path: []string{"dropbox", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specDropboxProfileUpdate = &commandSpec{Path: []string{"dropbox", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // DropboxProfileRenameParams are the parameters of `agentio dropbox profile rename`.
 type DropboxProfileRenameParams struct {
@@ -164,7 +164,7 @@ type DropboxProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specDropboxProfileRename = &CommandSpec{Path: []string{"dropbox", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specDropboxProfileRename = &commandSpec{Path: []string{"dropbox", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // DropboxProfileRemoveParams are the parameters of `agentio dropbox profile remove`.
 type DropboxProfileRemoveParams struct {
@@ -172,7 +172,7 @@ type DropboxProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specDropboxProfileRemove = &CommandSpec{Path: []string{"dropbox", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specDropboxProfileRemove = &commandSpec{Path: []string{"dropbox", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // DropboxProfileAddParams are the parameters of `agentio dropbox profile add`.
 type DropboxProfileAddParams struct {
@@ -184,7 +184,7 @@ type DropboxProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specDropboxProfileAdd = &CommandSpec{Path: []string{"dropbox", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "appKey", Flag: "--app-key"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specDropboxProfileAdd = &commandSpec{Path: []string{"dropbox", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "appKey", Flag: "--app-key"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // DropboxService holds `agentio dropbox`.
 type DropboxService struct {

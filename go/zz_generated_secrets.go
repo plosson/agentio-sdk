@@ -14,7 +14,7 @@ type SecretsSetParams struct {
 	Value string `agentio:"value"`
 }
 
-var specSecretsSet = &CommandSpec{Path: []string{"secrets", "set"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "key", Required: true}, {Kind: Argument, Key: "value"}}}
+var specSecretsSet = &commandSpec{Path: []string{"secrets", "set"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "key", Required: true}, {Kind: kindArgument, Key: "value"}}}
 
 // SecretsGetParams are the parameters of `agentio secrets get`.
 type SecretsGetParams struct {
@@ -24,7 +24,7 @@ type SecretsGetParams struct {
 	Key string `agentio:"key"`
 }
 
-var specSecretsGet = &CommandSpec{Path: []string{"secrets", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "key", Required: true}}}
+var specSecretsGet = &commandSpec{Path: []string{"secrets", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "key", Required: true}}}
 
 // SecretsListParams are the parameters of `agentio secrets list`.
 type SecretsListParams struct {
@@ -34,7 +34,7 @@ type SecretsListParams struct {
 	Reveal *bool `agentio:"reveal"`
 }
 
-var specSecretsList = &CommandSpec{Path: []string{"secrets", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "reveal", On: "--reveal"}}}
+var specSecretsList = &commandSpec{Path: []string{"secrets", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "reveal", On: "--reveal"}}}
 
 // SecretsUnsetParams are the parameters of `agentio secrets unset`.
 type SecretsUnsetParams struct {
@@ -44,7 +44,7 @@ type SecretsUnsetParams struct {
 	Key string `agentio:"key"`
 }
 
-var specSecretsUnset = &CommandSpec{Path: []string{"secrets", "unset"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "key", Required: true}}}
+var specSecretsUnset = &commandSpec{Path: []string{"secrets", "unset"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "key", Required: true}}}
 
 // SecretsImportParams are the parameters of `agentio secrets import`.
 type SecretsImportParams struct {
@@ -54,7 +54,7 @@ type SecretsImportParams struct {
 	File string `agentio:"file"`
 }
 
-var specSecretsImport = &CommandSpec{Path: []string{"secrets", "import"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "file", Required: true}}}
+var specSecretsImport = &commandSpec{Path: []string{"secrets", "import"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "file", Required: true}}}
 
 // SecretsExecParams are the parameters of `agentio secrets exec`.
 type SecretsExecParams struct {
@@ -64,7 +64,7 @@ type SecretsExecParams struct {
 	Command []string `agentio:"command"`
 }
 
-var specSecretsExec = &CommandSpec{Path: []string{"secrets", "exec"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "command", Variadic: true}}}
+var specSecretsExec = &commandSpec{Path: []string{"secrets", "exec"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "command", Variadic: true}}}
 
 // SecretsProfileListParams are the parameters of `agentio secrets profile list`.
 type SecretsProfileListParams struct {
@@ -72,7 +72,7 @@ type SecretsProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specSecretsProfileList = &CommandSpec{Path: []string{"secrets", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specSecretsProfileList = &commandSpec{Path: []string{"secrets", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // SecretsProfileUpdateParams are the parameters of `agentio secrets profile update`.
 type SecretsProfileUpdateParams struct {
@@ -82,7 +82,7 @@ type SecretsProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSecretsProfileUpdate = &CommandSpec{Path: []string{"secrets", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specSecretsProfileUpdate = &commandSpec{Path: []string{"secrets", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // SecretsProfileRenameParams are the parameters of `agentio secrets profile rename`.
 type SecretsProfileRenameParams struct {
@@ -92,7 +92,7 @@ type SecretsProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specSecretsProfileRename = &CommandSpec{Path: []string{"secrets", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specSecretsProfileRename = &commandSpec{Path: []string{"secrets", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // SecretsProfileRemoveParams are the parameters of `agentio secrets profile remove`.
 type SecretsProfileRemoveParams struct {
@@ -100,7 +100,7 @@ type SecretsProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSecretsProfileRemove = &CommandSpec{Path: []string{"secrets", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specSecretsProfileRemove = &commandSpec{Path: []string{"secrets", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // SecretsProfileAddParams are the parameters of `agentio secrets profile add`.
 type SecretsProfileAddParams struct {
@@ -110,7 +110,7 @@ type SecretsProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSecretsProfileAdd = &CommandSpec{Path: []string{"secrets", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specSecretsProfileAdd = &commandSpec{Path: []string{"secrets", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // SecretsService holds `agentio secrets`.
 type SecretsService struct {

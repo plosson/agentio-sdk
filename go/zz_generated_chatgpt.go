@@ -18,7 +18,7 @@ type ChatgptAskParams struct {
 	Prompt string `agentio:"prompt"`
 }
 
-var specChatgptAsk = &CommandSpec{Path: []string{"chatgpt", "ask"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "system", Flag: "--system"}, {Kind: Value, Key: "effort", Flag: "--effort"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "prompt"}}}
+var specChatgptAsk = &commandSpec{Path: []string{"chatgpt", "ask"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "system", Flag: "--system"}, {Kind: kindValue, Key: "effort", Flag: "--effort"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "prompt"}}}
 
 // ChatgptProfileListParams are the parameters of `agentio chatgpt profile list`.
 type ChatgptProfileListParams struct {
@@ -26,7 +26,7 @@ type ChatgptProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specChatgptProfileList = &CommandSpec{Path: []string{"chatgpt", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specChatgptProfileList = &commandSpec{Path: []string{"chatgpt", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // ChatgptProfileUpdateParams are the parameters of `agentio chatgpt profile update`.
 type ChatgptProfileUpdateParams struct {
@@ -36,7 +36,7 @@ type ChatgptProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specChatgptProfileUpdate = &CommandSpec{Path: []string{"chatgpt", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specChatgptProfileUpdate = &commandSpec{Path: []string{"chatgpt", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // ChatgptProfileRenameParams are the parameters of `agentio chatgpt profile rename`.
 type ChatgptProfileRenameParams struct {
@@ -46,7 +46,7 @@ type ChatgptProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specChatgptProfileRename = &CommandSpec{Path: []string{"chatgpt", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specChatgptProfileRename = &commandSpec{Path: []string{"chatgpt", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // ChatgptProfileRemoveParams are the parameters of `agentio chatgpt profile remove`.
 type ChatgptProfileRemoveParams struct {
@@ -54,7 +54,7 @@ type ChatgptProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specChatgptProfileRemove = &CommandSpec{Path: []string{"chatgpt", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specChatgptProfileRemove = &commandSpec{Path: []string{"chatgpt", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // ChatgptProfileAddParams are the parameters of `agentio chatgpt profile add`.
 type ChatgptProfileAddParams struct {
@@ -70,7 +70,7 @@ type ChatgptProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specChatgptProfileAdd = &CommandSpec{Path: []string{"chatgpt", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "method", Flag: "--method"}, {Kind: Value, Key: "apiKey", Flag: "--api-key"}, {Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specChatgptProfileAdd = &commandSpec{Path: []string{"chatgpt", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "method", Flag: "--method"}, {Kind: kindValue, Key: "apiKey", Flag: "--api-key"}, {Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // ChatgptService holds `agentio chatgpt`.
 type ChatgptService struct {

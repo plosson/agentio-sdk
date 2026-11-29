@@ -12,7 +12,7 @@ type RevolutAccountsParams struct {
 	Format string `agentio:"format"`
 }
 
-var specRevolutAccounts = &CommandSpec{Path: []string{"revolut", "accounts"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specRevolutAccounts = &commandSpec{Path: []string{"revolut", "accounts"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // RevolutTransactionsParams are the parameters of `agentio revolut transactions`.
 type RevolutTransactionsParams struct {
@@ -34,7 +34,7 @@ type RevolutTransactionsParams struct {
 	Format string `agentio:"format"`
 }
 
-var specRevolutTransactions = &CommandSpec{Path: []string{"revolut", "transactions"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "account", Flag: "--account"}, {Kind: Value, Key: "counterparty", Flag: "--counterparty"}, {Kind: Value, Key: "type", Flag: "--type"}, {Kind: Value, Key: "count", Flag: "--count"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specRevolutTransactions = &commandSpec{Path: []string{"revolut", "transactions"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "account", Flag: "--account"}, {Kind: kindValue, Key: "counterparty", Flag: "--counterparty"}, {Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "count", Flag: "--count"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // RevolutTransactionParams are the parameters of `agentio revolut transaction`.
 type RevolutTransactionParams struct {
@@ -46,7 +46,7 @@ type RevolutTransactionParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutTransaction = &CommandSpec{Path: []string{"revolut", "transaction"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutTransaction = &commandSpec{Path: []string{"revolut", "transaction"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutExpensesParams are the parameters of `agentio revolut expenses`.
 type RevolutExpensesParams struct {
@@ -64,7 +64,7 @@ type RevolutExpensesParams struct {
 	Format string `agentio:"format"`
 }
 
-var specRevolutExpenses = &CommandSpec{Path: []string{"revolut", "expenses"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "count", Flag: "--count"}, {Kind: Value, Key: "receipts", Flag: "--receipts"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specRevolutExpenses = &commandSpec{Path: []string{"revolut", "expenses"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "count", Flag: "--count"}, {Kind: kindValue, Key: "receipts", Flag: "--receipts"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // RevolutExpenseParams are the parameters of `agentio revolut expense`.
 type RevolutExpenseParams struct {
@@ -76,7 +76,7 @@ type RevolutExpenseParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutExpense = &CommandSpec{Path: []string{"revolut", "expense"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutExpense = &commandSpec{Path: []string{"revolut", "expense"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutReceiptParams are the parameters of `agentio revolut receipt`.
 type RevolutReceiptParams struct {
@@ -90,7 +90,7 @@ type RevolutReceiptParams struct {
 	ExpenseId string `agentio:"expenseId"`
 }
 
-var specRevolutReceipt = &CommandSpec{Path: []string{"revolut", "receipt"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "receipt", Flag: "--receipt"}, {Kind: Value, Key: "output", Flag: "--output"}, {Kind: Argument, Key: "expenseId", Required: true}}}
+var specRevolutReceipt = &commandSpec{Path: []string{"revolut", "receipt"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "receipt", Flag: "--receipt"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "expenseId", Required: true}}}
 
 // RevolutPayParams are the parameters of `agentio revolut pay`.
 type RevolutPayParams struct {
@@ -126,7 +126,7 @@ type RevolutPayParams struct {
 	Force *bool `agentio:"force"`
 }
 
-var specRevolutPay = &CommandSpec{Path: []string{"revolut", "pay"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "from", Flag: "--from", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}, {Kind: Value, Key: "amount", Flag: "--amount", Required: true}, {Kind: Value, Key: "currency", Flag: "--currency", Required: true}, {Kind: Value, Key: "reference", Flag: "--reference"}, {Kind: Value, Key: "toAccount", Flag: "--to-account"}, {Kind: Value, Key: "toCard", Flag: "--to-card"}, {Kind: Value, Key: "title", Flag: "--title"}, {Kind: Value, Key: "on", Flag: "--on"}, {Kind: Value, Key: "chargeBearer", Flag: "--charge-bearer"}, {Kind: Value, Key: "reasonCode", Flag: "--reason-code"}, {Kind: Value, Key: "requestId", Flag: "--request-id"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Switch, Key: "force", On: "--force"}}}
+var specRevolutPay = &commandSpec{Path: []string{"revolut", "pay"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "from", Flag: "--from", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}, {Kind: kindValue, Key: "amount", Flag: "--amount", Required: true}, {Kind: kindValue, Key: "currency", Flag: "--currency", Required: true}, {Kind: kindValue, Key: "reference", Flag: "--reference"}, {Kind: kindValue, Key: "toAccount", Flag: "--to-account"}, {Kind: kindValue, Key: "toCard", Flag: "--to-card"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "on", Flag: "--on"}, {Kind: kindValue, Key: "chargeBearer", Flag: "--charge-bearer"}, {Kind: kindValue, Key: "reasonCode", Flag: "--reason-code"}, {Kind: kindValue, Key: "requestId", Flag: "--request-id"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindSwitch, Key: "force", On: "--force"}}}
 
 // RevolutCounterpartiesListParams are the parameters of `agentio revolut counterparties list`.
 type RevolutCounterpartiesListParams struct {
@@ -136,7 +136,7 @@ type RevolutCounterpartiesListParams struct {
 	Format string `agentio:"format"`
 }
 
-var specRevolutCounterpartiesList = &CommandSpec{Path: []string{"revolut", "counterparties", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specRevolutCounterpartiesList = &commandSpec{Path: []string{"revolut", "counterparties", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // RevolutCounterpartiesGetParams are the parameters of `agentio revolut counterparties get`.
 type RevolutCounterpartiesGetParams struct {
@@ -148,7 +148,7 @@ type RevolutCounterpartiesGetParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutCounterpartiesGet = &CommandSpec{Path: []string{"revolut", "counterparties", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutCounterpartiesGet = &commandSpec{Path: []string{"revolut", "counterparties", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutCounterpartiesAddParams are the parameters of `agentio revolut counterparties add`.
 type RevolutCounterpartiesAddParams struct {
@@ -180,7 +180,7 @@ type RevolutCounterpartiesAddParams struct {
 	Phone string `agentio:"phone"`
 }
 
-var specRevolutCounterpartiesAdd = &CommandSpec{Path: []string{"revolut", "counterparties", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "companyName", Flag: "--company-name"}, {Kind: Value, Key: "firstName", Flag: "--first-name"}, {Kind: Value, Key: "lastName", Flag: "--last-name"}, {Kind: Value, Key: "bankCountry", Flag: "--bank-country", Required: true}, {Kind: Value, Key: "currency", Flag: "--currency", Required: true}, {Kind: Value, Key: "iban", Flag: "--iban"}, {Kind: Value, Key: "bic", Flag: "--bic"}, {Kind: Value, Key: "accountNo", Flag: "--account-no"}, {Kind: Value, Key: "sortCode", Flag: "--sort-code"}, {Kind: Value, Key: "routingNumber", Flag: "--routing-number"}, {Kind: Value, Key: "email", Flag: "--email"}, {Kind: Value, Key: "phone", Flag: "--phone"}}}
+var specRevolutCounterpartiesAdd = &commandSpec{Path: []string{"revolut", "counterparties", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "companyName", Flag: "--company-name"}, {Kind: kindValue, Key: "firstName", Flag: "--first-name"}, {Kind: kindValue, Key: "lastName", Flag: "--last-name"}, {Kind: kindValue, Key: "bankCountry", Flag: "--bank-country", Required: true}, {Kind: kindValue, Key: "currency", Flag: "--currency", Required: true}, {Kind: kindValue, Key: "iban", Flag: "--iban"}, {Kind: kindValue, Key: "bic", Flag: "--bic"}, {Kind: kindValue, Key: "accountNo", Flag: "--account-no"}, {Kind: kindValue, Key: "sortCode", Flag: "--sort-code"}, {Kind: kindValue, Key: "routingNumber", Flag: "--routing-number"}, {Kind: kindValue, Key: "email", Flag: "--email"}, {Kind: kindValue, Key: "phone", Flag: "--phone"}}}
 
 // RevolutCounterpartiesDeleteParams are the parameters of `agentio revolut counterparties delete`.
 type RevolutCounterpartiesDeleteParams struct {
@@ -192,7 +192,7 @@ type RevolutCounterpartiesDeleteParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutCounterpartiesDelete = &CommandSpec{Path: []string{"revolut", "counterparties", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutCounterpartiesDelete = &commandSpec{Path: []string{"revolut", "counterparties", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutDraftsListParams are the parameters of `agentio revolut drafts list`.
 type RevolutDraftsListParams struct {
@@ -204,7 +204,7 @@ type RevolutDraftsListParams struct {
 	Format string `agentio:"format"`
 }
 
-var specRevolutDraftsList = &CommandSpec{Path: []string{"revolut", "drafts", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "source", Flag: "--source"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specRevolutDraftsList = &commandSpec{Path: []string{"revolut", "drafts", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "source", Flag: "--source"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // RevolutDraftsGetParams are the parameters of `agentio revolut drafts get`.
 type RevolutDraftsGetParams struct {
@@ -216,7 +216,7 @@ type RevolutDraftsGetParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutDraftsGet = &CommandSpec{Path: []string{"revolut", "drafts", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutDraftsGet = &commandSpec{Path: []string{"revolut", "drafts", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutDraftsDeleteParams are the parameters of `agentio revolut drafts delete`.
 type RevolutDraftsDeleteParams struct {
@@ -228,7 +228,7 @@ type RevolutDraftsDeleteParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutDraftsDelete = &CommandSpec{Path: []string{"revolut", "drafts", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutDraftsDelete = &commandSpec{Path: []string{"revolut", "drafts", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutLinksListParams are the parameters of `agentio revolut links list`.
 type RevolutLinksListParams struct {
@@ -242,7 +242,7 @@ type RevolutLinksListParams struct {
 	Format string `agentio:"format"`
 }
 
-var specRevolutLinksList = &CommandSpec{Path: []string{"revolut", "links", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "createdBefore", Flag: "--created-before"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "format", Flag: "--format"}}}
+var specRevolutLinksList = &commandSpec{Path: []string{"revolut", "links", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "createdBefore", Flag: "--created-before"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "format", Flag: "--format"}}}
 
 // RevolutLinksGetParams are the parameters of `agentio revolut links get`.
 type RevolutLinksGetParams struct {
@@ -254,7 +254,7 @@ type RevolutLinksGetParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutLinksGet = &CommandSpec{Path: []string{"revolut", "links", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutLinksGet = &commandSpec{Path: []string{"revolut", "links", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutLinksCancelParams are the parameters of `agentio revolut links cancel`.
 type RevolutLinksCancelParams struct {
@@ -266,7 +266,7 @@ type RevolutLinksCancelParams struct {
 	Id string `agentio:"id"`
 }
 
-var specRevolutLinksCancel = &CommandSpec{Path: []string{"revolut", "links", "cancel"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "id", Required: true}}}
+var specRevolutLinksCancel = &commandSpec{Path: []string{"revolut", "links", "cancel"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // RevolutProfileListParams are the parameters of `agentio revolut profile list`.
 type RevolutProfileListParams struct {
@@ -274,7 +274,7 @@ type RevolutProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specRevolutProfileList = &CommandSpec{Path: []string{"revolut", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specRevolutProfileList = &commandSpec{Path: []string{"revolut", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // RevolutProfileUpdateParams are the parameters of `agentio revolut profile update`.
 type RevolutProfileUpdateParams struct {
@@ -284,7 +284,7 @@ type RevolutProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specRevolutProfileUpdate = &CommandSpec{Path: []string{"revolut", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specRevolutProfileUpdate = &commandSpec{Path: []string{"revolut", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // RevolutProfileRenameParams are the parameters of `agentio revolut profile rename`.
 type RevolutProfileRenameParams struct {
@@ -294,7 +294,7 @@ type RevolutProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specRevolutProfileRename = &CommandSpec{Path: []string{"revolut", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specRevolutProfileRename = &commandSpec{Path: []string{"revolut", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // RevolutProfileRemoveParams are the parameters of `agentio revolut profile remove`.
 type RevolutProfileRemoveParams struct {
@@ -302,7 +302,7 @@ type RevolutProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specRevolutProfileRemove = &CommandSpec{Path: []string{"revolut", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specRevolutProfileRemove = &commandSpec{Path: []string{"revolut", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // RevolutProfileAddParams are the parameters of `agentio revolut profile add`.
 type RevolutProfileAddParams struct {
@@ -320,7 +320,7 @@ type RevolutProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specRevolutProfileAdd = &CommandSpec{Path: []string{"revolut", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "environment", Flag: "--environment"}, {Kind: Value, Key: "clientId", Flag: "--client-id"}, {Kind: Value, Key: "privateKey", Flag: "--private-key"}, {Kind: Value, Key: "redirectUri", Flag: "--redirect-uri"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specRevolutProfileAdd = &commandSpec{Path: []string{"revolut", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "environment", Flag: "--environment"}, {Kind: kindValue, Key: "clientId", Flag: "--client-id"}, {Kind: kindValue, Key: "privateKey", Flag: "--private-key"}, {Kind: kindValue, Key: "redirectUri", Flag: "--redirect-uri"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // RevolutService holds `agentio revolut`.
 type RevolutService struct {

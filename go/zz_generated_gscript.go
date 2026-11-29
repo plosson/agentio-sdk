@@ -14,7 +14,7 @@ type GscriptCreateParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGscriptCreate = &CommandSpec{Path: []string{"gscript", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "title", Flag: "--title", Required: true}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGscriptCreate = &commandSpec{Path: []string{"gscript", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "title", Flag: "--title", Required: true}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GscriptMetadataParams are the parameters of `agentio gscript metadata`.
 type GscriptMetadataParams struct {
@@ -24,7 +24,7 @@ type GscriptMetadataParams struct {
 	Id string `agentio:"id"`
 }
 
-var specGscriptMetadata = &CommandSpec{Path: []string{"gscript", "metadata"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}}}
+var specGscriptMetadata = &commandSpec{Path: []string{"gscript", "metadata"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // GscriptListParams are the parameters of `agentio gscript list`.
 type GscriptListParams struct {
@@ -36,7 +36,7 @@ type GscriptListParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGscriptList = &CommandSpec{Path: []string{"gscript", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specGscriptList = &commandSpec{Path: []string{"gscript", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // GscriptDeleteParams are the parameters of `agentio gscript delete`.
 type GscriptDeleteParams struct {
@@ -48,7 +48,7 @@ type GscriptDeleteParams struct {
 	Id string `agentio:"id"`
 }
 
-var specGscriptDelete = &CommandSpec{Path: []string{"gscript", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "id", Required: true}}}
+var specGscriptDelete = &commandSpec{Path: []string{"gscript", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
 
 // GscriptPullParams are the parameters of `agentio gscript pull`.
 type GscriptPullParams struct {
@@ -62,7 +62,7 @@ type GscriptPullParams struct {
 	Dir string `agentio:"dir"`
 }
 
-var specGscriptPull = &CommandSpec{Path: []string{"gscript", "pull"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "dir"}}}
+var specGscriptPull = &commandSpec{Path: []string{"gscript", "pull"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "dir"}}}
 
 // GscriptPushParams are the parameters of `agentio gscript push`.
 type GscriptPushParams struct {
@@ -74,7 +74,7 @@ type GscriptPushParams struct {
 	Dir string `agentio:"dir"`
 }
 
-var specGscriptPush = &CommandSpec{Path: []string{"gscript", "push"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "id", Flag: "--id"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "dir"}}}
+var specGscriptPush = &commandSpec{Path: []string{"gscript", "push"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "id", Flag: "--id"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "dir"}}}
 
 // GscriptGetParams are the parameters of `agentio gscript get`.
 type GscriptGetParams struct {
@@ -86,7 +86,7 @@ type GscriptGetParams struct {
 	File string `agentio:"file"`
 }
 
-var specGscriptGet = &CommandSpec{Path: []string{"gscript", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "file", Required: true}}}
+var specGscriptGet = &commandSpec{Path: []string{"gscript", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "file", Required: true}}}
 
 // GscriptPutParams are the parameters of `agentio gscript put`.
 type GscriptPutParams struct {
@@ -102,7 +102,7 @@ type GscriptPutParams struct {
 	File string `agentio:"file"`
 }
 
-var specGscriptPut = &CommandSpec{Path: []string{"gscript", "put"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "source", Flag: "--source"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "id", Required: true}, {Kind: Argument, Key: "file", Required: true}}}
+var specGscriptPut = &commandSpec{Path: []string{"gscript", "put"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "source", Flag: "--source"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}, {Kind: kindArgument, Key: "file", Required: true}}}
 
 // GscriptProfileListParams are the parameters of `agentio gscript profile list`.
 type GscriptProfileListParams struct {
@@ -110,7 +110,7 @@ type GscriptProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGscriptProfileList = &CommandSpec{Path: []string{"gscript", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGscriptProfileList = &commandSpec{Path: []string{"gscript", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GscriptProfileUpdateParams are the parameters of `agentio gscript profile update`.
 type GscriptProfileUpdateParams struct {
@@ -120,7 +120,7 @@ type GscriptProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGscriptProfileUpdate = &CommandSpec{Path: []string{"gscript", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGscriptProfileUpdate = &commandSpec{Path: []string{"gscript", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GscriptProfileRenameParams are the parameters of `agentio gscript profile rename`.
 type GscriptProfileRenameParams struct {
@@ -130,7 +130,7 @@ type GscriptProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGscriptProfileRename = &CommandSpec{Path: []string{"gscript", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGscriptProfileRename = &commandSpec{Path: []string{"gscript", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GscriptProfileRemoveParams are the parameters of `agentio gscript profile remove`.
 type GscriptProfileRemoveParams struct {
@@ -138,7 +138,7 @@ type GscriptProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGscriptProfileRemove = &CommandSpec{Path: []string{"gscript", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGscriptProfileRemove = &commandSpec{Path: []string{"gscript", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GscriptProfileAddParams are the parameters of `agentio gscript profile add`.
 type GscriptProfileAddParams struct {
@@ -148,7 +148,7 @@ type GscriptProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGscriptProfileAdd = &CommandSpec{Path: []string{"gscript", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGscriptProfileAdd = &commandSpec{Path: []string{"gscript", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GscriptService holds `agentio gscript`.
 type GscriptService struct {

@@ -14,7 +14,7 @@ type GslidesListParams struct {
 	Query string `agentio:"query"`
 }
 
-var specGslidesList = &CommandSpec{Path: []string{"gslides", "list"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "query", Flag: "--query"}}}
+var specGslidesList = &commandSpec{Path: []string{"gslides", "list"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "query", Flag: "--query"}}}
 
 // GslidesMetadataParams are the parameters of `agentio gslides metadata`.
 type GslidesMetadataParams struct {
@@ -24,7 +24,7 @@ type GslidesMetadataParams struct {
 	IdOrUrl string `agentio:"idOrUrl"`
 }
 
-var specGslidesMetadata = &CommandSpec{Path: []string{"gslides", "metadata"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "idOrUrl", Required: true}}}
+var specGslidesMetadata = &commandSpec{Path: []string{"gslides", "metadata"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
 
 // GslidesGetParams are the parameters of `agentio gslides get`.
 type GslidesGetParams struct {
@@ -36,7 +36,7 @@ type GslidesGetParams struct {
 	IdOrUrl string `agentio:"idOrUrl"`
 }
 
-var specGslidesGet = &CommandSpec{Path: []string{"gslides", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "slide", Flag: "--slide"}, {Kind: Argument, Key: "idOrUrl", Required: true}}}
+var specGslidesGet = &commandSpec{Path: []string{"gslides", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "slide", Flag: "--slide"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
 
 // GslidesExportParams are the parameters of `agentio gslides export`.
 type GslidesExportParams struct {
@@ -50,7 +50,7 @@ type GslidesExportParams struct {
 	IdOrUrl string `agentio:"idOrUrl"`
 }
 
-var specGslidesExport = &CommandSpec{Path: []string{"gslides", "export"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "output", Flag: "--output", Required: true}, {Kind: Value, Key: "format", Flag: "--format"}, {Kind: Argument, Key: "idOrUrl", Required: true}}}
+var specGslidesExport = &commandSpec{Path: []string{"gslides", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
 
 // GslidesCreateParams are the parameters of `agentio gslides create`.
 type GslidesCreateParams struct {
@@ -60,7 +60,7 @@ type GslidesCreateParams struct {
 	Title string `agentio:"title"`
 }
 
-var specGslidesCreate = &CommandSpec{Path: []string{"gslides", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "title", Required: true}}}
+var specGslidesCreate = &commandSpec{Path: []string{"gslides", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "title", Required: true}}}
 
 // GslidesCopyParams are the parameters of `agentio gslides copy`.
 type GslidesCopyParams struct {
@@ -74,7 +74,7 @@ type GslidesCopyParams struct {
 	Title string `agentio:"title"`
 }
 
-var specGslidesCopy = &CommandSpec{Path: []string{"gslides", "copy"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "parent", Flag: "--parent"}, {Kind: Argument, Key: "idOrUrl", Required: true}, {Kind: Argument, Key: "title", Required: true}}}
+var specGslidesCopy = &commandSpec{Path: []string{"gslides", "copy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}, {Kind: kindArgument, Key: "title", Required: true}}}
 
 // GslidesBatchParams are the parameters of `agentio gslides batch`.
 type GslidesBatchParams struct {
@@ -88,7 +88,7 @@ type GslidesBatchParams struct {
 	IdOrUrl string `agentio:"idOrUrl"`
 }
 
-var specGslidesBatch = &CommandSpec{Path: []string{"gslides", "batch"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "requestsJson", Flag: "--requests-json"}, {Kind: Value, Key: "file", Flag: "--file"}, {Kind: Argument, Key: "idOrUrl", Required: true}}}
+var specGslidesBatch = &commandSpec{Path: []string{"gslides", "batch"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "requestsJson", Flag: "--requests-json"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
 
 // GslidesProfileListParams are the parameters of `agentio gslides profile list`.
 type GslidesProfileListParams struct {
@@ -96,7 +96,7 @@ type GslidesProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGslidesProfileList = &CommandSpec{Path: []string{"gslides", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGslidesProfileList = &commandSpec{Path: []string{"gslides", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GslidesProfileUpdateParams are the parameters of `agentio gslides profile update`.
 type GslidesProfileUpdateParams struct {
@@ -106,7 +106,7 @@ type GslidesProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGslidesProfileUpdate = &CommandSpec{Path: []string{"gslides", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGslidesProfileUpdate = &commandSpec{Path: []string{"gslides", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GslidesProfileRenameParams are the parameters of `agentio gslides profile rename`.
 type GslidesProfileRenameParams struct {
@@ -116,7 +116,7 @@ type GslidesProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGslidesProfileRename = &CommandSpec{Path: []string{"gslides", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGslidesProfileRename = &commandSpec{Path: []string{"gslides", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GslidesProfileRemoveParams are the parameters of `agentio gslides profile remove`.
 type GslidesProfileRemoveParams struct {
@@ -124,7 +124,7 @@ type GslidesProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGslidesProfileRemove = &CommandSpec{Path: []string{"gslides", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGslidesProfileRemove = &commandSpec{Path: []string{"gslides", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GslidesProfileAddParams are the parameters of `agentio gslides profile add`.
 type GslidesProfileAddParams struct {
@@ -134,7 +134,7 @@ type GslidesProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGslidesProfileAdd = &CommandSpec{Path: []string{"gslides", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGslidesProfileAdd = &commandSpec{Path: []string{"gslides", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GslidesService holds `agentio gslides`.
 type GslidesService struct {

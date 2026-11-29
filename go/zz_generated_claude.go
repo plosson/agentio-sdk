@@ -18,7 +18,7 @@ type ClaudeAskParams struct {
 	Prompt string `agentio:"prompt"`
 }
 
-var specClaudeAsk = &CommandSpec{Path: []string{"claude", "ask"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "system", Flag: "--system"}, {Kind: Value, Key: "effort", Flag: "--effort"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "prompt"}}}
+var specClaudeAsk = &commandSpec{Path: []string{"claude", "ask"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "system", Flag: "--system"}, {Kind: kindValue, Key: "effort", Flag: "--effort"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "prompt"}}}
 
 // ClaudeProfileListParams are the parameters of `agentio claude profile list`.
 type ClaudeProfileListParams struct {
@@ -26,7 +26,7 @@ type ClaudeProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specClaudeProfileList = &CommandSpec{Path: []string{"claude", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specClaudeProfileList = &commandSpec{Path: []string{"claude", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // ClaudeProfileUpdateParams are the parameters of `agentio claude profile update`.
 type ClaudeProfileUpdateParams struct {
@@ -36,7 +36,7 @@ type ClaudeProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specClaudeProfileUpdate = &CommandSpec{Path: []string{"claude", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specClaudeProfileUpdate = &commandSpec{Path: []string{"claude", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // ClaudeProfileRenameParams are the parameters of `agentio claude profile rename`.
 type ClaudeProfileRenameParams struct {
@@ -46,7 +46,7 @@ type ClaudeProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specClaudeProfileRename = &CommandSpec{Path: []string{"claude", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specClaudeProfileRename = &commandSpec{Path: []string{"claude", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // ClaudeProfileRemoveParams are the parameters of `agentio claude profile remove`.
 type ClaudeProfileRemoveParams struct {
@@ -54,7 +54,7 @@ type ClaudeProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specClaudeProfileRemove = &CommandSpec{Path: []string{"claude", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specClaudeProfileRemove = &commandSpec{Path: []string{"claude", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // ClaudeProfileAddParams are the parameters of `agentio claude profile add`.
 type ClaudeProfileAddParams struct {
@@ -68,7 +68,7 @@ type ClaudeProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specClaudeProfileAdd = &CommandSpec{Path: []string{"claude", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "token", Flag: "--token"}, {Kind: Value, Key: "model", Flag: "--model"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specClaudeProfileAdd = &commandSpec{Path: []string{"claude", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "token", Flag: "--token"}, {Kind: kindValue, Key: "model", Flag: "--model"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // ClaudeService holds `agentio claude`.
 type ClaudeService struct {

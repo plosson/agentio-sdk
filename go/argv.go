@@ -78,7 +78,7 @@ func asList(key string, v any) ([]string, error) {
 // buildArgv is the command line for spec called with values: the path, the
 // options in spec order, --json when the command prints JSON or events, then
 // -- and the arguments. agentio is never run through a shell.
-func buildArgv(spec *CommandSpec, values map[string]any, defaultProfile string) ([]string, error) {
+func buildArgv(spec *commandSpec, values map[string]any, defaultProfile string) ([]string, error) {
 	known := map[string]bool{}
 	for _, p := range spec.Params {
 		known[p.Key] = true
@@ -92,10 +92,10 @@ func buildArgv(spec *CommandSpec, values map[string]any, defaultProfile string) 
 	skipped := ""
 	for _, p := range spec.Params {
 		v, given := values[p.Key]
-		if !given && p.Kind == Value && p.Key == "profile" && defaultProfile != "" {
+		if !given && p.Kind == kindValue && p.Key == "profile" && defaultProfile != "" {
 			v, given = defaultProfile, true
 		}
-		if p.Kind == Switch {
+		if p.Kind == kindSwitch {
 			if !given {
 				continue
 			}
@@ -122,7 +122,7 @@ func buildArgv(spec *CommandSpec, values map[string]any, defaultProfile string) 
 			if p.Required {
 				return nil, invalid("%s is required", p.Key)
 			}
-			if p.Kind == Argument && skipped == "" {
+			if p.Kind == kindArgument && skipped == "" {
 				skipped = p.Key
 			}
 			continue
@@ -135,7 +135,7 @@ func buildArgv(spec *CommandSpec, values map[string]any, defaultProfile string) 
 				return nil, invalid("%s must not contain a NUL character", p.Key)
 			}
 		}
-		if p.Kind == Value {
+		if p.Kind == kindValue {
 			if p.OptionalValue && len(list) == 1 && list[0] == "" {
 				options = append(options, p.Flag)
 				continue

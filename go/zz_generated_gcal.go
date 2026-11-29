@@ -12,7 +12,7 @@ type GcalCalendarsParams struct {
 	Limit string `agentio:"limit"`
 }
 
-var specGcalCalendars = &CommandSpec{Path: []string{"gcal", "calendars"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}}}
+var specGcalCalendars = &commandSpec{Path: []string{"gcal", "calendars"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}}}
 
 // GcalEventsParams are the parameters of `agentio gcal events`.
 type GcalEventsParams struct {
@@ -36,7 +36,7 @@ type GcalEventsParams struct {
 	CalendarId string `agentio:"calendarId"`
 }
 
-var specGcalEvents = &CommandSpec{Path: []string{"gcal", "events"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "days", Flag: "--days"}, {Kind: Value, Key: "query", Flag: "--query"}, {Kind: Switch, Key: "today", On: "--today"}, {Kind: Switch, Key: "tomorrow", On: "--tomorrow"}, {Kind: Argument, Key: "calendarId"}}}
+var specGcalEvents = &commandSpec{Path: []string{"gcal", "events"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "days", Flag: "--days"}, {Kind: kindValue, Key: "query", Flag: "--query"}, {Kind: kindSwitch, Key: "today", On: "--today"}, {Kind: kindSwitch, Key: "tomorrow", On: "--tomorrow"}, {Kind: kindArgument, Key: "calendarId"}}}
 
 // GcalGetParams are the parameters of `agentio gcal get`.
 type GcalGetParams struct {
@@ -48,7 +48,7 @@ type GcalGetParams struct {
 	EventId string `agentio:"eventId"`
 }
 
-var specGcalGet = &CommandSpec{Path: []string{"gcal", "get"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "calendarId", Required: true}, {Kind: Argument, Key: "eventId", Required: true}}}
+var specGcalGet = &commandSpec{Path: []string{"gcal", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
 
 // GcalCreateParams are the parameters of `agentio gcal create`.
 type GcalCreateParams struct {
@@ -88,7 +88,7 @@ type GcalCreateParams struct {
 	CalendarId string `agentio:"calendarId"`
 }
 
-var specGcalCreate = &CommandSpec{Path: []string{"gcal", "create"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "summary", Flag: "--summary", Required: true}, {Kind: Value, Key: "from", Flag: "--from", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}, {Kind: Value, Key: "description", Flag: "--description"}, {Kind: Value, Key: "location", Flag: "--location"}, {Kind: Value, Key: "attendee", Flag: "--attendee", Variadic: true}, {Kind: Value, Key: "rrule", Flag: "--rrule", Variadic: true}, {Kind: Value, Key: "timezone", Flag: "--timezone"}, {Kind: Value, Key: "reminder", Flag: "--reminder", Variadic: true}, {Kind: Value, Key: "color", Flag: "--color"}, {Kind: Value, Key: "visibility", Flag: "--visibility"}, {Kind: Value, Key: "showAs", Flag: "--show-as"}, {Kind: Value, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: Switch, Key: "allDay", On: "--all-day"}, {Kind: Switch, Key: "withMeet", On: "--with-meet"}, {Kind: Argument, Key: "calendarId"}}}
+var specGcalCreate = &commandSpec{Path: []string{"gcal", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "summary", Flag: "--summary", Required: true}, {Kind: kindValue, Key: "from", Flag: "--from", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "location", Flag: "--location"}, {Kind: kindValue, Key: "attendee", Flag: "--attendee", Variadic: true}, {Kind: kindValue, Key: "rrule", Flag: "--rrule", Variadic: true}, {Kind: kindValue, Key: "timezone", Flag: "--timezone"}, {Kind: kindValue, Key: "reminder", Flag: "--reminder", Variadic: true}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "visibility", Flag: "--visibility"}, {Kind: kindValue, Key: "showAs", Flag: "--show-as"}, {Kind: kindValue, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: kindSwitch, Key: "allDay", On: "--all-day"}, {Kind: kindSwitch, Key: "withMeet", On: "--with-meet"}, {Kind: kindArgument, Key: "calendarId"}}}
 
 // GcalUpdateParams are the parameters of `agentio gcal update`.
 type GcalUpdateParams struct {
@@ -128,7 +128,7 @@ type GcalUpdateParams struct {
 	EventId string `agentio:"eventId"`
 }
 
-var specGcalUpdate = &CommandSpec{Path: []string{"gcal", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "summary", Flag: "--summary"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Value, Key: "description", Flag: "--description"}, {Kind: Value, Key: "location", Flag: "--location"}, {Kind: Value, Key: "attendee", Flag: "--attendee", Variadic: true}, {Kind: Value, Key: "addAttendee", Flag: "--add-attendee", Variadic: true}, {Kind: Value, Key: "rrule", Flag: "--rrule", Variadic: true}, {Kind: Value, Key: "timezone", Flag: "--timezone"}, {Kind: Value, Key: "color", Flag: "--color"}, {Kind: Value, Key: "visibility", Flag: "--visibility"}, {Kind: Value, Key: "showAs", Flag: "--show-as"}, {Kind: Value, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: Switch, Key: "allDay", On: "--all-day"}, {Kind: Argument, Key: "calendarId", Required: true}, {Kind: Argument, Key: "eventId", Required: true}}}
+var specGcalUpdate = &commandSpec{Path: []string{"gcal", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "summary", Flag: "--summary"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "location", Flag: "--location"}, {Kind: kindValue, Key: "attendee", Flag: "--attendee", Variadic: true}, {Kind: kindValue, Key: "addAttendee", Flag: "--add-attendee", Variadic: true}, {Kind: kindValue, Key: "rrule", Flag: "--rrule", Variadic: true}, {Kind: kindValue, Key: "timezone", Flag: "--timezone"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "visibility", Flag: "--visibility"}, {Kind: kindValue, Key: "showAs", Flag: "--show-as"}, {Kind: kindValue, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: kindSwitch, Key: "allDay", On: "--all-day"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
 
 // GcalDeleteParams are the parameters of `agentio gcal delete`.
 type GcalDeleteParams struct {
@@ -142,7 +142,7 @@ type GcalDeleteParams struct {
 	EventId string `agentio:"eventId"`
 }
 
-var specGcalDelete = &CommandSpec{Path: []string{"gcal", "delete"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: Argument, Key: "calendarId", Required: true}, {Kind: Argument, Key: "eventId", Required: true}}}
+var specGcalDelete = &commandSpec{Path: []string{"gcal", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
 
 // GcalSearchParams are the parameters of `agentio gcal search`.
 type GcalSearchParams struct {
@@ -160,7 +160,7 @@ type GcalSearchParams struct {
 	Query string `agentio:"query"`
 }
 
-var specGcalSearch = &CommandSpec{Path: []string{"gcal", "search"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "calendar", Flag: "--calendar"}, {Kind: Value, Key: "limit", Flag: "--limit"}, {Kind: Value, Key: "from", Flag: "--from"}, {Kind: Value, Key: "to", Flag: "--to"}, {Kind: Argument, Key: "query", Required: true}}}
+var specGcalSearch = &commandSpec{Path: []string{"gcal", "search"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "calendar", Flag: "--calendar"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindArgument, Key: "query", Required: true}}}
 
 // GcalRespondParams are the parameters of `agentio gcal respond`.
 type GcalRespondParams struct {
@@ -176,7 +176,7 @@ type GcalRespondParams struct {
 	EventId string `agentio:"eventId"`
 }
 
-var specGcalRespond = &CommandSpec{Path: []string{"gcal", "respond"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "status", Flag: "--status", Required: true}, {Kind: Value, Key: "comment", Flag: "--comment"}, {Kind: Argument, Key: "calendarId", Required: true}, {Kind: Argument, Key: "eventId", Required: true}}}
+var specGcalRespond = &commandSpec{Path: []string{"gcal", "respond"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "status", Flag: "--status", Required: true}, {Kind: kindValue, Key: "comment", Flag: "--comment"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
 
 // GcalFreebusyParams are the parameters of `agentio gcal freebusy`.
 type GcalFreebusyParams struct {
@@ -190,7 +190,7 @@ type GcalFreebusyParams struct {
 	CalendarIds string `agentio:"calendarIds"`
 }
 
-var specGcalFreebusy = &CommandSpec{Path: []string{"gcal", "freebusy"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "from", Flag: "--from", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}, {Kind: Argument, Key: "calendarIds", Required: true}}}
+var specGcalFreebusy = &commandSpec{Path: []string{"gcal", "freebusy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "from", Flag: "--from", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}, {Kind: kindArgument, Key: "calendarIds", Required: true}}}
 
 // GcalProfileListParams are the parameters of `agentio gcal profile list`.
 type GcalProfileListParams struct {
@@ -198,7 +198,7 @@ type GcalProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specGcalProfileList = &CommandSpec{Path: []string{"gcal", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specGcalProfileList = &commandSpec{Path: []string{"gcal", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // GcalProfileUpdateParams are the parameters of `agentio gcal profile update`.
 type GcalProfileUpdateParams struct {
@@ -208,7 +208,7 @@ type GcalProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGcalProfileUpdate = &CommandSpec{Path: []string{"gcal", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specGcalProfileUpdate = &commandSpec{Path: []string{"gcal", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // GcalProfileRenameParams are the parameters of `agentio gcal profile rename`.
 type GcalProfileRenameParams struct {
@@ -218,7 +218,7 @@ type GcalProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specGcalProfileRename = &CommandSpec{Path: []string{"gcal", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specGcalProfileRename = &commandSpec{Path: []string{"gcal", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // GcalProfileRemoveParams are the parameters of `agentio gcal profile remove`.
 type GcalProfileRemoveParams struct {
@@ -226,7 +226,7 @@ type GcalProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specGcalProfileRemove = &CommandSpec{Path: []string{"gcal", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specGcalProfileRemove = &commandSpec{Path: []string{"gcal", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // GcalProfileAddParams are the parameters of `agentio gcal profile add`.
 type GcalProfileAddParams struct {
@@ -236,7 +236,7 @@ type GcalProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specGcalProfileAdd = &CommandSpec{Path: []string{"gcal", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specGcalProfileAdd = &commandSpec{Path: []string{"gcal", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // GcalService holds `agentio gcal`.
 type GcalService struct {

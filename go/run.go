@@ -87,7 +87,7 @@ func ctxError(ctx context.Context, name string) *Error {
 	return newError("ABORTED", name+" was cancelled")
 }
 
-func (r *runner) prepare(spec *CommandSpec, params any) ([]string, error) {
+func (r *runner) prepare(spec *commandSpec, params any) ([]string, error) {
 	values, err := paramValues(params)
 	if err != nil {
 		return nil, err
@@ -95,7 +95,7 @@ func (r *runner) prepare(spec *CommandSpec, params any) ([]string, error) {
 	return buildArgv(spec, values, r.s.profile)
 }
 
-func (r *runner) run(ctx context.Context, spec *CommandSpec, params any, opts []CallOption) (*Result, error) {
+func (r *runner) run(ctx context.Context, spec *commandSpec, params any, opts []CallOption) (*Result, error) {
 	argv, err := r.prepare(spec, params)
 	if err != nil {
 		return nil, err

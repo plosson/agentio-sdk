@@ -16,7 +16,7 @@ type SlackSendParams struct {
 	Message string `agentio:"message"`
 }
 
-var specSlackSend = &CommandSpec{Path: []string{"slack", "send"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "json", Flag: "--json", OptionalValue: true}, {Kind: Value, Key: "channel", Flag: "--channel"}, {Kind: Argument, Key: "message"}}}
+var specSlackSend = &commandSpec{Path: []string{"slack", "send"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "json", Flag: "--json", OptionalValue: true}, {Kind: kindValue, Key: "channel", Flag: "--channel"}, {Kind: kindArgument, Key: "message"}}}
 
 // SlackMessagesParams are the parameters of `agentio slack messages`.
 type SlackMessagesParams struct {
@@ -36,7 +36,7 @@ type SlackMessagesParams struct {
 	Raw *bool `agentio:"raw"`
 }
 
-var specSlackMessages = &CommandSpec{Path: []string{"slack", "messages"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "until", Flag: "--until"}, {Kind: Value, Key: "channel", Flag: "--channel", Variadic: true}, {Kind: Value, Key: "types", Flag: "--types"}, {Kind: Switch, Key: "includePublic", On: "--include-public"}, {Kind: Switch, Key: "raw", On: "--raw"}}}
+var specSlackMessages = &commandSpec{Path: []string{"slack", "messages"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "until", Flag: "--until"}, {Kind: kindValue, Key: "channel", Flag: "--channel", Variadic: true}, {Kind: kindValue, Key: "types", Flag: "--types"}, {Kind: kindSwitch, Key: "includePublic", On: "--include-public"}, {Kind: kindSwitch, Key: "raw", On: "--raw"}}}
 
 // SlackDownloadParams are the parameters of `agentio slack download`.
 type SlackDownloadParams struct {
@@ -48,7 +48,7 @@ type SlackDownloadParams struct {
 	File string `agentio:"file"`
 }
 
-var specSlackDownload = &CommandSpec{Path: []string{"slack", "download"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Argument, Key: "file", Required: true}}}
+var specSlackDownload = &commandSpec{Path: []string{"slack", "download"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindArgument, Key: "file", Required: true}}}
 
 // SlackAttachmentsParams are the parameters of `agentio slack attachments`.
 type SlackAttachmentsParams struct {
@@ -70,7 +70,7 @@ type SlackAttachmentsParams struct {
 	DryRun *bool `agentio:"dryRun"`
 }
 
-var specSlackAttachments = &CommandSpec{Path: []string{"slack", "attachments"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "since", Flag: "--since"}, {Kind: Value, Key: "until", Flag: "--until"}, {Kind: Value, Key: "channel", Flag: "--channel", Variadic: true}, {Kind: Value, Key: "types", Flag: "--types"}, {Kind: Value, Key: "out", Flag: "--out"}, {Kind: Switch, Key: "includePublic", On: "--include-public"}, {Kind: Switch, Key: "dryRun", On: "--dry-run"}}}
+var specSlackAttachments = &commandSpec{Path: []string{"slack", "attachments"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindValue, Key: "until", Flag: "--until"}, {Kind: kindValue, Key: "channel", Flag: "--channel", Variadic: true}, {Kind: kindValue, Key: "types", Flag: "--types"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindSwitch, Key: "includePublic", On: "--include-public"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}}}
 
 // SlackUsersListParams are the parameters of `agentio slack users list`.
 type SlackUsersListParams struct {
@@ -82,7 +82,7 @@ type SlackUsersListParams struct {
 	IncludeBots *bool `agentio:"includeBots"`
 }
 
-var specSlackUsersList = &CommandSpec{Path: []string{"slack", "users", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "includeDeleted", On: "--include-deleted"}, {Kind: Switch, Key: "includeBots", On: "--include-bots"}}}
+var specSlackUsersList = &commandSpec{Path: []string{"slack", "users", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "includeDeleted", On: "--include-deleted"}, {Kind: kindSwitch, Key: "includeBots", On: "--include-bots"}}}
 
 // SlackUsersGetParams are the parameters of `agentio slack users get`.
 type SlackUsersGetParams struct {
@@ -92,7 +92,7 @@ type SlackUsersGetParams struct {
 	User string `agentio:"user"`
 }
 
-var specSlackUsersGet = &CommandSpec{Path: []string{"slack", "users", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "user", Required: true}}}
+var specSlackUsersGet = &commandSpec{Path: []string{"slack", "users", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "user", Required: true}}}
 
 // SlackChannelsListParams are the parameters of `agentio slack channels list`.
 type SlackChannelsListParams struct {
@@ -104,7 +104,7 @@ type SlackChannelsListParams struct {
 	IncludeArchived *bool `agentio:"includeArchived"`
 }
 
-var specSlackChannelsList = &CommandSpec{Path: []string{"slack", "channels", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "privateOnly", On: "--private-only"}, {Kind: Switch, Key: "includeArchived", On: "--include-archived"}}}
+var specSlackChannelsList = &commandSpec{Path: []string{"slack", "channels", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "privateOnly", On: "--private-only"}, {Kind: kindSwitch, Key: "includeArchived", On: "--include-archived"}}}
 
 // SlackChannelsGetParams are the parameters of `agentio slack channels get`.
 type SlackChannelsGetParams struct {
@@ -114,7 +114,7 @@ type SlackChannelsGetParams struct {
 	Channel string `agentio:"channel"`
 }
 
-var specSlackChannelsGet = &CommandSpec{Path: []string{"slack", "channels", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channel", Required: true}}}
+var specSlackChannelsGet = &commandSpec{Path: []string{"slack", "channels", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channel", Required: true}}}
 
 // SlackChannelsCreateParams are the parameters of `agentio slack channels create`.
 type SlackChannelsCreateParams struct {
@@ -130,7 +130,7 @@ type SlackChannelsCreateParams struct {
 	Name string `agentio:"name"`
 }
 
-var specSlackChannelsCreate = &CommandSpec{Path: []string{"slack", "channels", "create"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "topic", Flag: "--topic"}, {Kind: Value, Key: "purpose", Flag: "--purpose"}, {Kind: Switch, Key: "private", On: "--private"}, {Kind: Argument, Key: "name", Required: true}}}
+var specSlackChannelsCreate = &commandSpec{Path: []string{"slack", "channels", "create"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "topic", Flag: "--topic"}, {Kind: kindValue, Key: "purpose", Flag: "--purpose"}, {Kind: kindSwitch, Key: "private", On: "--private"}, {Kind: kindArgument, Key: "name", Required: true}}}
 
 // SlackChannelsSetParams are the parameters of `agentio slack channels set`.
 type SlackChannelsSetParams struct {
@@ -146,7 +146,7 @@ type SlackChannelsSetParams struct {
 	Channel string `agentio:"channel"`
 }
 
-var specSlackChannelsSet = &CommandSpec{Path: []string{"slack", "channels", "set"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "name", Flag: "--name"}, {Kind: Value, Key: "topic", Flag: "--topic"}, {Kind: Value, Key: "purpose", Flag: "--purpose"}, {Kind: Argument, Key: "channel", Required: true}}}
+var specSlackChannelsSet = &commandSpec{Path: []string{"slack", "channels", "set"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "topic", Flag: "--topic"}, {Kind: kindValue, Key: "purpose", Flag: "--purpose"}, {Kind: kindArgument, Key: "channel", Required: true}}}
 
 // SlackChannelsArchiveParams are the parameters of `agentio slack channels archive`.
 type SlackChannelsArchiveParams struct {
@@ -156,7 +156,7 @@ type SlackChannelsArchiveParams struct {
 	Channel string `agentio:"channel"`
 }
 
-var specSlackChannelsArchive = &CommandSpec{Path: []string{"slack", "channels", "archive"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channel", Required: true}}}
+var specSlackChannelsArchive = &commandSpec{Path: []string{"slack", "channels", "archive"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channel", Required: true}}}
 
 // SlackChannelsUnarchiveParams are the parameters of `agentio slack channels unarchive`.
 type SlackChannelsUnarchiveParams struct {
@@ -166,7 +166,7 @@ type SlackChannelsUnarchiveParams struct {
 	Channel string `agentio:"channel"`
 }
 
-var specSlackChannelsUnarchive = &CommandSpec{Path: []string{"slack", "channels", "unarchive"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channel", Required: true}}}
+var specSlackChannelsUnarchive = &commandSpec{Path: []string{"slack", "channels", "unarchive"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channel", Required: true}}}
 
 // SlackChannelsLeaveParams are the parameters of `agentio slack channels leave`.
 type SlackChannelsLeaveParams struct {
@@ -176,7 +176,7 @@ type SlackChannelsLeaveParams struct {
 	Channels []string `agentio:"channels"`
 }
 
-var specSlackChannelsLeave = &CommandSpec{Path: []string{"slack", "channels", "leave"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channels", Required: true, Variadic: true}}}
+var specSlackChannelsLeave = &commandSpec{Path: []string{"slack", "channels", "leave"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channels", Required: true, Variadic: true}}}
 
 // SlackChannelsMembersParams are the parameters of `agentio slack channels members`.
 type SlackChannelsMembersParams struct {
@@ -186,7 +186,7 @@ type SlackChannelsMembersParams struct {
 	Channel string `agentio:"channel"`
 }
 
-var specSlackChannelsMembers = &CommandSpec{Path: []string{"slack", "channels", "members"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channel", Required: true}}}
+var specSlackChannelsMembers = &commandSpec{Path: []string{"slack", "channels", "members"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channel", Required: true}}}
 
 // SlackChannelsInviteParams are the parameters of `agentio slack channels invite`.
 type SlackChannelsInviteParams struct {
@@ -198,7 +198,7 @@ type SlackChannelsInviteParams struct {
 	Users []string `agentio:"users"`
 }
 
-var specSlackChannelsInvite = &CommandSpec{Path: []string{"slack", "channels", "invite"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channel", Required: true}, {Kind: Argument, Key: "users", Required: true, Variadic: true}}}
+var specSlackChannelsInvite = &commandSpec{Path: []string{"slack", "channels", "invite"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channel", Required: true}, {Kind: kindArgument, Key: "users", Required: true, Variadic: true}}}
 
 // SlackChannelsUninviteParams are the parameters of `agentio slack channels uninvite`.
 type SlackChannelsUninviteParams struct {
@@ -210,7 +210,7 @@ type SlackChannelsUninviteParams struct {
 	Users []string `agentio:"users"`
 }
 
-var specSlackChannelsUninvite = &CommandSpec{Path: []string{"slack", "channels", "uninvite"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "channel", Required: true}, {Kind: Argument, Key: "users", Required: true, Variadic: true}}}
+var specSlackChannelsUninvite = &commandSpec{Path: []string{"slack", "channels", "uninvite"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "channel", Required: true}, {Kind: kindArgument, Key: "users", Required: true, Variadic: true}}}
 
 // SlackCanvasesListParams are the parameters of `agentio slack canvases list`.
 type SlackCanvasesListParams struct {
@@ -222,7 +222,7 @@ type SlackCanvasesListParams struct {
 	Mine *bool `agentio:"mine"`
 }
 
-var specSlackCanvasesList = &CommandSpec{Path: []string{"slack", "canvases", "list"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "channel", Flag: "--channel"}, {Kind: Switch, Key: "mine", On: "--mine"}}}
+var specSlackCanvasesList = &commandSpec{Path: []string{"slack", "canvases", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "channel", Flag: "--channel"}, {Kind: kindSwitch, Key: "mine", On: "--mine"}}}
 
 // SlackCanvasesGetParams are the parameters of `agentio slack canvases get`.
 type SlackCanvasesGetParams struct {
@@ -232,7 +232,7 @@ type SlackCanvasesGetParams struct {
 	Canvas string `agentio:"canvas"`
 }
 
-var specSlackCanvasesGet = &CommandSpec{Path: []string{"slack", "canvases", "get"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "canvas", Required: true}}}
+var specSlackCanvasesGet = &commandSpec{Path: []string{"slack", "canvases", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "canvas", Required: true}}}
 
 // SlackCanvasesCreateParams are the parameters of `agentio slack canvases create`.
 type SlackCanvasesCreateParams struct {
@@ -246,7 +246,7 @@ type SlackCanvasesCreateParams struct {
 	File string `agentio:"file"`
 }
 
-var specSlackCanvasesCreate = &CommandSpec{Path: []string{"slack", "canvases", "create"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "channel", Flag: "--channel"}, {Kind: Argument, Key: "title"}, {Kind: Argument, Key: "file"}}}
+var specSlackCanvasesCreate = &commandSpec{Path: []string{"slack", "canvases", "create"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "channel", Flag: "--channel"}, {Kind: kindArgument, Key: "title"}, {Kind: kindArgument, Key: "file"}}}
 
 // SlackCanvasesSetParams are the parameters of `agentio slack canvases set`.
 type SlackCanvasesSetParams struct {
@@ -260,7 +260,7 @@ type SlackCanvasesSetParams struct {
 	File string `agentio:"file"`
 }
 
-var specSlackCanvasesSet = &CommandSpec{Path: []string{"slack", "canvases", "set"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "force", On: "--force"}, {Kind: Argument, Key: "canvas", Required: true}, {Kind: Argument, Key: "file"}}}
+var specSlackCanvasesSet = &commandSpec{Path: []string{"slack", "canvases", "set"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "canvas", Required: true}, {Kind: kindArgument, Key: "file"}}}
 
 // SlackCanvasesRenameParams are the parameters of `agentio slack canvases rename`.
 type SlackCanvasesRenameParams struct {
@@ -272,7 +272,7 @@ type SlackCanvasesRenameParams struct {
 	Title string `agentio:"title"`
 }
 
-var specSlackCanvasesRename = &CommandSpec{Path: []string{"slack", "canvases", "rename"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Argument, Key: "canvas", Required: true}, {Kind: Argument, Key: "title", Required: true}}}
+var specSlackCanvasesRename = &commandSpec{Path: []string{"slack", "canvases", "rename"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "canvas", Required: true}, {Kind: kindArgument, Key: "title", Required: true}}}
 
 // SlackCanvasesShareParams are the parameters of `agentio slack canvases share`.
 type SlackCanvasesShareParams struct {
@@ -286,7 +286,7 @@ type SlackCanvasesShareParams struct {
 	Canvas string `agentio:"canvas"`
 }
 
-var specSlackCanvasesShare = &CommandSpec{Path: []string{"slack", "canvases", "share"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "to", Flag: "--to", Required: true, Variadic: true}, {Kind: Value, Key: "level", Flag: "--level"}, {Kind: Argument, Key: "canvas", Required: true}}}
+var specSlackCanvasesShare = &commandSpec{Path: []string{"slack", "canvases", "share"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true, Variadic: true}, {Kind: kindValue, Key: "level", Flag: "--level"}, {Kind: kindArgument, Key: "canvas", Required: true}}}
 
 // SlackCanvasesUnshareParams are the parameters of `agentio slack canvases unshare`.
 type SlackCanvasesUnshareParams struct {
@@ -298,7 +298,7 @@ type SlackCanvasesUnshareParams struct {
 	Canvas string `agentio:"canvas"`
 }
 
-var specSlackCanvasesUnshare = &CommandSpec{Path: []string{"slack", "canvases", "unshare"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Value, Key: "from", Flag: "--from", Required: true, Variadic: true}, {Kind: Argument, Key: "canvas", Required: true}}}
+var specSlackCanvasesUnshare = &commandSpec{Path: []string{"slack", "canvases", "unshare"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "from", Flag: "--from", Required: true, Variadic: true}, {Kind: kindArgument, Key: "canvas", Required: true}}}
 
 // SlackCanvasesDeleteParams are the parameters of `agentio slack canvases delete`.
 type SlackCanvasesDeleteParams struct {
@@ -310,7 +310,7 @@ type SlackCanvasesDeleteParams struct {
 	Canvas string `agentio:"canvas"`
 }
 
-var specSlackCanvasesDelete = &CommandSpec{Path: []string{"slack", "canvases", "delete"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "yes", On: "--yes"}, {Kind: Argument, Key: "canvas", Required: true}}}
+var specSlackCanvasesDelete = &commandSpec{Path: []string{"slack", "canvases", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "yes", On: "--yes"}, {Kind: kindArgument, Key: "canvas", Required: true}}}
 
 // SlackProfileListParams are the parameters of `agentio slack profile list`.
 type SlackProfileListParams struct {
@@ -318,7 +318,7 @@ type SlackProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specSlackProfileList = &CommandSpec{Path: []string{"slack", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specSlackProfileList = &commandSpec{Path: []string{"slack", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // SlackProfileUpdateParams are the parameters of `agentio slack profile update`.
 type SlackProfileUpdateParams struct {
@@ -328,7 +328,7 @@ type SlackProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSlackProfileUpdate = &CommandSpec{Path: []string{"slack", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specSlackProfileUpdate = &commandSpec{Path: []string{"slack", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // SlackProfileRenameParams are the parameters of `agentio slack profile rename`.
 type SlackProfileRenameParams struct {
@@ -338,7 +338,7 @@ type SlackProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specSlackProfileRename = &CommandSpec{Path: []string{"slack", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specSlackProfileRename = &commandSpec{Path: []string{"slack", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // SlackProfileRemoveParams are the parameters of `agentio slack profile remove`.
 type SlackProfileRemoveParams struct {
@@ -346,7 +346,7 @@ type SlackProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specSlackProfileRemove = &CommandSpec{Path: []string{"slack", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specSlackProfileRemove = &commandSpec{Path: []string{"slack", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // SlackProfileAddParams are the parameters of `agentio slack profile add`.
 type SlackProfileAddParams struct {
@@ -358,7 +358,7 @@ type SlackProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSlackProfileAdd = &CommandSpec{Path: []string{"slack", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "token", On: "--token"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specSlackProfileAdd = &commandSpec{Path: []string{"slack", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "token", On: "--token"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // SlackService holds `agentio slack`.
 type SlackService struct {

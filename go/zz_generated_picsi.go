@@ -10,7 +10,7 @@ type PicsiAccountParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specPicsiAccount = &CommandSpec{Path: []string{"picsi", "account"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile"}}}
+var specPicsiAccount = &commandSpec{Path: []string{"picsi", "account"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}}}
 
 // PicsiSwapParams are the parameters of `agentio picsi swap`.
 type PicsiSwapParams struct {
@@ -44,7 +44,7 @@ type PicsiSwapParams struct {
 	FixJawline *bool `agentio:"fixJawline"`
 }
 
-var specPicsiSwap = &CommandSpec{Path: []string{"picsi", "swap"}, Output: "json", Params: []ParamSpec{{Kind: Value, Key: "source", Flag: "--source", Required: true}, {Kind: Value, Key: "target", Flag: "--target", Required: true}, {Kind: Value, Key: "output", Flag: "--output", Required: true}, {Kind: Value, Key: "at", Flag: "--at"}, {Kind: Value, Key: "shapify", Flag: "--shapify"}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "dax", Off: "--no-dax"}, {Kind: Switch, Key: "optimize", Off: "--no-optimize"}, {Kind: Switch, Key: "fixHairline", On: "--fix-hairline"}, {Kind: Switch, Key: "fixEyes", On: "--fix-eyes"}, {Kind: Switch, Key: "fixEars", On: "--fix-ears"}, {Kind: Switch, Key: "retainMouth", On: "--retain-mouth"}, {Kind: Switch, Key: "fixOcclusion", On: "--fix-occlusion"}, {Kind: Switch, Key: "fixJawline", On: "--fix-jawline"}}}
+var specPicsiSwap = &commandSpec{Path: []string{"picsi", "swap"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "source", Flag: "--source", Required: true}, {Kind: kindValue, Key: "target", Flag: "--target", Required: true}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "at", Flag: "--at"}, {Kind: kindValue, Key: "shapify", Flag: "--shapify"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "dax", Off: "--no-dax"}, {Kind: kindSwitch, Key: "optimize", Off: "--no-optimize"}, {Kind: kindSwitch, Key: "fixHairline", On: "--fix-hairline"}, {Kind: kindSwitch, Key: "fixEyes", On: "--fix-eyes"}, {Kind: kindSwitch, Key: "fixEars", On: "--fix-ears"}, {Kind: kindSwitch, Key: "retainMouth", On: "--retain-mouth"}, {Kind: kindSwitch, Key: "fixOcclusion", On: "--fix-occlusion"}, {Kind: kindSwitch, Key: "fixJawline", On: "--fix-jawline"}}}
 
 // PicsiProfileListParams are the parameters of `agentio picsi profile list`.
 type PicsiProfileListParams struct {
@@ -52,7 +52,7 @@ type PicsiProfileListParams struct {
 	Strict *bool `agentio:"strict"`
 }
 
-var specPicsiProfileList = &CommandSpec{Path: []string{"picsi", "profile", "list"}, Output: "text", Params: []ParamSpec{{Kind: Switch, Key: "strict", On: "--strict"}}}
+var specPicsiProfileList = &commandSpec{Path: []string{"picsi", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
 // PicsiProfileUpdateParams are the parameters of `agentio picsi profile update`.
 type PicsiProfileUpdateParams struct {
@@ -62,7 +62,7 @@ type PicsiProfileUpdateParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specPicsiProfileUpdate = &CommandSpec{Path: []string{"picsi", "profile", "update"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Switch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specPicsiProfileUpdate = &commandSpec{Path: []string{"picsi", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
 // PicsiProfileRenameParams are the parameters of `agentio picsi profile rename`.
 type PicsiProfileRenameParams struct {
@@ -72,7 +72,7 @@ type PicsiProfileRenameParams struct {
 	To string `agentio:"to"`
 }
 
-var specPicsiProfileRename = &CommandSpec{Path: []string{"picsi", "profile", "rename"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}, {Kind: Value, Key: "to", Flag: "--to", Required: true}}}
+var specPicsiProfileRename = &commandSpec{Path: []string{"picsi", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
 // PicsiProfileRemoveParams are the parameters of `agentio picsi profile remove`.
 type PicsiProfileRemoveParams struct {
@@ -80,7 +80,7 @@ type PicsiProfileRemoveParams struct {
 	Profile string `agentio:"profile"`
 }
 
-var specPicsiProfileRemove = &CommandSpec{Path: []string{"picsi", "profile", "remove"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "profile", Flag: "--profile", Required: true}}}
+var specPicsiProfileRemove = &commandSpec{Path: []string{"picsi", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
 // PicsiProfileAddParams are the parameters of `agentio picsi profile add`.
 type PicsiProfileAddParams struct {
@@ -94,7 +94,7 @@ type PicsiProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specPicsiProfileAdd = &CommandSpec{Path: []string{"picsi", "profile", "add"}, Output: "text", Params: []ParamSpec{{Kind: Value, Key: "token", Flag: "--token", OptionalValue: true}, {Kind: Value, Key: "profile", Flag: "--profile"}, {Kind: Switch, Key: "browser", Off: "--no-browser"}, {Kind: Switch, Key: "readOnly", On: "--read-only"}}}
+var specPicsiProfileAdd = &commandSpec{Path: []string{"picsi", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "token", Flag: "--token", OptionalValue: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "browser", Off: "--no-browser"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
 // PicsiService holds `agentio picsi`.
 type PicsiService struct {
