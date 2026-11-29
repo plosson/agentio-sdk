@@ -47,12 +47,22 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: stable
+          cache: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Refuse a downgrade
+        if: env.PUBLISH == 'true'
+        run: |
+          current="$(git show HEAD:typescript/package.json | jq -r .version)"
+          if [ "$(printf '%s\n%s\n' "$VERSION" "$current" | sort -V | head -n 1)" != "$current" ]; then
+            echo "::error::agentio $VERSION is older than the $current already on main"
+            exit 1
+          fi
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -85,18 +95,28 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add definition typescript go
-          git diff --cached --quiet || git commit -m "chore: regenerate from agentio $VERSION"
+          committed=0
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate from agentio $VERSION"
+            committed=1
+          fi
           for tag in "v$VERSION" "go/v$VERSION"; do
             if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-              if [ "$(git rev-list -n 1 "$tag")" != "$(git rev-parse HEAD)" ]; then
-                echo "::error::$tag already exists on another commit"
-                exit 1
+              at="$(git rev-list -n 1 "$tag")"
+              if [ "$at" = "$(git rev-parse HEAD)" ]; then
+                continue
               fi
+              # Nothing new to commit: a tag from an earlier run, now behind main, still stands.
+              if [ "$committed" = 0 ] && git merge-base --is-ancestor "$tag" HEAD; then
+                continue
+              fi
+              echo "::error::$tag already exists on another commit"
+              exit 1
             else
               git tag "$tag"
             fi
           done
-          git push origin HEAD:main "refs/tags/v$VERSION" "refs/tags/go/v$VERSION"
+          git push --atomic origin HEAD:main "refs/tags/v$VERSION" "refs/tags/go/v$VERSION"
 
       - name: Publish to npm
         if: env.PUBLISH == 'true'

@@ -15,6 +15,11 @@
     "dist"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plosson/agentio-sdk.git",
+    "directory": "typescript"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
