@@ -256,62 +256,62 @@ type GsheetsService struct {
 	Profile *GsheetsProfileService
 }
 
-// List recent spreadsheets
+// List runs `agentio gsheets list`: List recent spreadsheets
 func (s *GsheetsService) List(ctx context.Context, p GsheetsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsList, p, opts)
 }
 
-// Get values from a range
+// Get runs `agentio gsheets get`: Get values from a range
 func (s *GsheetsService) Get(ctx context.Context, p GsheetsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsGet, p, opts)
 }
 
-// Update values in a range
+// Update runs `agentio gsheets update`: Update values in a range
 func (s *GsheetsService) Update(ctx context.Context, p GsheetsUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsUpdate, p, opts)
 }
 
-// Append values to a range
+// Append runs `agentio gsheets append`: Append values to a range
 func (s *GsheetsService) Append(ctx context.Context, p GsheetsAppendParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsAppend, p, opts)
 }
 
-// Clear values in a range
+// Clear runs `agentio gsheets clear`: Clear values in a range
 func (s *GsheetsService) Clear(ctx context.Context, p GsheetsClearParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsClear, p, opts)
 }
 
-// Apply cell formatting (colors, text style, alignment, borders, merge)
+// Format runs `agentio gsheets format`: Apply cell formatting (colors, text style, alignment, borders, merge)
 func (s *GsheetsService) Format(ctx context.Context, p GsheetsFormatParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsFormat, p, opts)
 }
 
-// Resize columns or rows (explicit pixel size or auto-fit)
+// Resize runs `agentio gsheets resize`: Resize columns or rows (explicit pixel size or auto-fit)
 func (s *GsheetsService) Resize(ctx context.Context, p GsheetsResizeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsResize, p, opts)
 }
 
-// Execute raw spreadsheets.batchUpdate requests (escape hatch)
+// Batch runs `agentio gsheets batch`: Execute raw spreadsheets.batchUpdate requests (escape hatch)
 func (s *GsheetsService) Batch(ctx context.Context, p GsheetsBatchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsBatch, p, opts)
 }
 
-// Get spreadsheet metadata
+// Metadata runs `agentio gsheets metadata`: Get spreadsheet metadata
 func (s *GsheetsService) Metadata(ctx context.Context, p GsheetsMetadataParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsMetadata, p, opts)
 }
 
-// Create a new spreadsheet
+// Create runs `agentio gsheets create`: Create a new spreadsheet
 func (s *GsheetsService) Create(ctx context.Context, p GsheetsCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsCreate, p, opts)
 }
 
-// Copy a spreadsheet
+// Copy runs `agentio gsheets copy`: Copy a spreadsheet
 func (s *GsheetsService) Copy(ctx context.Context, p GsheetsCopyParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsCopy, p, opts)
 }
 
-// Export a spreadsheet to a file
+// Export runs `agentio gsheets export`: Export a spreadsheet to a file
 func (s *GsheetsService) Export(ctx context.Context, p GsheetsExportParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsExport, p, opts)
 }
@@ -321,27 +321,27 @@ type GsheetsProfileService struct {
 	r *runner
 }
 
-// List Google Sheets profiles; one that fails shows its error and the list goes on
+// List runs `agentio gsheets profile list`: List Google Sheets profiles; one that fails shows its error and the list goes on
 func (s *GsheetsProfileService) List(ctx context.Context, p GsheetsProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsProfileList, p, opts)
 }
 
-// Update a Google Sheets profile
+// Update runs `agentio gsheets profile update`: Update a Google Sheets profile
 func (s *GsheetsProfileService) Update(ctx context.Context, p GsheetsProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsProfileUpdate, p, opts)
 }
 
-// Rename a Google Sheets profile
+// Rename runs `agentio gsheets profile rename`: Rename a Google Sheets profile
 func (s *GsheetsProfileService) Rename(ctx context.Context, p GsheetsProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsProfileRename, p, opts)
 }
 
-// Remove a Google Sheets profile
+// Remove runs `agentio gsheets profile remove`: Remove a Google Sheets profile
 func (s *GsheetsProfileService) Remove(ctx context.Context, p GsheetsProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsProfileRemove, p, opts)
 }
 
-// Add a new Google Sheets profile
+// Add runs `agentio gsheets profile add`: Add a new Google Sheets profile
 func (s *GsheetsProfileService) Add(ctx context.Context, p GsheetsProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGsheetsProfileAdd, p, opts)
 }

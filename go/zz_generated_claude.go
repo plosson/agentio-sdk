@@ -76,7 +76,7 @@ type ClaudeService struct {
 	Profile *ClaudeProfileService
 }
 
-// Ask Claude and print the answer. A plain question: no tools, no files, no project settings. Piped stdin is added after the prompt, so a prompt, stdin, or both are needed. The claude CLI must be installed on this machine
+// Ask runs `agentio claude ask`: Ask Claude and print the answer. A plain question: no tools, no files, no project settings. Piped stdin is added after the prompt, so a prompt, stdin, or both are needed. The claude CLI must be installed on this machine
 func (s *ClaudeService) Ask(ctx context.Context, p ClaudeAskParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specClaudeAsk, p, opts)
 }
@@ -86,27 +86,27 @@ type ClaudeProfileService struct {
 	r *runner
 }
 
-// List Claude profiles; one that fails shows its error and the list goes on
+// List runs `agentio claude profile list`: List Claude profiles; one that fails shows its error and the list goes on
 func (s *ClaudeProfileService) List(ctx context.Context, p ClaudeProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specClaudeProfileList, p, opts)
 }
 
-// Update a Claude profile
+// Update runs `agentio claude profile update`: Update a Claude profile
 func (s *ClaudeProfileService) Update(ctx context.Context, p ClaudeProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specClaudeProfileUpdate, p, opts)
 }
 
-// Rename a Claude profile
+// Rename runs `agentio claude profile rename`: Rename a Claude profile
 func (s *ClaudeProfileService) Rename(ctx context.Context, p ClaudeProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specClaudeProfileRename, p, opts)
 }
 
-// Remove a Claude profile
+// Remove runs `agentio claude profile remove`: Remove a Claude profile
 func (s *ClaudeProfileService) Remove(ctx context.Context, p ClaudeProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specClaudeProfileRemove, p, opts)
 }
 
-// Add a Claude subscription token (offers to run claude setup-token) or an API key
+// Add runs `agentio claude profile add`: Add a Claude subscription token (offers to run claude setup-token) or an API key
 func (s *ClaudeProfileService) Add(ctx context.Context, p ClaudeProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specClaudeProfileAdd, p, opts)
 }

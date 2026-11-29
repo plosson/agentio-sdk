@@ -78,7 +78,7 @@ type PagerioService struct {
 	Profile *PagerioProfileService
 }
 
-// Send a page: a notification on the pager owner's iPhone and Mac
+// Send runs `agentio pagerio send`: Send a page: a notification on the pager owner's iPhone and Mac
 func (s *PagerioService) Send(ctx context.Context, p PagerioSendParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPagerioSend, p, opts)
 }
@@ -88,27 +88,27 @@ type PagerioProfileService struct {
 	r *runner
 }
 
-// List Pocket Pager profiles; one that fails shows its error and the list goes on
+// List runs `agentio pagerio profile list`: List Pocket Pager profiles; one that fails shows its error and the list goes on
 func (s *PagerioProfileService) List(ctx context.Context, p PagerioProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPagerioProfileList, p, opts)
 }
 
-// Update a Pocket Pager profile
+// Update runs `agentio pagerio profile update`: Update a Pocket Pager profile
 func (s *PagerioProfileService) Update(ctx context.Context, p PagerioProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPagerioProfileUpdate, p, opts)
 }
 
-// Rename a Pocket Pager profile
+// Rename runs `agentio pagerio profile rename`: Rename a Pocket Pager profile
 func (s *PagerioProfileService) Rename(ctx context.Context, p PagerioProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPagerioProfileRename, p, opts)
 }
 
-// Remove a Pocket Pager profile
+// Remove runs `agentio pagerio profile remove`: Remove a Pocket Pager profile
 func (s *PagerioProfileService) Remove(ctx context.Context, p PagerioProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPagerioProfileRemove, p, opts)
 }
 
-// Add a pager with its URL
+// Add runs `agentio pagerio profile add`: Add a pager with its URL
 func (s *PagerioProfileService) Add(ctx context.Context, p PagerioProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPagerioProfileAdd, p, opts)
 }

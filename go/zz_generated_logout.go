@@ -10,7 +10,7 @@ type LogoutParams struct {
 
 var specLogout = &commandSpec{Path: []string{"logout"}, Output: "text", Params: []paramSpec{}}
 
-// Forget the stored hub token on this machine
+// Logout runs `agentio logout`: Forget the stored hub token on this machine
 func (c *Client) Logout(ctx context.Context, p LogoutParams, opts ...CallOption) (*Result, error) {
 	return c.r.run(ctx, specLogout, p, opts)
 }

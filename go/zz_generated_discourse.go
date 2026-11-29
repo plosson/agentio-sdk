@@ -86,17 +86,17 @@ type DiscourseService struct {
 	Profile *DiscourseProfileService
 }
 
-// List latest topics
+// List runs `agentio discourse list`: List latest topics
 func (s *DiscourseService) List(ctx context.Context, p DiscourseListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseList, p, opts)
 }
 
-// Get a topic with its posts
+// Get runs `agentio discourse get`: Get a topic with its posts
 func (s *DiscourseService) Get(ctx context.Context, p DiscourseGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseGet, p, opts)
 }
 
-// List all categories
+// Categories runs `agentio discourse categories`: List all categories
 func (s *DiscourseService) Categories(ctx context.Context, p DiscourseCategoriesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseCategories, p, opts)
 }
@@ -106,27 +106,27 @@ type DiscourseProfileService struct {
 	r *runner
 }
 
-// List Discourse profiles; one that fails shows its error and the list goes on
+// List runs `agentio discourse profile list`: List Discourse profiles; one that fails shows its error and the list goes on
 func (s *DiscourseProfileService) List(ctx context.Context, p DiscourseProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseProfileList, p, opts)
 }
 
-// Update a Discourse profile
+// Update runs `agentio discourse profile update`: Update a Discourse profile
 func (s *DiscourseProfileService) Update(ctx context.Context, p DiscourseProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseProfileUpdate, p, opts)
 }
 
-// Rename a Discourse profile
+// Rename runs `agentio discourse profile rename`: Rename a Discourse profile
 func (s *DiscourseProfileService) Rename(ctx context.Context, p DiscourseProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseProfileRename, p, opts)
 }
 
-// Remove a Discourse profile
+// Remove runs `agentio discourse profile remove`: Remove a Discourse profile
 func (s *DiscourseProfileService) Remove(ctx context.Context, p DiscourseProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseProfileRemove, p, opts)
 }
 
-// Add a new Discourse profile
+// Add runs `agentio discourse profile add`: Add a new Discourse profile
 func (s *DiscourseProfileService) Add(ctx context.Context, p DiscourseProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDiscourseProfileAdd, p, opts)
 }

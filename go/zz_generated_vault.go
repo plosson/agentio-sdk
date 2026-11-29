@@ -15,7 +15,7 @@ type VaultService struct {
 	r *runner
 }
 
-// Show the active vault and what it holds
+// Status runs `agentio vault status`: Show the active vault and what it holds
 func (s *VaultService) Status(ctx context.Context, p VaultStatusParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specVaultStatus, p, opts)
 }

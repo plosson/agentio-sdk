@@ -87,6 +87,33 @@ describe('emitGo', () => {
     expect(code).toBe(0);
   });
 
+  test('NUL and U+FEFF in descriptions are dropped, as gofmt refuses them', () => {
+    const def = fixture();
+    def.commands = [{ command: 'agentio x y', description: 'a\u0000b\uFEFFc', group: 'service', output: 'text', arguments: [], argumentDetails: [],
+      options: [{ flags: '--q <v>', description: '\uFEFFstart\u0000 end', long: '--q', takesValue: 'required', valueName: 'v', choices: ['p\u0000', '\uFEFFq'], defaultValue: 'd\uFEFF' }] }];
+    const tricky = emitGo(buildModel(parseDefinition(def)));
+    const source = formatGo(tricky.get('zz_generated_x.go')!);
+    expect(source).toContain('// Y runs `agentio x y`: abc\n');
+    expect(source).toContain('// start end (one of: p, q) (default: d)\n');
+    expect(source).not.toMatch(/[\u0000\uFEFF]/);
+    const { out, code } = build(tricky, {});
+    expect(out).toBe('');
+    expect(code).toBe(0);
+  });
+
+  test('every generated method\'s doc comment starts with its name', () => {
+    let methods = 0;
+    for (const [file, source] of files) {
+      for (const m of formatGo(source).matchAll(/((?:^\/\/(?: .*)?\n)+)func \([^)]*\) (\w+)\(/gm)) {
+        methods++;
+        expect(m[1]!.startsWith(`// ${m[2]} `), `${file}: ${m[2]}`).toBe(true);
+      }
+    }
+    expect(methods).toBeGreaterThan(10);
+    const login = files.get('zz_generated_login.go')!;
+    expect(login).toContain('// Login runs `agentio login`: Log in to a hub\n//\n// Its ctx bounds the whole run of agentio; see EventHandle.\nfunc (c *Client) Login(');
+  });
+
   test('names that would collide stop the generator', () => {
     const def = fixture();
     def.commands.push({ command: 'agentio gmail draft run', description: '', group: 'service', output: 'text', arguments: [], argumentDetails: [], options: [] });

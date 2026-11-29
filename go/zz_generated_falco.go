@@ -157,27 +157,27 @@ type FalcoPeppolService struct {
 	r *runner
 }
 
-// List inbound Peppol documents
+// List runs `agentio falco peppol list`: List inbound Peppol documents
 func (s *FalcoPeppolService) List(ctx context.Context, p FalcoPeppolListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoPeppolList, p, opts)
 }
 
-// Download the UBL XML of one Peppol document
+// Get runs `agentio falco peppol get`: Download the UBL XML of one Peppol document
 func (s *FalcoPeppolService) Get(ctx context.Context, p FalcoPeppolGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoPeppolGet, p, opts)
 }
 
-// Download every matching Peppol document into a directory
+// Sync runs `agentio falco peppol sync`: Download every matching Peppol document into a directory
 func (s *FalcoPeppolService) Sync(ctx context.Context, p FalcoPeppolSyncParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoPeppolSync, p, opts)
 }
 
-// Set the payment status of an invoice
+// MarkPaid runs `agentio falco peppol mark-paid`: Set the payment status of an invoice
 func (s *FalcoPeppolService) MarkPaid(ctx context.Context, p FalcoPeppolMarkPaidParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoPeppolMarkPaid, p, opts)
 }
 
-// Import a Peppol document into the Falco invoice register
+// Import runs `agentio falco peppol import`: Import a Peppol document into the Falco invoice register
 func (s *FalcoPeppolService) Import(ctx context.Context, p FalcoPeppolImportParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoPeppolImport, p, opts)
 }
@@ -187,7 +187,7 @@ type FalcoInvoicesService struct {
 	r *runner
 }
 
-// Download outbound billing document PDFs into a directory
+// Sync runs `agentio falco invoices sync`: Download outbound billing document PDFs into a directory
 func (s *FalcoInvoicesService) Sync(ctx context.Context, p FalcoInvoicesSyncParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoInvoicesSync, p, opts)
 }
@@ -197,27 +197,27 @@ type FalcoProfileService struct {
 	r *runner
 }
 
-// List Falco profiles; one that fails shows its error and the list goes on
+// List runs `agentio falco profile list`: List Falco profiles; one that fails shows its error and the list goes on
 func (s *FalcoProfileService) List(ctx context.Context, p FalcoProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoProfileList, p, opts)
 }
 
-// Update a Falco profile
+// Update runs `agentio falco profile update`: Update a Falco profile
 func (s *FalcoProfileService) Update(ctx context.Context, p FalcoProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoProfileUpdate, p, opts)
 }
 
-// Rename a Falco profile
+// Rename runs `agentio falco profile rename`: Rename a Falco profile
 func (s *FalcoProfileService) Rename(ctx context.Context, p FalcoProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoProfileRename, p, opts)
 }
 
-// Remove a Falco profile
+// Remove runs `agentio falco profile remove`: Remove a Falco profile
 func (s *FalcoProfileService) Remove(ctx context.Context, p FalcoProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoProfileRemove, p, opts)
 }
 
-// Add a new Falco profile
+// Add runs `agentio falco profile add`: Add a new Falco profile
 func (s *FalcoProfileService) Add(ctx context.Context, p FalcoProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specFalcoProfileAdd, p, opts)
 }

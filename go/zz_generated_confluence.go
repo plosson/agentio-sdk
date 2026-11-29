@@ -168,42 +168,42 @@ type ConfluenceService struct {
 	Profile *ConfluenceProfileService
 }
 
-// List Confluence spaces
+// Spaces runs `agentio confluence spaces`: List Confluence spaces
 func (s *ConfluenceService) Spaces(ctx context.Context, p ConfluenceSpacesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceSpaces, p, opts)
 }
 
-// List Confluence pages
+// Pages runs `agentio confluence pages`: List Confluence pages
 func (s *ConfluenceService) Pages(ctx context.Context, p ConfluencePagesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluencePages, p, opts)
 }
 
-// Get a Confluence page (with body)
+// Get runs `agentio confluence get`: Get a Confluence page (with body)
 func (s *ConfluenceService) Get(ctx context.Context, p ConfluenceGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceGet, p, opts)
 }
 
-// Search Confluence content using CQL
+// Search runs `agentio confluence search`: Search Confluence content using CQL
 func (s *ConfluenceService) Search(ctx context.Context, p ConfluenceSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceSearch, p, opts)
 }
 
-// Create a Confluence page
+// Create runs `agentio confluence create`: Create a Confluence page
 func (s *ConfluenceService) Create(ctx context.Context, p ConfluenceCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceCreate, p, opts)
 }
 
-// Update a Confluence page (replaces body)
+// Update runs `agentio confluence update`: Update a Confluence page (replaces body)
 func (s *ConfluenceService) Update(ctx context.Context, p ConfluenceUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceUpdate, p, opts)
 }
 
-// List footer comments on a page
+// Comments runs `agentio confluence comments`: List footer comments on a page
 func (s *ConfluenceService) Comments(ctx context.Context, p ConfluenceCommentsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceComments, p, opts)
 }
 
-// Add a footer comment to a page
+// Comment runs `agentio confluence comment`: Add a footer comment to a page
 func (s *ConfluenceService) Comment(ctx context.Context, p ConfluenceCommentParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceComment, p, opts)
 }
@@ -213,27 +213,27 @@ type ConfluenceProfileService struct {
 	r *runner
 }
 
-// List Confluence profiles; one that fails shows its error and the list goes on
+// List runs `agentio confluence profile list`: List Confluence profiles; one that fails shows its error and the list goes on
 func (s *ConfluenceProfileService) List(ctx context.Context, p ConfluenceProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceProfileList, p, opts)
 }
 
-// Update a Confluence profile
+// Update runs `agentio confluence profile update`: Update a Confluence profile
 func (s *ConfluenceProfileService) Update(ctx context.Context, p ConfluenceProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceProfileUpdate, p, opts)
 }
 
-// Rename a Confluence profile
+// Rename runs `agentio confluence profile rename`: Rename a Confluence profile
 func (s *ConfluenceProfileService) Rename(ctx context.Context, p ConfluenceProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceProfileRename, p, opts)
 }
 
-// Remove a Confluence profile
+// Remove runs `agentio confluence profile remove`: Remove a Confluence profile
 func (s *ConfluenceProfileService) Remove(ctx context.Context, p ConfluenceProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceProfileRemove, p, opts)
 }
 
-// Add a new Confluence profile with OAuth authentication
+// Add runs `agentio confluence profile add`: Add a new Confluence profile with OAuth authentication
 func (s *ConfluenceProfileService) Add(ctx context.Context, p ConfluenceProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specConfluenceProfileAdd, p, opts)
 }

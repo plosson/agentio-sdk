@@ -78,7 +78,7 @@ type ChatgptService struct {
 	Profile *ChatgptProfileService
 }
 
-// Ask ChatGPT and print the answer. A plain question: no tools, no files, no project settings. Piped stdin is added after the prompt, so a prompt, stdin, or both are needed. The codex CLI must be installed on this machine
+// Ask runs `agentio chatgpt ask`: Ask ChatGPT and print the answer. A plain question: no tools, no files, no project settings. Piped stdin is added after the prompt, so a prompt, stdin, or both are needed. The codex CLI must be installed on this machine
 func (s *ChatgptService) Ask(ctx context.Context, p ChatgptAskParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specChatgptAsk, p, opts)
 }
@@ -88,27 +88,27 @@ type ChatgptProfileService struct {
 	r *runner
 }
 
-// List ChatGPT profiles; one that fails shows its error and the list goes on
+// List runs `agentio chatgpt profile list`: List ChatGPT profiles; one that fails shows its error and the list goes on
 func (s *ChatgptProfileService) List(ctx context.Context, p ChatgptProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specChatgptProfileList, p, opts)
 }
 
-// Update a ChatGPT profile
+// Update runs `agentio chatgpt profile update`: Update a ChatGPT profile
 func (s *ChatgptProfileService) Update(ctx context.Context, p ChatgptProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specChatgptProfileUpdate, p, opts)
 }
 
-// Rename a ChatGPT profile
+// Rename runs `agentio chatgpt profile rename`: Rename a ChatGPT profile
 func (s *ChatgptProfileService) Rename(ctx context.Context, p ChatgptProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specChatgptProfileRename, p, opts)
 }
 
-// Remove a ChatGPT profile
+// Remove runs `agentio chatgpt profile remove`: Remove a ChatGPT profile
 func (s *ChatgptProfileService) Remove(ctx context.Context, p ChatgptProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specChatgptProfileRemove, p, opts)
 }
 
-// Sign in with your ChatGPT account, or add an OpenAI API key
+// Add runs `agentio chatgpt profile add`: Sign in with your ChatGPT account, or add an OpenAI API key
 func (s *ChatgptProfileService) Add(ctx context.Context, p ChatgptProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specChatgptProfileAdd, p, opts)
 }

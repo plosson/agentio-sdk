@@ -118,32 +118,32 @@ type SecretsService struct {
 	Profile *SecretsProfileService
 }
 
-// Add or replace one secret
+// Set runs `agentio secrets set`: Add or replace one secret
 func (s *SecretsService) Set(ctx context.Context, p SecretsSetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsSet, p, opts)
 }
 
-// Print one secret's value, with no added newline
+// Get runs `agentio secrets get`: Print one secret's value, with no added newline
 func (s *SecretsService) Get(ctx context.Context, p SecretsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsGet, p, opts)
 }
 
-// List secret names; --reveal adds the values
+// List runs `agentio secrets list`: List secret names; --reveal adds the values
 func (s *SecretsService) List(ctx context.Context, p SecretsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsList, p, opts)
 }
 
-// Remove one secret
+// Unset runs `agentio secrets unset`: Remove one secret
 func (s *SecretsService) Unset(ctx context.Context, p SecretsUnsetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsUnset, p, opts)
 }
 
-// Load secrets from a dotenv file; existing names are replaced
+// Import runs `agentio secrets import`: Load secrets from a dotenv file; existing names are replaced
 func (s *SecretsService) Import(ctx context.Context, p SecretsImportParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsImport, p, opts)
 }
 
-// Run a command with the profile's secrets as environment variables
+// Exec runs `agentio secrets exec`: Run a command with the profile's secrets as environment variables
 func (s *SecretsService) Exec(ctx context.Context, p SecretsExecParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsExec, p, opts)
 }
@@ -153,27 +153,27 @@ type SecretsProfileService struct {
 	r *runner
 }
 
-// List Secrets profiles; one that fails shows its error and the list goes on
+// List runs `agentio secrets profile list`: List Secrets profiles; one that fails shows its error and the list goes on
 func (s *SecretsProfileService) List(ctx context.Context, p SecretsProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsProfileList, p, opts)
 }
 
-// Update a Secrets profile
+// Update runs `agentio secrets profile update`: Update a Secrets profile
 func (s *SecretsProfileService) Update(ctx context.Context, p SecretsProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsProfileUpdate, p, opts)
 }
 
-// Rename a Secrets profile
+// Rename runs `agentio secrets profile rename`: Rename a Secrets profile
 func (s *SecretsProfileService) Rename(ctx context.Context, p SecretsProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsProfileRename, p, opts)
 }
 
-// Remove a Secrets profile
+// Remove runs `agentio secrets profile remove`: Remove a Secrets profile
 func (s *SecretsProfileService) Remove(ctx context.Context, p SecretsProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsProfileRemove, p, opts)
 }
 
-// Add an empty secrets profile
+// Add runs `agentio secrets profile add`: Add an empty secrets profile
 func (s *SecretsProfileService) Add(ctx context.Context, p SecretsProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSecretsProfileAdd, p, opts)
 }

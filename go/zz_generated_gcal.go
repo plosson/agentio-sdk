@@ -244,47 +244,47 @@ type GcalService struct {
 	Profile *GcalProfileService
 }
 
-// List available calendars
+// Calendars runs `agentio gcal calendars`: List available calendars
 func (s *GcalService) Calendars(ctx context.Context, p GcalCalendarsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalCalendars, p, opts)
 }
 
-// List events from a calendar
+// Events runs `agentio gcal events`: List events from a calendar
 func (s *GcalService) Events(ctx context.Context, p GcalEventsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalEvents, p, opts)
 }
 
-// Get a single event
+// Get runs `agentio gcal get`: Get a single event
 func (s *GcalService) Get(ctx context.Context, p GcalGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalGet, p, opts)
 }
 
-// Create a new event
+// Create runs `agentio gcal create`: Create a new event
 func (s *GcalService) Create(ctx context.Context, p GcalCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalCreate, p, opts)
 }
 
-// Update an existing event
+// Update runs `agentio gcal update`: Update an existing event
 func (s *GcalService) Update(ctx context.Context, p GcalUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalUpdate, p, opts)
 }
 
-// Delete an event
+// Delete runs `agentio gcal delete`: Delete an event
 func (s *GcalService) Delete(ctx context.Context, p GcalDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalDelete, p, opts)
 }
 
-// Search events
+// Search runs `agentio gcal search`: Search events
 func (s *GcalService) Search(ctx context.Context, p GcalSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalSearch, p, opts)
 }
 
-// Respond to an event invitation
+// Respond runs `agentio gcal respond`: Respond to an event invitation
 func (s *GcalService) Respond(ctx context.Context, p GcalRespondParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalRespond, p, opts)
 }
 
-// Get free/busy information
+// Freebusy runs `agentio gcal freebusy`: Get free/busy information
 func (s *GcalService) Freebusy(ctx context.Context, p GcalFreebusyParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalFreebusy, p, opts)
 }
@@ -294,27 +294,27 @@ type GcalProfileService struct {
 	r *runner
 }
 
-// List Google Calendar profiles; one that fails shows its error and the list goes on
+// List runs `agentio gcal profile list`: List Google Calendar profiles; one that fails shows its error and the list goes on
 func (s *GcalProfileService) List(ctx context.Context, p GcalProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalProfileList, p, opts)
 }
 
-// Update a Google Calendar profile
+// Update runs `agentio gcal profile update`: Update a Google Calendar profile
 func (s *GcalProfileService) Update(ctx context.Context, p GcalProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalProfileUpdate, p, opts)
 }
 
-// Rename a Google Calendar profile
+// Rename runs `agentio gcal profile rename`: Rename a Google Calendar profile
 func (s *GcalProfileService) Rename(ctx context.Context, p GcalProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalProfileRename, p, opts)
 }
 
-// Remove a Google Calendar profile
+// Remove runs `agentio gcal profile remove`: Remove a Google Calendar profile
 func (s *GcalProfileService) Remove(ctx context.Context, p GcalProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalProfileRemove, p, opts)
 }
 
-// Add a new Google Calendar profile
+// Add runs `agentio gcal profile add`: Add a new Google Calendar profile
 func (s *GcalProfileService) Add(ctx context.Context, p GcalProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGcalProfileAdd, p, opts)
 }

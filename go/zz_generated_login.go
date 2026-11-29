@@ -24,7 +24,9 @@ type LoginHandle struct{ *EventHandle }
 // Code waits for the first "code" event; later ones arrive on Events().
 func (h LoginHandle) Code(ctx context.Context) (Event, error) { return h.First(ctx, "code") }
 
-// Get a key from a vault hub by approving a code in its admin UI
+// Login runs `agentio login`: Get a key from a vault hub by approving a code in its admin UI
+//
+// Its ctx bounds the whole run of agentio; see EventHandle.
 func (c *Client) Login(ctx context.Context, p LoginParams, opts ...CallOption) (LoginHandle, error) {
 	h, err := c.r.events(ctx, specLogin, p, opts)
 	return LoginHandle{h}, err

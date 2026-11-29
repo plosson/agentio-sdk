@@ -156,42 +156,42 @@ type GscriptService struct {
 	Profile *GscriptProfileService
 }
 
-// Create a new Apps Script project (standalone or container-bound)
+// Create runs `agentio gscript create`: Create a new Apps Script project (standalone or container-bound)
 func (s *GscriptService) Create(ctx context.Context, p GscriptCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptCreate, p, opts)
 }
 
-// Get script project metadata
+// Metadata runs `agentio gscript metadata`: Get script project metadata
 func (s *GscriptService) Metadata(ctx context.Context, p GscriptMetadataParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptMetadata, p, opts)
 }
 
-// List script projects (optionally filtered to a container)
+// List runs `agentio gscript list`: List script projects (optionally filtered to a container)
 func (s *GscriptService) List(ctx context.Context, p GscriptListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptList, p, opts)
 }
 
-// Delete a script project (moves to Drive trash)
+// Delete runs `agentio gscript delete`: Delete a script project (moves to Drive trash)
 func (s *GscriptService) Delete(ctx context.Context, p GscriptDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptDelete, p, opts)
 }
 
-// Download all script files to a local directory (writes .clasp.json)
+// Pull runs `agentio gscript pull`: Download all script files to a local directory (writes .clasp.json)
 func (s *GscriptService) Pull(ctx context.Context, p GscriptPullParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptPull, p, opts)
 }
 
-// Upload all .gs/.html/appsscript.json files in a directory
+// Push runs `agentio gscript push`: Upload all .gs/.html/appsscript.json files in a directory
 func (s *GscriptService) Push(ctx context.Context, p GscriptPushParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptPush, p, opts)
 }
 
-// Print one script file to stdout
+// Get runs `agentio gscript get`: Print one script file to stdout
 func (s *GscriptService) Get(ctx context.Context, p GscriptGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptGet, p, opts)
 }
 
-// Replace or add a single script file (--source, --from <path>, or - for stdin)
+// Put runs `agentio gscript put`: Replace or add a single script file (--source, --from <path>, or - for stdin)
 func (s *GscriptService) Put(ctx context.Context, p GscriptPutParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptPut, p, opts)
 }
@@ -201,27 +201,27 @@ type GscriptProfileService struct {
 	r *runner
 }
 
-// List Google Apps Script profiles; one that fails shows its error and the list goes on
+// List runs `agentio gscript profile list`: List Google Apps Script profiles; one that fails shows its error and the list goes on
 func (s *GscriptProfileService) List(ctx context.Context, p GscriptProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptProfileList, p, opts)
 }
 
-// Update a Google Apps Script profile
+// Update runs `agentio gscript profile update`: Update a Google Apps Script profile
 func (s *GscriptProfileService) Update(ctx context.Context, p GscriptProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptProfileUpdate, p, opts)
 }
 
-// Rename a Google Apps Script profile
+// Rename runs `agentio gscript profile rename`: Rename a Google Apps Script profile
 func (s *GscriptProfileService) Rename(ctx context.Context, p GscriptProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptProfileRename, p, opts)
 }
 
-// Remove a Google Apps Script profile
+// Remove runs `agentio gscript profile remove`: Remove a Google Apps Script profile
 func (s *GscriptProfileService) Remove(ctx context.Context, p GscriptProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptProfileRemove, p, opts)
 }
 
-// Add a new Google Apps Script profile
+// Add runs `agentio gscript profile add`: Add a new Google Apps Script profile
 func (s *GscriptProfileService) Add(ctx context.Context, p GscriptProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGscriptProfileAdd, p, opts)
 }

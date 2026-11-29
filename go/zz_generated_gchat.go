@@ -181,42 +181,42 @@ type GchatService struct {
 	Profile   *GchatProfileService
 }
 
-// Send a message to Google Chat
+// Send runs `agentio gchat send`: Send a message to Google Chat
 func (s *GchatService) Send(ctx context.Context, p GchatSendParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatSend, p, opts)
 }
 
-// List messages from a Google Chat space (OAuth profiles only)
+// List runs `agentio gchat list`: List messages from a Google Chat space (OAuth profiles only)
 func (s *GchatService) List(ctx context.Context, p GchatListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatList, p, opts)
 }
 
-// Get a message from a Google Chat space (OAuth profiles only)
+// Get runs `agentio gchat get`: Get a message from a Google Chat space (OAuth profiles only)
 func (s *GchatService) Get(ctx context.Context, p GchatGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatGet, p, opts)
 }
 
-// Download every file attached in a space (uploads and Drive files) with a manifest (OAuth profiles only)
+// Attachments runs `agentio gchat attachments`: Download every file attached in a space (uploads and Drive files) with a manifest (OAuth profiles only)
 func (s *GchatService) Attachments(ctx context.Context, p GchatAttachmentsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatAttachments, p, opts)
 }
 
-// Download one message attachment (OAuth profiles only)
+// Download runs `agentio gchat download`: Download one message attachment (OAuth profiles only)
 func (s *GchatService) Download(ctx context.Context, p GchatDownloadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatDownload, p, opts)
 }
 
-// List available Google Chat spaces (OAuth profiles only)
+// Spaces runs `agentio gchat spaces`: List available Google Chat spaces (OAuth profiles only)
 func (s *GchatService) Spaces(ctx context.Context, p GchatSpacesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatSpaces, p, opts)
 }
 
-// List members of a Google Chat space (OAuth profiles only)
+// Members runs `agentio gchat members`: List members of a Google Chat space (OAuth profiles only)
 func (s *GchatService) Members(ctx context.Context, p GchatMembersParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatMembers, p, opts)
 }
 
-// Get full user info from the People API (OAuth profiles only)
+// User runs `agentio gchat user`: Get full user info from the People API (OAuth profiles only)
 func (s *GchatService) User(ctx context.Context, p GchatUserParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatUser, p, opts)
 }
@@ -226,7 +226,7 @@ type GchatDirectoryService struct {
 	r *runner
 }
 
-// Force refresh the cached workspace directory (OAuth profiles only)
+// Refresh runs `agentio gchat directory refresh`: Force refresh the cached workspace directory (OAuth profiles only)
 func (s *GchatDirectoryService) Refresh(ctx context.Context, p GchatDirectoryRefreshParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatDirectoryRefresh, p, opts)
 }
@@ -236,27 +236,27 @@ type GchatProfileService struct {
 	r *runner
 }
 
-// List Google Chat profiles; one that fails shows its error and the list goes on
+// List runs `agentio gchat profile list`: List Google Chat profiles; one that fails shows its error and the list goes on
 func (s *GchatProfileService) List(ctx context.Context, p GchatProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatProfileList, p, opts)
 }
 
-// Update a Google Chat profile
+// Update runs `agentio gchat profile update`: Update a Google Chat profile
 func (s *GchatProfileService) Update(ctx context.Context, p GchatProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatProfileUpdate, p, opts)
 }
 
-// Rename a Google Chat profile
+// Rename runs `agentio gchat profile rename`: Rename a Google Chat profile
 func (s *GchatProfileService) Rename(ctx context.Context, p GchatProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatProfileRename, p, opts)
 }
 
-// Remove a Google Chat profile
+// Remove runs `agentio gchat profile remove`: Remove a Google Chat profile
 func (s *GchatProfileService) Remove(ctx context.Context, p GchatProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatProfileRemove, p, opts)
 }
 
-// Add a new Google Chat profile (webhook or OAuth)
+// Add runs `agentio gchat profile add`: Add a new Google Chat profile (webhook or OAuth)
 func (s *GchatProfileService) Add(ctx context.Context, p GchatProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGchatProfileAdd, p, opts)
 }

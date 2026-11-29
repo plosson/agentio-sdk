@@ -355,47 +355,47 @@ type GmailService struct {
 	Profile *GmailProfileService
 }
 
-// List messages
+// List runs `agentio gmail list`: List messages
 func (s *GmailService) List(ctx context.Context, p GmailListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailList, p, opts)
 }
 
-// Get a message
+// Get runs `agentio gmail get`: Get a message
 func (s *GmailService) Get(ctx context.Context, p GmailGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailGet, p, opts)
 }
 
-// Search messages using Gmail query syntax
+// Search runs `agentio gmail search`: Search messages using Gmail query syntax
 func (s *GmailService) Search(ctx context.Context, p GmailSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailSearch, p, opts)
 }
 
-// Send an email
+// Send runs `agentio gmail send`: Send an email
 func (s *GmailService) Send(ctx context.Context, p GmailSendParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailSend, p, opts)
 }
 
-// Archive one or more messages (bulk-safe via batchModify)
+// Archive runs `agentio gmail archive`: Archive one or more messages (bulk-safe via batchModify)
 func (s *GmailService) Archive(ctx context.Context, p GmailArchiveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailArchive, p, opts)
 }
 
-// Mark one or more messages as read or unread
+// Mark runs `agentio gmail mark`: Mark one or more messages as read or unread
 func (s *GmailService) Mark(ctx context.Context, p GmailMarkParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailMark, p, opts)
 }
 
-// Apply and/or remove labels on messages or threads (bulk-safe via batchModify)
+// Label runs `agentio gmail label`: Apply and/or remove labels on messages or threads (bulk-safe via batchModify)
 func (s *GmailService) Label(ctx context.Context, p GmailLabelParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailLabel, p, opts)
 }
 
-// Download attachments from a message
+// Attachment runs `agentio gmail attachment`: Download attachments from a message
 func (s *GmailService) Attachment(ctx context.Context, p GmailAttachmentParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailAttachment, p, opts)
 }
 
-// Export a message as PDF
+// Export runs `agentio gmail export`: Export a message as PDF
 func (s *GmailService) Export(ctx context.Context, p GmailExportParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailExport, p, opts)
 }
@@ -405,12 +405,12 @@ type GmailDraftService struct {
 	r *runner
 }
 
-// Create an email draft (or update an existing one with [draft-id])
+// Run runs `agentio gmail draft`: Create an email draft (or update an existing one with [draft-id])
 func (s *GmailDraftService) Run(ctx context.Context, p GmailDraftParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailDraft, p, opts)
 }
 
-// Delete (discard) one or more drafts
+// Delete runs `agentio gmail draft delete`: Delete (discard) one or more drafts
 func (s *GmailDraftService) Delete(ctx context.Context, p GmailDraftDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailDraftDelete, p, opts)
 }
@@ -420,22 +420,22 @@ type GmailLabelsService struct {
 	r *runner
 }
 
-// List all labels
+// List runs `agentio gmail labels list`: List all labels
 func (s *GmailLabelsService) List(ctx context.Context, p GmailLabelsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailLabelsList, p, opts)
 }
 
-// Create a new label
+// Create runs `agentio gmail labels create`: Create a new label
 func (s *GmailLabelsService) Create(ctx context.Context, p GmailLabelsCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailLabelsCreate, p, opts)
 }
 
-// Delete a user label
+// Delete runs `agentio gmail labels delete`: Delete a user label
 func (s *GmailLabelsService) Delete(ctx context.Context, p GmailLabelsDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailLabelsDelete, p, opts)
 }
 
-// Rename a user label
+// Rename runs `agentio gmail labels rename`: Rename a user label
 func (s *GmailLabelsService) Rename(ctx context.Context, p GmailLabelsRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailLabelsRename, p, opts)
 }
@@ -445,22 +445,22 @@ type GmailFiltersService struct {
 	r *runner
 }
 
-// List all filters
+// List runs `agentio gmail filters list`: List all filters
 func (s *GmailFiltersService) List(ctx context.Context, p GmailFiltersListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailFiltersList, p, opts)
 }
 
-// Get a filter
+// Get runs `agentio gmail filters get`: Get a filter
 func (s *GmailFiltersService) Get(ctx context.Context, p GmailFiltersGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailFiltersGet, p, opts)
 }
 
-// Create a Gmail filter
+// Create runs `agentio gmail filters create`: Create a Gmail filter
 func (s *GmailFiltersService) Create(ctx context.Context, p GmailFiltersCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailFiltersCreate, p, opts)
 }
 
-// Delete one or more filters
+// Delete runs `agentio gmail filters delete`: Delete one or more filters
 func (s *GmailFiltersService) Delete(ctx context.Context, p GmailFiltersDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailFiltersDelete, p, opts)
 }
@@ -470,27 +470,27 @@ type GmailProfileService struct {
 	r *runner
 }
 
-// List Gmail profiles; one that fails shows its error and the list goes on
+// List runs `agentio gmail profile list`: List Gmail profiles; one that fails shows its error and the list goes on
 func (s *GmailProfileService) List(ctx context.Context, p GmailProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailProfileList, p, opts)
 }
 
-// Update a Gmail profile
+// Update runs `agentio gmail profile update`: Update a Gmail profile
 func (s *GmailProfileService) Update(ctx context.Context, p GmailProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailProfileUpdate, p, opts)
 }
 
-// Rename a Gmail profile
+// Rename runs `agentio gmail profile rename`: Rename a Gmail profile
 func (s *GmailProfileService) Rename(ctx context.Context, p GmailProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailProfileRename, p, opts)
 }
 
-// Remove a Gmail profile
+// Remove runs `agentio gmail profile remove`: Remove a Gmail profile
 func (s *GmailProfileService) Remove(ctx context.Context, p GmailProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailProfileRemove, p, opts)
 }
 
-// Add a new Gmail profile
+// Add runs `agentio gmail profile add`: Add a new Gmail profile
 func (s *GmailProfileService) Add(ctx context.Context, p GmailProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailProfileAdd, p, opts)
 }

@@ -156,42 +156,42 @@ type HiggsfieldService struct {
 	Profile *HiggsfieldProfileService
 }
 
-// Submit a generation to a model, then wait for it and save its outputs (here by default). Local media files in the body are uploaded first
+// Run runs `agentio higgsfield run`: Submit a generation to a model, then wait for it and save its outputs (here by default). Local media files in the body are uploaded first
 func (s *HiggsfieldService) Run(ctx context.Context, p HiggsfieldRunParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldRun, p, opts)
 }
 
-// Ask what a generation would cost, without submitting it (POST /estimate). Local media files in the body are uploaded first
+// Estimate runs `agentio higgsfield estimate`: Ask what a generation would cost, without submitting it (POST /estimate). Local media files in the body are uploaded first
 func (s *HiggsfieldService) Estimate(ctx context.Context, p HiggsfieldEstimateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldEstimate, p, opts)
 }
 
-// Upload local media to Higgsfield storage and print each public URL, for use in a body
+// Upload runs `agentio higgsfield upload`: Upload local media to Higgsfield storage and print each public URL, for use in a body
 func (s *HiggsfieldService) Upload(ctx context.Context, p HiggsfieldUploadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldUpload, p, opts)
 }
 
-// Show where a request stands and its output URLs
+// Status runs `agentio higgsfield status`: Show where a request stands and its output URLs
 func (s *HiggsfieldService) Status(ctx context.Context, p HiggsfieldStatusParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldStatus, p, opts)
 }
 
-// Save the outputs of a completed request (kept by Higgsfield for at least 7 days)
+// Fetch runs `agentio higgsfield fetch`: Save the outputs of a completed request (kept by Higgsfield for at least 7 days)
 func (s *HiggsfieldService) Fetch(ctx context.Context, p HiggsfieldFetchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldFetch, p, opts)
 }
 
-// Cancel a request that is still queued (a started one cannot be canceled)
+// Cancel runs `agentio higgsfield cancel`: Cancel a request that is still queued (a started one cannot be canceled)
 func (s *HiggsfieldService) Cancel(ctx context.Context, p HiggsfieldCancelParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldCancel, p, opts)
 }
 
-// Delete a finished request's files, prompt and parameters at Higgsfield now (billing records stay)
+// Delete runs `agentio higgsfield delete`: Delete a finished request's files, prompt and parameters at Higgsfield now (billing records stay)
 func (s *HiggsfieldService) Delete(ctx context.Context, p HiggsfieldDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldDelete, p, opts)
 }
 
-// List the requests submitted from this computer, newest first (kept locally: the API cannot list requests). Statuses are as last seen
+// List runs `agentio higgsfield list`: List the requests submitted from this computer, newest first (kept locally: the API cannot list requests). Statuses are as last seen
 func (s *HiggsfieldService) List(ctx context.Context, p HiggsfieldListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldList, p, opts)
 }
@@ -201,27 +201,27 @@ type HiggsfieldProfileService struct {
 	r *runner
 }
 
-// List Higgsfield profiles; one that fails shows its error and the list goes on
+// List runs `agentio higgsfield profile list`: List Higgsfield profiles; one that fails shows its error and the list goes on
 func (s *HiggsfieldProfileService) List(ctx context.Context, p HiggsfieldProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldProfileList, p, opts)
 }
 
-// Update a Higgsfield profile
+// Update runs `agentio higgsfield profile update`: Update a Higgsfield profile
 func (s *HiggsfieldProfileService) Update(ctx context.Context, p HiggsfieldProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldProfileUpdate, p, opts)
 }
 
-// Rename a Higgsfield profile
+// Rename runs `agentio higgsfield profile rename`: Rename a Higgsfield profile
 func (s *HiggsfieldProfileService) Rename(ctx context.Context, p HiggsfieldProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldProfileRename, p, opts)
 }
 
-// Remove a Higgsfield profile
+// Remove runs `agentio higgsfield profile remove`: Remove a Higgsfield profile
 func (s *HiggsfieldProfileService) Remove(ctx context.Context, p HiggsfieldProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldProfileRemove, p, opts)
 }
 
-// Add a Higgsfield API key
+// Add runs `agentio higgsfield profile add`: Add a Higgsfield API key
 func (s *HiggsfieldProfileService) Add(ctx context.Context, p HiggsfieldProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specHiggsfieldProfileAdd, p, opts)
 }

@@ -150,27 +150,27 @@ type MemoryService struct {
 	Profile *MemoryProfileService
 }
 
-// Remember text from a document: one Graphiti episode, traced back to the document by --ref
+// Add runs `agentio memory add`: Remember text from a document: one Graphiti episode, traced back to the document by --ref
 func (s *MemoryService) Add(ctx context.Context, p MemoryAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryAdd, p, opts)
 }
 
-// Search facts, each with the documents (ref, url) it came from
+// Search runs `agentio memory search`: Search facts, each with the documents (ref, url) it came from
 func (s *MemoryService) Search(ctx context.Context, p MemorySearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemorySearch, p, opts)
 }
 
-// Facts linked to one entity (a person, company, place...)
+// Entity runs `agentio memory entity`: Facts linked to one entity (a person, company, place...)
 func (s *MemoryService) Entity(ctx context.Context, p MemoryEntityParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryEntity, p, opts)
 }
 
-// List the most recent episodes of a group, optionally for one document
+// Episodes runs `agentio memory episodes`: List the most recent episodes of a group, optionally for one document
 func (s *MemoryService) Episodes(ctx context.Context, p MemoryEpisodesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryEpisodes, p, opts)
 }
 
-// Delete every episode from one document, and the facts that came only from them
+// Forget runs `agentio memory forget`: Delete every episode from one document, and the facts that came only from them
 func (s *MemoryService) Forget(ctx context.Context, p MemoryForgetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryForget, p, opts)
 }
@@ -180,27 +180,27 @@ type MemoryProfileService struct {
 	r *runner
 }
 
-// List Graphiti memory profiles; one that fails shows its error and the list goes on
+// List runs `agentio memory profile list`: List Graphiti memory profiles; one that fails shows its error and the list goes on
 func (s *MemoryProfileService) List(ctx context.Context, p MemoryProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryProfileList, p, opts)
 }
 
-// Update a Graphiti memory profile
+// Update runs `agentio memory profile update`: Update a Graphiti memory profile
 func (s *MemoryProfileService) Update(ctx context.Context, p MemoryProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryProfileUpdate, p, opts)
 }
 
-// Rename a Graphiti memory profile
+// Rename runs `agentio memory profile rename`: Rename a Graphiti memory profile
 func (s *MemoryProfileService) Rename(ctx context.Context, p MemoryProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryProfileRename, p, opts)
 }
 
-// Remove a Graphiti memory profile
+// Remove runs `agentio memory profile remove`: Remove a Graphiti memory profile
 func (s *MemoryProfileService) Remove(ctx context.Context, p MemoryProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryProfileRemove, p, opts)
 }
 
-// Connect to a Graphiti server with its URL and the bearer token of the proxy in front of it
+// Add runs `agentio memory profile add`: Connect to a Graphiti server with its URL and the bearer token of the proxy in front of it
 func (s *MemoryProfileService) Add(ctx context.Context, p MemoryProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMemoryProfileAdd, p, opts)
 }

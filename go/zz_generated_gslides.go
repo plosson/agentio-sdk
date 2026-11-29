@@ -142,37 +142,37 @@ type GslidesService struct {
 	Profile *GslidesProfileService
 }
 
-// List recent presentations
+// List runs `agentio gslides list`: List recent presentations
 func (s *GslidesService) List(ctx context.Context, p GslidesListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesList, p, opts)
 }
 
-// Get presentation structure (slide count, dimensions, slide titles)
+// Metadata runs `agentio gslides metadata`: Get presentation structure (slide count, dimensions, slide titles)
 func (s *GslidesService) Metadata(ctx context.Context, p GslidesMetadataParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesMetadata, p, opts)
 }
 
-// Read slide content as text (all slides or one by index)
+// Get runs `agentio gslides get`: Read slide content as text (all slides or one by index)
 func (s *GslidesService) Get(ctx context.Context, p GslidesGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesGet, p, opts)
 }
 
-// Export a presentation to a file
+// Export runs `agentio gslides export`: Export a presentation to a file
 func (s *GslidesService) Export(ctx context.Context, p GslidesExportParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesExport, p, opts)
 }
 
-// Create a new blank presentation
+// Create runs `agentio gslides create`: Create a new blank presentation
 func (s *GslidesService) Create(ctx context.Context, p GslidesCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesCreate, p, opts)
 }
 
-// Copy a presentation
+// Copy runs `agentio gslides copy`: Copy a presentation
 func (s *GslidesService) Copy(ctx context.Context, p GslidesCopyParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesCopy, p, opts)
 }
 
-// Execute raw presentations.batchUpdate requests (escape hatch)
+// Batch runs `agentio gslides batch`: Execute raw presentations.batchUpdate requests (escape hatch)
 func (s *GslidesService) Batch(ctx context.Context, p GslidesBatchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesBatch, p, opts)
 }
@@ -182,27 +182,27 @@ type GslidesProfileService struct {
 	r *runner
 }
 
-// List Google Slides profiles; one that fails shows its error and the list goes on
+// List runs `agentio gslides profile list`: List Google Slides profiles; one that fails shows its error and the list goes on
 func (s *GslidesProfileService) List(ctx context.Context, p GslidesProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesProfileList, p, opts)
 }
 
-// Update a Google Slides profile
+// Update runs `agentio gslides profile update`: Update a Google Slides profile
 func (s *GslidesProfileService) Update(ctx context.Context, p GslidesProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesProfileUpdate, p, opts)
 }
 
-// Rename a Google Slides profile
+// Rename runs `agentio gslides profile rename`: Rename a Google Slides profile
 func (s *GslidesProfileService) Rename(ctx context.Context, p GslidesProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesProfileRename, p, opts)
 }
 
-// Remove a Google Slides profile
+// Remove runs `agentio gslides profile remove`: Remove a Google Slides profile
 func (s *GslidesProfileService) Remove(ctx context.Context, p GslidesProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesProfileRemove, p, opts)
 }
 
-// Add a new Google Slides profile
+// Add runs `agentio gslides profile add`: Add a new Google Slides profile
 func (s *GslidesProfileService) Add(ctx context.Context, p GslidesProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGslidesProfileAdd, p, opts)
 }

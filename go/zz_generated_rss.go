@@ -39,17 +39,17 @@ type RssService struct {
 	r *runner
 }
 
-// List articles from a blog
+// Articles runs `agentio rss articles`: List articles from a blog
 func (s *RssService) Articles(ctx context.Context, p RssArticlesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRssArticles, p, opts)
 }
 
-// Get a specific article
+// Get runs `agentio rss get`: Get a specific article
 func (s *RssService) Get(ctx context.Context, p RssGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRssGet, p, opts)
 }
 
-// Get feed information
+// Info runs `agentio rss info`: Get feed information
 func (s *RssService) Info(ctx context.Context, p RssInfoParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRssInfo, p, opts)
 }

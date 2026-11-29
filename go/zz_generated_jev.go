@@ -108,17 +108,17 @@ type JevService struct {
 	Profile *JevProfileService
 }
 
-// Ask a yes/no question. Exit code 0 is yes, 1 is no, 2 or more is an error. Text output is the decision, then the probability of yes: yes 0.97 or no 0.12
+// Yesno runs `agentio jev yesno`: Ask a yes/no question. Exit code 0 is yes, 1 is no, 2 or more is an error. Text output is the decision, then the probability of yes: yes 0.97 or no 0.12
 func (s *JevService) Yesno(ctx context.Context, p JevYesnoParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevYesno, p, opts)
 }
 
-// Pick one option from a set. Text output is the chosen key, then the confidence: billing 0.91. Give at least 2 --option key="description", up to 255
+// Choice runs `agentio jev choice`: Pick one option from a set. Text output is the chosen key, then the confidence: billing 0.91. Give at least 2 --option key="description", up to 255
 func (s *JevService) Choice(ctx context.Context, p JevChoiceParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevChoice, p, opts)
 }
 
-// Place the input on a ranked scale. Give 2 to 10 --level values, lowest first. Text output is the score, then its confidence: 1.3 (confidence 0.54). The score is a position on the 0-based scale, so it can fall between levels
+// Score runs `agentio jev score`: Place the input on a ranked scale. Give 2 to 10 --level values, lowest first. Text output is the score, then its confidence: 1.3 (confidence 0.54). The score is a position on the 0-based scale, so it can fall between levels
 func (s *JevService) Score(ctx context.Context, p JevScoreParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevScore, p, opts)
 }
@@ -128,27 +128,27 @@ type JevProfileService struct {
 	r *runner
 }
 
-// List Jev profiles; one that fails shows its error and the list goes on
+// List runs `agentio jev profile list`: List Jev profiles; one that fails shows its error and the list goes on
 func (s *JevProfileService) List(ctx context.Context, p JevProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevProfileList, p, opts)
 }
 
-// Update a Jev profile
+// Update runs `agentio jev profile update`: Update a Jev profile
 func (s *JevProfileService) Update(ctx context.Context, p JevProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevProfileUpdate, p, opts)
 }
 
-// Rename a Jev profile
+// Rename runs `agentio jev profile rename`: Rename a Jev profile
 func (s *JevProfileService) Rename(ctx context.Context, p JevProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevProfileRename, p, opts)
 }
 
-// Remove a Jev profile
+// Remove runs `agentio jev profile remove`: Remove a Jev profile
 func (s *JevProfileService) Remove(ctx context.Context, p JevProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevProfileRemove, p, opts)
 }
 
-// Add a Jev account with its API key
+// Add runs `agentio jev profile add`: Add a Jev account with its API key
 func (s *JevProfileService) Add(ctx context.Context, p JevProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJevProfileAdd, p, opts)
 }

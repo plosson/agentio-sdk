@@ -141,32 +141,32 @@ type WhatsappService struct {
 	Profile *WhatsappProfileService
 }
 
-// Show the daemon, the profile, and its WhatsApp session state
+// Status runs `agentio whatsapp status`: Show the daemon, the profile, and its WhatsApp session state
 func (s *WhatsappService) Status(ctx context.Context, p WhatsappStatusParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappStatus, p, opts)
 }
 
-// List conversations, most recent first, with their unread counts
+// Conversations runs `agentio whatsapp conversations`: List conversations, most recent first, with their unread counts
 func (s *WhatsappService) Conversations(ctx context.Context, p WhatsappConversationsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappConversations, p, opts)
 }
 
-// Send a text message to a phone number, a JID, or a known name
+// Send runs `agentio whatsapp send`: Send a text message to a phone number, a JID, or a known name
 func (s *WhatsappService) Send(ctx context.Context, p WhatsappSendParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappSend, p, opts)
 }
 
-// Show the last messages of a chat with their IDs, and mark them as read
+// Read runs `agentio whatsapp read`: Show the last messages of a chat with their IDs, and mark them as read
 func (s *WhatsappService) Read(ctx context.Context, p WhatsappReadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappRead, p, opts)
 }
 
-// Save the file of one image, video, audio, document or sticker message
+// Download runs `agentio whatsapp download`: Save the file of one image, video, audio, document or sticker message
 func (s *WhatsappService) Download(ctx context.Context, p WhatsappDownloadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappDownload, p, opts)
 }
 
-// List the names send and read resolve against, with their number or hidden ID
+// Contacts runs `agentio whatsapp contacts`: List the names send and read resolve against, with their number or hidden ID
 func (s *WhatsappService) Contacts(ctx context.Context, p WhatsappContactsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappContacts, p, opts)
 }
@@ -176,27 +176,29 @@ type WhatsappProfileService struct {
 	r *runner
 }
 
-// List WhatsApp profiles; one that fails shows its error and the list goes on
+// List runs `agentio whatsapp profile list`: List WhatsApp profiles; one that fails shows its error and the list goes on
 func (s *WhatsappProfileService) List(ctx context.Context, p WhatsappProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappProfileList, p, opts)
 }
 
-// Update a WhatsApp profile
+// Update runs `agentio whatsapp profile update`: Update a WhatsApp profile
 func (s *WhatsappProfileService) Update(ctx context.Context, p WhatsappProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappProfileUpdate, p, opts)
 }
 
-// Rename a WhatsApp profile
+// Rename runs `agentio whatsapp profile rename`: Rename a WhatsApp profile
 func (s *WhatsappProfileService) Rename(ctx context.Context, p WhatsappProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappProfileRename, p, opts)
 }
 
-// Remove a WhatsApp profile
+// Remove runs `agentio whatsapp profile remove`: Remove a WhatsApp profile
 func (s *WhatsappProfileService) Remove(ctx context.Context, p WhatsappProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specWhatsappProfileRemove, p, opts)
 }
 
-// Link a WhatsApp account to the daemon, with a QR code or a pairing code
+// Add runs `agentio whatsapp profile add`: Link a WhatsApp account to the daemon, with a QR code or a pairing code
+//
+// Its ctx bounds the whole run of agentio; see EventHandle.
 func (s *WhatsappProfileService) Add(ctx context.Context, p WhatsappProfileAddParams, opts ...CallOption) (WhatsappProfileAddHandle, error) {
 	h, err := s.r.events(ctx, specWhatsappProfileAdd, p, opts)
 	return WhatsappProfileAddHandle{h}, err

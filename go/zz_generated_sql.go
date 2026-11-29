@@ -70,7 +70,7 @@ type SQLService struct {
 	Profile *SQLProfileService
 }
 
-// Execute a SQL query
+// Query runs `agentio sql query`: Execute a SQL query
 func (s *SQLService) Query(ctx context.Context, p SQLQueryParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSQLQuery, p, opts)
 }
@@ -80,27 +80,27 @@ type SQLProfileService struct {
 	r *runner
 }
 
-// List SQL profiles; one that fails shows its error and the list goes on
+// List runs `agentio sql profile list`: List SQL profiles; one that fails shows its error and the list goes on
 func (s *SQLProfileService) List(ctx context.Context, p SQLProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSQLProfileList, p, opts)
 }
 
-// Update a SQL profile
+// Update runs `agentio sql profile update`: Update a SQL profile
 func (s *SQLProfileService) Update(ctx context.Context, p SQLProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSQLProfileUpdate, p, opts)
 }
 
-// Rename a SQL profile
+// Rename runs `agentio sql profile rename`: Rename a SQL profile
 func (s *SQLProfileService) Rename(ctx context.Context, p SQLProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSQLProfileRename, p, opts)
 }
 
-// Remove a SQL profile
+// Remove runs `agentio sql profile remove`: Remove a SQL profile
 func (s *SQLProfileService) Remove(ctx context.Context, p SQLProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSQLProfileRemove, p, opts)
 }
 
-// Add a new SQL database profile
+// Add runs `agentio sql profile add`: Add a new SQL database profile
 func (s *SQLProfileService) Add(ctx context.Context, p SQLProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSQLProfileAdd, p, opts)
 }

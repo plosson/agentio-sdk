@@ -154,37 +154,37 @@ type NotesService struct {
 	Profile *NotesProfileService
 }
 
-// List folders, with the account each belongs to
+// Folders runs `agentio notes folders`: List folders, with the account each belongs to
 func (s *NotesService) Folders(ctx context.Context, p NotesFoldersParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesFolders, p, opts)
 }
 
-// List notes (title, folder, dates), without their bodies
+// List runs `agentio notes list`: List notes (title, folder, dates), without their bodies
 func (s *NotesService) List(ctx context.Context, p NotesListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesList, p, opts)
 }
 
-// Find notes whose title or text contains a phrase (case does not matter)
+// Search runs `agentio notes search`: Find notes whose title or text contains a phrase (case does not matter)
 func (s *NotesService) Search(ctx context.Context, p NotesSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesSearch, p, opts)
 }
 
-// Read a note
+// Get runs `agentio notes get`: Read a note
 func (s *NotesService) Get(ctx context.Context, p NotesGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesGet, p, opts)
 }
 
-// Create a note
+// Create runs `agentio notes create`: Create a note
 func (s *NotesService) Create(ctx context.Context, p NotesCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesCreate, p, opts)
 }
 
-// Change a note's title, replace its body, or move it to another folder
+// Update runs `agentio notes update`: Change a note's title, replace its body, or move it to another folder
 func (s *NotesService) Update(ctx context.Context, p NotesUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesUpdate, p, opts)
 }
 
-// Move a note to Recently Deleted
+// Delete runs `agentio notes delete`: Move a note to Recently Deleted
 func (s *NotesService) Delete(ctx context.Context, p NotesDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesDelete, p, opts)
 }
@@ -194,27 +194,27 @@ type NotesProfileService struct {
 	r *runner
 }
 
-// List Apple Notes profiles; one that fails shows its error and the list goes on
+// List runs `agentio notes profile list`: List Apple Notes profiles; one that fails shows its error and the list goes on
 func (s *NotesProfileService) List(ctx context.Context, p NotesProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesProfileList, p, opts)
 }
 
-// Update a Apple Notes profile
+// Update runs `agentio notes profile update`: Update a Apple Notes profile
 func (s *NotesProfileService) Update(ctx context.Context, p NotesProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesProfileUpdate, p, opts)
 }
 
-// Rename a Apple Notes profile
+// Rename runs `agentio notes profile rename`: Rename a Apple Notes profile
 func (s *NotesProfileService) Rename(ctx context.Context, p NotesProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesProfileRename, p, opts)
 }
 
-// Remove a Apple Notes profile
+// Remove runs `agentio notes profile remove`: Remove a Apple Notes profile
 func (s *NotesProfileService) Remove(ctx context.Context, p NotesProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesProfileRemove, p, opts)
 }
 
-// Connect to an apple-notes-api server with its URL and API key
+// Add runs `agentio notes profile add`: Connect to an apple-notes-api server with its URL and API key
 func (s *NotesProfileService) Add(ctx context.Context, p NotesProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specNotesProfileAdd, p, opts)
 }

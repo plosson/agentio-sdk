@@ -102,12 +102,12 @@ type PicsiService struct {
 	Profile *PicsiProfileService
 }
 
-// Show the signed-in account, membership and remaining credits
+// Account runs `agentio picsi account`: Show the signed-in account, membership and remaining credits
 func (s *PicsiService) Account(ctx context.Context, p PicsiAccountParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiAccount, p, opts)
 }
 
-// Swap one source face into one target image and save the result; uses your Picsi credits
+// Swap runs `agentio picsi swap`: Swap one source face into one target image and save the result; uses your Picsi credits
 func (s *PicsiService) Swap(ctx context.Context, p PicsiSwapParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiSwap, p, opts)
 }
@@ -117,27 +117,27 @@ type PicsiProfileService struct {
 	r *runner
 }
 
-// List Picsi.Ai profiles; one that fails shows its error and the list goes on
+// List runs `agentio picsi profile list`: List Picsi.Ai profiles; one that fails shows its error and the list goes on
 func (s *PicsiProfileService) List(ctx context.Context, p PicsiProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiProfileList, p, opts)
 }
 
-// Update a Picsi.Ai profile
+// Update runs `agentio picsi profile update`: Update a Picsi.Ai profile
 func (s *PicsiProfileService) Update(ctx context.Context, p PicsiProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiProfileUpdate, p, opts)
 }
 
-// Rename a Picsi.Ai profile
+// Rename runs `agentio picsi profile rename`: Rename a Picsi.Ai profile
 func (s *PicsiProfileService) Rename(ctx context.Context, p PicsiProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiProfileRename, p, opts)
 }
 
-// Remove a Picsi.Ai profile
+// Remove runs `agentio picsi profile remove`: Remove a Picsi.Ai profile
 func (s *PicsiProfileService) Remove(ctx context.Context, p PicsiProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiProfileRemove, p, opts)
 }
 
-// Connect your Picsi account in the browser, or import an existing Picsi session
+// Add runs `agentio picsi profile add`: Connect your Picsi account in the browser, or import an existing Picsi session
 func (s *PicsiProfileService) Add(ctx context.Context, p PicsiProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specPicsiProfileAdd, p, opts)
 }

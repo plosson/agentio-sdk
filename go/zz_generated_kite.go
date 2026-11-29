@@ -833,42 +833,42 @@ type KiteService struct {
 	Profile    *KiteProfileService
 }
 
-// Publish a Markdown or HTML file as a new document, or update one with --id
+// Publish runs `agentio kite publish`: Publish a Markdown or HTML file as a new document, or update one with --id
 func (s *KiteService) Publish(ctx context.Context, p KitePublishParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKitePublish, p, opts)
 }
 
-// Read a document by id or link
+// Get runs `agentio kite get`: Read a document by id or link
 func (s *KiteService) Get(ctx context.Context, p KiteGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteGet, p, opts)
 }
 
-// Who opened one of your documents, or how all of them have been read
+// Views runs `agentio kite views`: Who opened one of your documents, or how all of them have been read
 func (s *KiteService) Views(ctx context.Context, p KiteViewsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteViews, p, opts)
 }
 
-// List your documents, newest first
+// List runs `agentio kite list`: List your documents, newest first
 func (s *KiteService) List(ctx context.Context, p KiteListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteList, p, opts)
 }
 
-// Delete a document for good
+// Delete runs `agentio kite delete`: Delete a document for good
 func (s *KiteService) Delete(ctx context.Context, p KiteDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteDelete, p, opts)
 }
 
-// Change a document's title, description or summary without touching its content
+// Describe runs `agentio kite describe`: Change a document's title, description or summary without touching its content
 func (s *KiteService) Describe(ctx context.Context, p KiteDescribeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteDescribe, p, opts)
 }
 
-// Move a document into one of your workspaces, or back to the inbox
+// Move runs `agentio kite move`: Move a document into one of your workspaces, or back to the inbox
 func (s *KiteService) Move(ctx context.Context, p KiteMoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteMove, p, opts)
 }
 
-// Every workspace and every document, with descriptions and summaries, to propose a tidier library
+// Organize runs `agentio kite organize`: Every workspace and every document, with descriptions and summaries, to propose a tidier library
 func (s *KiteService) Organize(ctx context.Context, p KiteOrganizeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteOrganize, p, opts)
 }
@@ -878,12 +878,12 @@ type KiteVersionsService struct {
 	r *runner
 }
 
-// List every version of one of your documents, newest first, with view counts
+// List runs `agentio kite versions list`: List every version of one of your documents, newest first, with view counts
 func (s *KiteVersionsService) List(ctx context.Context, p KiteVersionsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteVersionsList, p, opts)
 }
 
-// Read one version of one of your documents, as it was then
+// Get runs `agentio kite versions get`: Read one version of one of your documents, as it was then
 func (s *KiteVersionsService) Get(ctx context.Context, p KiteVersionsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteVersionsGet, p, opts)
 }
@@ -894,72 +894,72 @@ type KiteCanvasService struct {
 	Versions *KiteCanvasVersionsService
 }
 
-// Make a canvas from a JSON Canvas file, or an empty one
+// Create runs `agentio kite canvas create`: Make a canvas from a JSON Canvas file, or an empty one
 func (s *KiteCanvasService) Create(ctx context.Context, p KiteCanvasCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasCreate, p, opts)
 }
 
-// Read the whole canvas as JSON, with the version it is at
+// Get runs `agentio kite canvas get`: Read the whole canvas as JSON, with the version it is at
 func (s *KiteCanvasService) Get(ctx context.Context, p KiteCanvasGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasGet, p, opts)
 }
 
-// What is on a canvas, as a short tree of groups and nodes
+// Outline runs `agentio kite canvas outline`: What is on a canvas, as a short tree of groups and nodes
 func (s *KiteCanvasService) Outline(ctx context.Context, p KiteCanvasOutlineParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasOutline, p, opts)
 }
 
-// Save the canvas as a PNG or SVG image, drawn by Kite the way the web app shows it (Kite 1.6.0+)
+// Image runs `agentio kite canvas image`: Save the canvas as a PNG or SVG image, drawn by Kite the way the web app shows it (Kite 1.6.0+)
 func (s *KiteCanvasService) Image(ctx context.Context, p KiteCanvasImageParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasImage, p, opts)
 }
 
-// Apply a batch of operations: all or none, as one new version
+// Ops runs `agentio kite canvas ops`: Apply a batch of operations: all or none, as one new version
 func (s *KiteCanvasService) Ops(ctx context.Context, p KiteCanvasOpsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasOps, p, opts)
 }
 
-// Add a text, link, Kite document or group; placed clear of the rest unless --at is given
+// Add runs `agentio kite canvas add`: Add a text, link, Kite document or group; placed clear of the rest unless --at is given
 func (s *KiteCanvasService) Add(ctx context.Context, p KiteCanvasAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasAdd, p, opts)
 }
 
-// Change a node's text, link, label, color, style or icon, or an edge's label, color, sides or style
+// Update runs `agentio kite canvas update`: Change a node's text, link, label, color, style or icon, or an edge's label, color, sides or style
 func (s *KiteCanvasService) Update(ctx context.Context, p KiteCanvasUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasUpdate, p, opts)
 }
 
-// Move a node, or a group with everything in it, to x,y
+// Move runs `agentio kite canvas move`: Move a node, or a group with everything in it, to x,y
 func (s *KiteCanvasService) Move(ctx context.Context, p KiteCanvasMoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasMove, p, opts)
 }
 
-// Change a node's width and height
+// Resize runs `agentio kite canvas resize`: Change a node's width and height
 func (s *KiteCanvasService) Resize(ctx context.Context, p KiteCanvasResizeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasResize, p, opts)
 }
 
-// Delete nodes (with their edges) or edges; a deleted group keeps what was inside
+// Delete runs `agentio kite canvas delete`: Delete nodes (with their edges) or edges; a deleted group keeps what was inside
 func (s *KiteCanvasService) Delete(ctx context.Context, p KiteCanvasDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasDelete, p, opts)
 }
 
-// Join two nodes with an edge
+// Connect runs `agentio kite canvas connect`: Join two nodes with an edge
 func (s *KiteCanvasService) Connect(ctx context.Context, p KiteCanvasConnectParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasConnect, p, opts)
 }
 
-// Set the canvas theme: background, grid, and the default look of nodes, groups and edges (Kite 1.5.0+)
+// Theme runs `agentio kite canvas theme`: Set the canvas theme: background, grid, and the default look of nodes, groups and edges (Kite 1.5.0+)
 func (s *KiteCanvasService) Theme(ctx context.Context, p KiteCanvasThemeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasTheme, p, opts)
 }
 
-// Remove an edge
+// Disconnect runs `agentio kite canvas disconnect`: Remove an edge
 func (s *KiteCanvasService) Disconnect(ctx context.Context, p KiteCanvasDisconnectParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasDisconnect, p, opts)
 }
 
-// Make an earlier version the current one again, as a new version
+// Restore runs `agentio kite canvas restore`: Make an earlier version the current one again, as a new version
 func (s *KiteCanvasService) Restore(ctx context.Context, p KiteCanvasRestoreParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasRestore, p, opts)
 }
@@ -969,12 +969,12 @@ type KiteCanvasVersionsService struct {
 	r *runner
 }
 
-// List every version of a canvas, newest first
+// List runs `agentio kite canvas versions list`: List every version of a canvas, newest first
 func (s *KiteCanvasVersionsService) List(ctx context.Context, p KiteCanvasVersionsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasVersionsList, p, opts)
 }
 
-// Read one version of a canvas as it was, as JSON
+// Get runs `agentio kite canvas versions get`: Read one version of a canvas as it was, as JSON
 func (s *KiteCanvasVersionsService) Get(ctx context.Context, p KiteCanvasVersionsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCanvasVersionsGet, p, opts)
 }
@@ -984,12 +984,12 @@ type KiteWorkspacesService struct {
 	r *runner
 }
 
-// List your workspaces, with what belongs in each
+// List runs `agentio kite workspaces list`: List your workspaces, with what belongs in each
 func (s *KiteWorkspacesService) List(ctx context.Context, p KiteWorkspacesListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteWorkspacesList, p, opts)
 }
 
-// Create a workspace
+// Create runs `agentio kite workspaces create`: Create a workspace
 func (s *KiteWorkspacesService) Create(ctx context.Context, p KiteWorkspacesCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteWorkspacesCreate, p, opts)
 }
@@ -999,32 +999,32 @@ type KiteShareService struct {
 	r *runner
 }
 
-// Show who can open a document
+// Show runs `agentio kite share show`: Show who can open a document
 func (s *KiteShareService) Show(ctx context.Context, p KiteShareShowParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteShareShow, p, opts)
 }
 
-// Share a document with a person (emailed) or everyone at a domain
+// Add runs `agentio kite share add`: Share a document with a person (emailed) or everyone at a domain
 func (s *KiteShareService) Add(ctx context.Context, p KiteShareAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteShareAdd, p, opts)
 }
 
-// Stop sharing a document with a person or a domain
+// Remove runs `agentio kite share remove`: Stop sharing a document with a person or a domain
 func (s *KiteShareService) Remove(ctx context.Context, p KiteShareRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteShareRemove, p, opts)
 }
 
-// Let anyone with the link open the document
+// Public runs `agentio kite share public`: Let anyone with the link open the document
 func (s *KiteShareService) Public(ctx context.Context, p KiteSharePublicParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteSharePublic, p, opts)
 }
 
-// Only the people and domains it is shared with can open the document
+// Private runs `agentio kite share private`: Only the people and domains it is shared with can open the document
 func (s *KiteShareService) Private(ctx context.Context, p KiteSharePrivateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteSharePrivate, p, opts)
 }
 
-// Set when sharing ends
+// Expiry runs `agentio kite share expiry`: Set when sharing ends
 func (s *KiteShareService) Expiry(ctx context.Context, p KiteShareExpiryParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteShareExpiry, p, opts)
 }
@@ -1034,27 +1034,27 @@ type KiteCommentsService struct {
 	r *runner
 }
 
-// List comment threads on a document
+// List runs `agentio kite comments list`: List comment threads on a document
 func (s *KiteCommentsService) List(ctx context.Context, p KiteCommentsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCommentsList, p, opts)
 }
 
-// Comment on a document, a passage or an element
+// Add runs `agentio kite comments add`: Comment on a document, a passage or an element
 func (s *KiteCommentsService) Add(ctx context.Context, p KiteCommentsAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCommentsAdd, p, opts)
 }
 
-// Reply to a comment thread
+// Reply runs `agentio kite comments reply`: Reply to a comment thread
 func (s *KiteCommentsService) Reply(ctx context.Context, p KiteCommentsReplyParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCommentsReply, p, opts)
 }
 
-// Mark a comment thread resolved
+// Resolve runs `agentio kite comments resolve`: Mark a comment thread resolved
 func (s *KiteCommentsService) Resolve(ctx context.Context, p KiteCommentsResolveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCommentsResolve, p, opts)
 }
 
-// Reopen a resolved comment thread
+// Reopen runs `agentio kite comments reopen`: Reopen a resolved comment thread
 func (s *KiteCommentsService) Reopen(ctx context.Context, p KiteCommentsReopenParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteCommentsReopen, p, opts)
 }
@@ -1064,27 +1064,29 @@ type KiteProfileService struct {
 	r *runner
 }
 
-// List Kite profiles; one that fails shows its error and the list goes on
+// List runs `agentio kite profile list`: List Kite profiles; one that fails shows its error and the list goes on
 func (s *KiteProfileService) List(ctx context.Context, p KiteProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteProfileList, p, opts)
 }
 
-// Update a Kite profile
+// Update runs `agentio kite profile update`: Update a Kite profile
 func (s *KiteProfileService) Update(ctx context.Context, p KiteProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteProfileUpdate, p, opts)
 }
 
-// Rename a Kite profile
+// Rename runs `agentio kite profile rename`: Rename a Kite profile
 func (s *KiteProfileService) Rename(ctx context.Context, p KiteProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteProfileRename, p, opts)
 }
 
-// Remove a Kite profile
+// Remove runs `agentio kite profile remove`: Remove a Kite profile
 func (s *KiteProfileService) Remove(ctx context.Context, p KiteProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specKiteProfileRemove, p, opts)
 }
 
-// Sign in to a Kite server in the browser and store the profile
+// Add runs `agentio kite profile add`: Sign in to a Kite server in the browser and store the profile
+//
+// Its ctx bounds the whole run of agentio; see EventHandle.
 func (s *KiteProfileService) Add(ctx context.Context, p KiteProfileAddParams, opts ...CallOption) (KiteProfileAddHandle, error) {
 	h, err := s.r.events(ctx, specKiteProfileAdd, p, opts)
 	return KiteProfileAddHandle{h}, err

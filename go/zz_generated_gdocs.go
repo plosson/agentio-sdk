@@ -152,37 +152,37 @@ type GdocsService struct {
 	Profile *GdocsProfileService
 }
 
-// Export a document
+// Get runs `agentio gdocs get`: Export a document
 func (s *GdocsService) Get(ctx context.Context, p GdocsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsGet, p, opts)
 }
 
-// Create a new document from Markdown
+// Create runs `agentio gdocs create`: Create a new document from Markdown
 func (s *GdocsService) Create(ctx context.Context, p GdocsCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsCreate, p, opts)
 }
 
-// Replace the whole document with Markdown (same document ID and link)
+// Update runs `agentio gdocs update`: Replace the whole document with Markdown (same document ID and link)
 func (s *GdocsService) Update(ctx context.Context, p GdocsUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsUpdate, p, opts)
 }
 
-// List recent documents
+// List runs `agentio gdocs list`: List recent documents
 func (s *GdocsService) List(ctx context.Context, p GdocsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsList, p, opts)
 }
 
-// Dump the full Docs API document representation as JSON
+// Structure runs `agentio gdocs structure`: Dump the full Docs API document representation as JSON
 func (s *GdocsService) Structure(ctx context.Context, p GdocsStructureParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsStructure, p, opts)
 }
 
-// List the tabs of a document (ID, title, nesting)
+// Tabs runs `agentio gdocs tabs`: List the tabs of a document (ID, title, nesting)
 func (s *GdocsService) Tabs(ctx context.Context, p GdocsTabsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsTabs, p, opts)
 }
 
-// Execute raw documents.batchUpdate requests (escape hatch)
+// Batch runs `agentio gdocs batch`: Execute raw documents.batchUpdate requests (escape hatch)
 func (s *GdocsService) Batch(ctx context.Context, p GdocsBatchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsBatch, p, opts)
 }
@@ -192,27 +192,27 @@ type GdocsProfileService struct {
 	r *runner
 }
 
-// List Google Docs profiles; one that fails shows its error and the list goes on
+// List runs `agentio gdocs profile list`: List Google Docs profiles; one that fails shows its error and the list goes on
 func (s *GdocsProfileService) List(ctx context.Context, p GdocsProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsProfileList, p, opts)
 }
 
-// Update a Google Docs profile
+// Update runs `agentio gdocs profile update`: Update a Google Docs profile
 func (s *GdocsProfileService) Update(ctx context.Context, p GdocsProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsProfileUpdate, p, opts)
 }
 
-// Rename a Google Docs profile
+// Rename runs `agentio gdocs profile rename`: Rename a Google Docs profile
 func (s *GdocsProfileService) Rename(ctx context.Context, p GdocsProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsProfileRename, p, opts)
 }
 
-// Remove a Google Docs profile
+// Remove runs `agentio gdocs profile remove`: Remove a Google Docs profile
 func (s *GdocsProfileService) Remove(ctx context.Context, p GdocsProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsProfileRemove, p, opts)
 }
 
-// Add a new Google Docs profile
+// Add runs `agentio gdocs profile add`: Add a new Google Docs profile
 func (s *GdocsProfileService) Add(ctx context.Context, p GdocsProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdocsProfileAdd, p, opts)
 }

@@ -192,57 +192,57 @@ type DropboxService struct {
 	Profile *DropboxProfileService
 }
 
-// List a folder
+// List runs `agentio dropbox list`: List a folder
 func (s *DropboxService) List(ctx context.Context, p DropboxListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxList, p, opts)
 }
 
-// Get metadata for a file or folder
+// Get runs `agentio dropbox get`: Get metadata for a file or folder
 func (s *DropboxService) Get(ctx context.Context, p DropboxGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxGet, p, opts)
 }
 
-// Search for files and folders
+// Search runs `agentio dropbox search`: Search for files and folders
 func (s *DropboxService) Search(ctx context.Context, p DropboxSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxSearch, p, opts)
 }
 
-// Download a file, or a folder as a zip archive
+// Download runs `agentio dropbox download`: Download a file, or a folder as a zip archive
 func (s *DropboxService) Download(ctx context.Context, p DropboxDownloadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxDownload, p, opts)
 }
 
-// Upload a file
+// Put runs `agentio dropbox put`: Upload a file
 func (s *DropboxService) Put(ctx context.Context, p DropboxPutParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxPut, p, opts)
 }
 
-// Create a folder
+// Mkdir runs `agentio dropbox mkdir`: Create a folder
 func (s *DropboxService) Mkdir(ctx context.Context, p DropboxMkdirParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxMkdir, p, opts)
 }
 
-// Move or rename a file or folder
+// Move runs `agentio dropbox move`: Move or rename a file or folder
 func (s *DropboxService) Move(ctx context.Context, p DropboxMoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxMove, p, opts)
 }
 
-// Copy a file or folder
+// Copy runs `agentio dropbox copy`: Copy a file or folder
 func (s *DropboxService) Copy(ctx context.Context, p DropboxCopyParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxCopy, p, opts)
 }
 
-// Delete a file or folder (recoverable from the Dropbox trash)
+// Delete runs `agentio dropbox delete`: Delete a file or folder (recoverable from the Dropbox trash)
 func (s *DropboxService) Delete(ctx context.Context, p DropboxDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxDelete, p, opts)
 }
 
-// Get a shareable link
+// Link runs `agentio dropbox link`: Get a shareable link
 func (s *DropboxService) Link(ctx context.Context, p DropboxLinkParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxLink, p, opts)
 }
 
-// Show the connected Dropbox account
+// Account runs `agentio dropbox account`: Show the connected Dropbox account
 func (s *DropboxService) Account(ctx context.Context, p DropboxAccountParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxAccount, p, opts)
 }
@@ -252,27 +252,27 @@ type DropboxProfileService struct {
 	r *runner
 }
 
-// List Dropbox profiles; one that fails shows its error and the list goes on
+// List runs `agentio dropbox profile list`: List Dropbox profiles; one that fails shows its error and the list goes on
 func (s *DropboxProfileService) List(ctx context.Context, p DropboxProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxProfileList, p, opts)
 }
 
-// Update a Dropbox profile
+// Update runs `agentio dropbox profile update`: Update a Dropbox profile
 func (s *DropboxProfileService) Update(ctx context.Context, p DropboxProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxProfileUpdate, p, opts)
 }
 
-// Rename a Dropbox profile
+// Rename runs `agentio dropbox profile rename`: Rename a Dropbox profile
 func (s *DropboxProfileService) Rename(ctx context.Context, p DropboxProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxProfileRename, p, opts)
 }
 
-// Remove a Dropbox profile
+// Remove runs `agentio dropbox profile remove`: Remove a Dropbox profile
 func (s *DropboxProfileService) Remove(ctx context.Context, p DropboxProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxProfileRemove, p, opts)
 }
 
-// Add a new Dropbox profile
+// Add runs `agentio dropbox profile add`: Add a new Dropbox profile
 func (s *DropboxProfileService) Add(ctx context.Context, p DropboxProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specDropboxProfileAdd, p, opts)
 }

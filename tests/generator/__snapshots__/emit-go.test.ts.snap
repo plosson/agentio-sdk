@@ -50,7 +50,7 @@ type GmailService struct {
 	Profile *GmailProfileService
 }
 
-// List messages
+// List runs \`agentio gmail list\`: List messages
 func (s *GmailService) List(ctx context.Context, p GmailListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailList, p, opts)
 }
@@ -60,12 +60,12 @@ type GmailDraftService struct {
 	r *runner
 }
 
-// Create a draft
+// Run runs \`agentio gmail draft\`: Create a draft
 func (s *GmailDraftService) Run(ctx context.Context, p GmailDraftParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailDraft, p, opts)
 }
 
-// Delete a draft
+// Delete runs \`agentio gmail draft delete\`: Delete a draft
 func (s *GmailDraftService) Delete(ctx context.Context, p GmailDraftDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailDraftDelete, p, opts)
 }
@@ -75,7 +75,7 @@ type GmailProfileService struct {
 	r *runner
 }
 
-// Update a profile
+// Update runs \`agentio gmail profile update\`: Update a profile
 func (s *GmailProfileService) Update(ctx context.Context, p GmailProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGmailProfileUpdate, p, opts)
 }

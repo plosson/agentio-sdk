@@ -76,12 +76,12 @@ type GithubService struct {
 	Profile *GithubProfileService
 }
 
-// Install AGENTIO_KEY and AGENTIO_CONFIG as GitHub Actions secrets
+// Install runs `agentio github install`: Install AGENTIO_KEY and AGENTIO_CONFIG as GitHub Actions secrets
 func (s *GithubService) Install(ctx context.Context, p GithubInstallParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubInstall, p, opts)
 }
 
-// Remove AGENTIO_KEY and AGENTIO_CONFIG secrets from a repository
+// Uninstall runs `agentio github uninstall`: Remove AGENTIO_KEY and AGENTIO_CONFIG secrets from a repository
 func (s *GithubService) Uninstall(ctx context.Context, p GithubUninstallParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubUninstall, p, opts)
 }
@@ -91,27 +91,27 @@ type GithubProfileService struct {
 	r *runner
 }
 
-// List GitHub profiles; one that fails shows its error and the list goes on
+// List runs `agentio github profile list`: List GitHub profiles; one that fails shows its error and the list goes on
 func (s *GithubProfileService) List(ctx context.Context, p GithubProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubProfileList, p, opts)
 }
 
-// Update a GitHub profile
+// Update runs `agentio github profile update`: Update a GitHub profile
 func (s *GithubProfileService) Update(ctx context.Context, p GithubProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubProfileUpdate, p, opts)
 }
 
-// Rename a GitHub profile
+// Rename runs `agentio github profile rename`: Rename a GitHub profile
 func (s *GithubProfileService) Rename(ctx context.Context, p GithubProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubProfileRename, p, opts)
 }
 
-// Remove a GitHub profile
+// Remove runs `agentio github profile remove`: Remove a GitHub profile
 func (s *GithubProfileService) Remove(ctx context.Context, p GithubProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubProfileRemove, p, opts)
 }
 
-// Add a new GitHub profile
+// Add runs `agentio github profile add`: Add a new GitHub profile
 func (s *GithubProfileService) Add(ctx context.Context, p GithubProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGithubProfileAdd, p, opts)
 }

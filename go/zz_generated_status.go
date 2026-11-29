@@ -12,7 +12,7 @@ type StatusParams struct {
 
 var specStatus = &commandSpec{Path: []string{"status"}, Output: "json", Params: []paramSpec{{Kind: kindSwitch, Key: "test", Off: "--no-test"}}}
 
-// Show configured profiles and credential status
+// Status runs `agentio status`: Show configured profiles and credential status
 func (c *Client) Status(ctx context.Context, p StatusParams, opts ...CallOption) (*Result, error) {
 	return c.r.run(ctx, specStatus, p, opts)
 }

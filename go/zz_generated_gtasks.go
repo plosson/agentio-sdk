@@ -187,47 +187,47 @@ type GtasksService struct {
 	Profile *GtasksProfileService
 }
 
-// List tasks in a task list
+// List runs `agentio gtasks list`: List tasks in a task list
 func (s *GtasksService) List(ctx context.Context, p GtasksListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksList, p, opts)
 }
 
-// Get a specific task
+// Get runs `agentio gtasks get`: Get a specific task
 func (s *GtasksService) Get(ctx context.Context, p GtasksGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksGet, p, opts)
 }
 
-// Add a new task
+// Add runs `agentio gtasks add`: Add a new task
 func (s *GtasksService) Add(ctx context.Context, p GtasksAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksAdd, p, opts)
 }
 
-// Update an existing task
+// Update runs `agentio gtasks update`: Update an existing task
 func (s *GtasksService) Update(ctx context.Context, p GtasksUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksUpdate, p, opts)
 }
 
-// Mark a task as completed
+// Done runs `agentio gtasks done`: Mark a task as completed
 func (s *GtasksService) Done(ctx context.Context, p GtasksDoneParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksDone, p, opts)
 }
 
-// Mark a task as needs action (not completed)
+// Undo runs `agentio gtasks undo`: Mark a task as needs action (not completed)
 func (s *GtasksService) Undo(ctx context.Context, p GtasksUndoParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksUndo, p, opts)
 }
 
-// Delete a task
+// Delete runs `agentio gtasks delete`: Delete a task
 func (s *GtasksService) Delete(ctx context.Context, p GtasksDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksDelete, p, opts)
 }
 
-// Clear all completed tasks from a task list
+// Clear runs `agentio gtasks clear`: Clear all completed tasks from a task list
 func (s *GtasksService) Clear(ctx context.Context, p GtasksClearParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksClear, p, opts)
 }
 
-// Move a task (change parent or position)
+// Move runs `agentio gtasks move`: Move a task (change parent or position)
 func (s *GtasksService) Move(ctx context.Context, p GtasksMoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksMove, p, opts)
 }
@@ -237,17 +237,17 @@ type GtasksListsService struct {
 	r *runner
 }
 
-// List all task lists
+// List runs `agentio gtasks lists list`: List all task lists
 func (s *GtasksListsService) List(ctx context.Context, p GtasksListsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksListsList, p, opts)
 }
 
-// Create a new task list
+// Create runs `agentio gtasks lists create`: Create a new task list
 func (s *GtasksListsService) Create(ctx context.Context, p GtasksListsCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksListsCreate, p, opts)
 }
 
-// Delete a task list
+// Delete runs `agentio gtasks lists delete`: Delete a task list
 func (s *GtasksListsService) Delete(ctx context.Context, p GtasksListsDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksListsDelete, p, opts)
 }
@@ -257,27 +257,27 @@ type GtasksProfileService struct {
 	r *runner
 }
 
-// List Google Tasks profiles; one that fails shows its error and the list goes on
+// List runs `agentio gtasks profile list`: List Google Tasks profiles; one that fails shows its error and the list goes on
 func (s *GtasksProfileService) List(ctx context.Context, p GtasksProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksProfileList, p, opts)
 }
 
-// Update a Google Tasks profile
+// Update runs `agentio gtasks profile update`: Update a Google Tasks profile
 func (s *GtasksProfileService) Update(ctx context.Context, p GtasksProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksProfileUpdate, p, opts)
 }
 
-// Rename a Google Tasks profile
+// Rename runs `agentio gtasks profile rename`: Rename a Google Tasks profile
 func (s *GtasksProfileService) Rename(ctx context.Context, p GtasksProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksProfileRename, p, opts)
 }
 
-// Remove a Google Tasks profile
+// Remove runs `agentio gtasks profile remove`: Remove a Google Tasks profile
 func (s *GtasksProfileService) Remove(ctx context.Context, p GtasksProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksProfileRemove, p, opts)
 }
 
-// Add a new Google Tasks profile
+// Add runs `agentio gtasks profile add`: Add a new Google Tasks profile
 func (s *GtasksProfileService) Add(ctx context.Context, p GtasksProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGtasksProfileAdd, p, opts)
 }

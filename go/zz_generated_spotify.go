@@ -664,22 +664,22 @@ type SpotifyService struct {
 	Profile   *SpotifyProfileService
 }
 
-// Show the connected Spotify account
+// Account runs `agentio spotify account`: Show the connected Spotify account
 func (s *SpotifyService) Account(ctx context.Context, p SpotifyAccountParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyAccount, p, opts)
 }
 
-// Search the Spotify catalog
+// Search runs `agentio spotify search`: Search the Spotify catalog
 func (s *SpotifyService) Search(ctx context.Context, p SpotifySearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifySearch, p, opts)
 }
 
-// Look up a catalog item by URI, URL, or ID
+// Get runs `agentio spotify get`: Look up a catalog item by URI, URL, or ID
 func (s *SpotifyService) Get(ctx context.Context, p SpotifyGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyGet, p, opts)
 }
 
-// Recently played (API returns at most the last 50 plays)
+// History runs `agentio spotify history`: Recently played (API returns at most the last 50 plays)
 func (s *SpotifyService) History(ctx context.Context, p SpotifyHistoryParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyHistory, p, opts)
 }
@@ -689,7 +689,7 @@ type SpotifyAlbumService struct {
 	r *runner
 }
 
-// List an album's tracks
+// Tracks runs `agentio spotify album tracks`: List an album's tracks
 func (s *SpotifyAlbumService) Tracks(ctx context.Context, p SpotifyAlbumTracksParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyAlbumTracks, p, opts)
 }
@@ -699,7 +699,7 @@ type SpotifyArtistService struct {
 	r *runner
 }
 
-// List an artist's albums
+// Albums runs `agentio spotify artist albums`: List an artist's albums
 func (s *SpotifyArtistService) Albums(ctx context.Context, p SpotifyArtistAlbumsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyArtistAlbums, p, opts)
 }
@@ -709,7 +709,7 @@ type SpotifyShowService struct {
 	r *runner
 }
 
-// List a show's episodes
+// Episodes runs `agentio spotify show episodes`: List a show's episodes
 func (s *SpotifyShowService) Episodes(ctx context.Context, p SpotifyShowEpisodesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyShowEpisodes, p, opts)
 }
@@ -719,7 +719,7 @@ type SpotifyAudiobookService struct {
 	r *runner
 }
 
-// List an audiobook's chapters
+// Chapters runs `agentio spotify audiobook chapters`: List an audiobook's chapters
 func (s *SpotifyAudiobookService) Chapters(ctx context.Context, p SpotifyAudiobookChaptersParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyAudiobookChapters, p, opts)
 }
@@ -729,72 +729,72 @@ type SpotifyPlaylistService struct {
 	r *runner
 }
 
-// List the user's playlists
+// List runs `agentio spotify playlist list`: List the user's playlists
 func (s *SpotifyPlaylistService) List(ctx context.Context, p SpotifyPlaylistListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistList, p, opts)
 }
 
-// Find playlists by name or description (fetches all pages; may use many requests)
+// Find runs `agentio spotify playlist find`: Find playlists by name or description (fetches all pages; may use many requests)
 func (s *SpotifyPlaylistService) Find(ctx context.Context, p SpotifyPlaylistFindParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistFind, p, opts)
 }
 
-// Show playlist details (without items)
+// Get runs `agentio spotify playlist get`: Show playlist details (without items)
 func (s *SpotifyPlaylistService) Get(ctx context.Context, p SpotifyPlaylistGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistGet, p, opts)
 }
 
-// List playlist items (owned/collaborative only)
+// Items runs `agentio spotify playlist items`: List playlist items (owned/collaborative only)
 func (s *SpotifyPlaylistService) Items(ctx context.Context, p SpotifyPlaylistItemsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistItems, p, opts)
 }
 
-// Create a playlist (private by default)
+// Create runs `agentio spotify playlist create`: Create a playlist (private by default)
 func (s *SpotifyPlaylistService) Create(ctx context.Context, p SpotifyPlaylistCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistCreate, p, opts)
 }
 
-// Update playlist details
+// Update runs `agentio spotify playlist update`: Update playlist details
 func (s *SpotifyPlaylistService) Update(ctx context.Context, p SpotifyPlaylistUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistUpdate, p, opts)
 }
 
-// Add tracks/episodes to a playlist
+// Add runs `agentio spotify playlist add`: Add tracks/episodes to a playlist
 func (s *SpotifyPlaylistService) Add(ctx context.Context, p SpotifyPlaylistAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistAdd, p, opts)
 }
 
-// Remove tracks/episodes from a playlist
+// Remove runs `agentio spotify playlist remove`: Remove tracks/episodes from a playlist
 func (s *SpotifyPlaylistService) Remove(ctx context.Context, p SpotifyPlaylistRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistRemove, p, opts)
 }
 
-// Reorder playlist items (1-based positions)
+// Reorder runs `agentio spotify playlist reorder`: Reorder playlist items (1-based positions)
 func (s *SpotifyPlaylistService) Reorder(ctx context.Context, p SpotifyPlaylistReorderParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistReorder, p, opts)
 }
 
-// Replace all playlist items
+// Replace runs `agentio spotify playlist replace`: Replace all playlist items
 func (s *SpotifyPlaylistService) Replace(ctx context.Context, p SpotifyPlaylistReplaceParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistReplace, p, opts)
 }
 
-// Remove duplicate URIs, keeping the first copy
+// Dedupe runs `agentio spotify playlist dedupe`: Remove duplicate URIs, keeping the first copy
 func (s *SpotifyPlaylistService) Dedupe(ctx context.Context, p SpotifyPlaylistDedupeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistDedupe, p, opts)
 }
 
-// Get or set the playlist cover image
+// Cover runs `agentio spotify playlist cover`: Get or set the playlist cover image
 func (s *SpotifyPlaylistService) Cover(ctx context.Context, p SpotifyPlaylistCoverParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistCover, p, opts)
 }
 
-// Unfollow a playlist (Spotify has no real delete)
+// Delete runs `agentio spotify playlist delete`: Unfollow a playlist (Spotify has no real delete)
 func (s *SpotifyPlaylistService) Delete(ctx context.Context, p SpotifyPlaylistDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistDelete, p, opts)
 }
 
-// Export playlist items
+// Export runs `agentio spotify playlist export`: Export playlist items
 func (s *SpotifyPlaylistService) Export(ctx context.Context, p SpotifyPlaylistExportParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlaylistExport, p, opts)
 }
@@ -804,27 +804,27 @@ type SpotifyLibraryService struct {
 	r *runner
 }
 
-// List saved/followed items
+// List runs `agentio spotify library list`: List saved/followed items
 func (s *SpotifyLibraryService) List(ctx context.Context, p SpotifyLibraryListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyLibraryList, p, opts)
 }
 
-// Search your library (fetches all matching types each run; may use many requests)
+// Search runs `agentio spotify library search`: Search your library (fetches all matching types each run; may use many requests)
 func (s *SpotifyLibraryService) Search(ctx context.Context, p SpotifyLibrarySearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyLibrarySearch, p, opts)
 }
 
-// Save/follow items (batches of 40)
+// Save runs `agentio spotify library save`: Save/follow items (batches of 40)
 func (s *SpotifyLibraryService) Save(ctx context.Context, p SpotifyLibrarySaveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyLibrarySave, p, opts)
 }
 
-// Remove/unfollow items (batches of 40)
+// Remove runs `agentio spotify library remove`: Remove/unfollow items (batches of 40)
 func (s *SpotifyLibraryService) Remove(ctx context.Context, p SpotifyLibraryRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyLibraryRemove, p, opts)
 }
 
-// Check whether items are saved/followed
+// Contains runs `agentio spotify library contains`: Check whether items are saved/followed
 func (s *SpotifyLibraryService) Contains(ctx context.Context, p SpotifyLibraryContainsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyLibraryContains, p, opts)
 }
@@ -834,12 +834,12 @@ type SpotifyTopService struct {
 	r *runner
 }
 
-// Top tracks for a time range
+// Tracks runs `agentio spotify top tracks`: Top tracks for a time range
 func (s *SpotifyTopService) Tracks(ctx context.Context, p SpotifyTopTracksParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyTopTracks, p, opts)
 }
 
-// Top artists for a time range
+// Artists runs `agentio spotify top artists`: Top artists for a time range
 func (s *SpotifyTopService) Artists(ctx context.Context, p SpotifyTopArtistsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyTopArtists, p, opts)
 }
@@ -850,57 +850,57 @@ type SpotifyPlayerService struct {
 	Queue *SpotifyPlayerQueueService
 }
 
-// Current playback state
+// Status runs `agentio spotify player status`: Current playback state
 func (s *SpotifyPlayerService) Status(ctx context.Context, p SpotifyPlayerStatusParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerStatus, p, opts)
 }
 
-// List available devices
+// Devices runs `agentio spotify player devices`: List available devices
 func (s *SpotifyPlayerService) Devices(ctx context.Context, p SpotifyPlayerDevicesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerDevices, p, opts)
 }
 
-// Resume or start playback
+// Play runs `agentio spotify player play`: Resume or start playback
 func (s *SpotifyPlayerService) Play(ctx context.Context, p SpotifyPlayerPlayParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerPlay, p, opts)
 }
 
-// Pause playback
+// Pause runs `agentio spotify player pause`: Pause playback
 func (s *SpotifyPlayerService) Pause(ctx context.Context, p SpotifyPlayerPauseParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerPause, p, opts)
 }
 
-// Skip to next
+// Next runs `agentio spotify player next`: Skip to next
 func (s *SpotifyPlayerService) Next(ctx context.Context, p SpotifyPlayerNextParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerNext, p, opts)
 }
 
-// Skip to previous
+// Previous runs `agentio spotify player previous`: Skip to previous
 func (s *SpotifyPlayerService) Previous(ctx context.Context, p SpotifyPlayerPreviousParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerPrevious, p, opts)
 }
 
-// Seek to a position
+// Seek runs `agentio spotify player seek`: Seek to a position
 func (s *SpotifyPlayerService) Seek(ctx context.Context, p SpotifyPlayerSeekParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerSeek, p, opts)
 }
 
-// Set volume 0-100
+// Volume runs `agentio spotify player volume`: Set volume 0-100
 func (s *SpotifyPlayerService) Volume(ctx context.Context, p SpotifyPlayerVolumeParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerVolume, p, opts)
 }
 
-// Set shuffle on/off
+// Shuffle runs `agentio spotify player shuffle`: Set shuffle on/off
 func (s *SpotifyPlayerService) Shuffle(ctx context.Context, p SpotifyPlayerShuffleParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerShuffle, p, opts)
 }
 
-// Set repeat mode
+// Repeat runs `agentio spotify player repeat`: Set repeat mode
 func (s *SpotifyPlayerService) Repeat(ctx context.Context, p SpotifyPlayerRepeatParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerRepeat, p, opts)
 }
 
-// Transfer playback to a device
+// Transfer runs `agentio spotify player transfer`: Transfer playback to a device
 func (s *SpotifyPlayerService) Transfer(ctx context.Context, p SpotifyPlayerTransferParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerTransfer, p, opts)
 }
@@ -910,12 +910,12 @@ type SpotifyPlayerQueueService struct {
 	r *runner
 }
 
-// Show the playback queue
+// Run runs `agentio spotify player queue`: Show the playback queue
 func (s *SpotifyPlayerQueueService) Run(ctx context.Context, p SpotifyPlayerQueueParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerQueue, p, opts)
 }
 
-// Add items to the queue (one API call each)
+// Add runs `agentio spotify player queue add`: Add items to the queue (one API call each)
 func (s *SpotifyPlayerQueueService) Add(ctx context.Context, p SpotifyPlayerQueueAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyPlayerQueueAdd, p, opts)
 }
@@ -925,27 +925,27 @@ type SpotifyProfileService struct {
 	r *runner
 }
 
-// List Spotify profiles; one that fails shows its error and the list goes on
+// List runs `agentio spotify profile list`: List Spotify profiles; one that fails shows its error and the list goes on
 func (s *SpotifyProfileService) List(ctx context.Context, p SpotifyProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyProfileList, p, opts)
 }
 
-// Update a Spotify profile
+// Update runs `agentio spotify profile update`: Update a Spotify profile
 func (s *SpotifyProfileService) Update(ctx context.Context, p SpotifyProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyProfileUpdate, p, opts)
 }
 
-// Rename a Spotify profile
+// Rename runs `agentio spotify profile rename`: Rename a Spotify profile
 func (s *SpotifyProfileService) Rename(ctx context.Context, p SpotifyProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyProfileRename, p, opts)
 }
 
-// Remove a Spotify profile
+// Remove runs `agentio spotify profile remove`: Remove a Spotify profile
 func (s *SpotifyProfileService) Remove(ctx context.Context, p SpotifyProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyProfileRemove, p, opts)
 }
 
-// Add a new Spotify profile (PKCE; bring your own app)
+// Add runs `agentio spotify profile add`: Add a new Spotify profile (PKCE; bring your own app)
 func (s *SpotifyProfileService) Add(ctx context.Context, p SpotifyProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSpotifyProfileAdd, p, opts)
 }

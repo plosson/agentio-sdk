@@ -300,77 +300,77 @@ type GdriveService struct {
 	Profile *GdriveProfileService
 }
 
-// List files
+// List runs `agentio gdrive list`: List files
 func (s *GdriveService) List(ctx context.Context, p GdriveListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveList, p, opts)
 }
 
-// List folders
+// Folders runs `agentio gdrive folders`: List folders
 func (s *GdriveService) Folders(ctx context.Context, p GdriveFoldersParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveFolders, p, opts)
 }
 
-// Get file metadata (including MD5 and exact size)
+// Get runs `agentio gdrive get`: Get file metadata (including MD5 and exact size)
 func (s *GdriveService) Get(ctx context.Context, p GdriveGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveGet, p, opts)
 }
 
-// Search for files
+// Search runs `agentio gdrive search`: Search for files
 func (s *GdriveService) Search(ctx context.Context, p GdriveSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveSearch, p, opts)
 }
 
-// Download a file (or export Google Workspace files)
+// Download runs `agentio gdrive download`: Download a file (or export Google Workspace files)
 func (s *GdriveService) Download(ctx context.Context, p GdriveDownloadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveDownload, p, opts)
 }
 
-// Upload a file to Google Drive
+// Put runs `agentio gdrive put`: Upload a file to Google Drive
 func (s *GdriveService) Put(ctx context.Context, p GdrivePutParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdrivePut, p, opts)
 }
 
-// Copy a file (server-side clone via Drive API)
+// Copy runs `agentio gdrive copy`: Copy a file (server-side clone via Drive API)
 func (s *GdriveService) Copy(ctx context.Context, p GdriveCopyParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveCopy, p, opts)
 }
 
-// Create a folder
+// Mkdir runs `agentio gdrive mkdir`: Create a folder
 func (s *GdriveService) Mkdir(ctx context.Context, p GdriveMkdirParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveMkdir, p, opts)
 }
 
-// Rename a file or folder
+// Rename runs `agentio gdrive rename`: Rename a file or folder
 func (s *GdriveService) Rename(ctx context.Context, p GdriveRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveRename, p, opts)
 }
 
-// Move one or many files or folders to another folder
+// Move runs `agentio gdrive move`: Move one or many files or folders to another folder
 func (s *GdriveService) Move(ctx context.Context, p GdriveMoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveMove, p, opts)
 }
 
-// Create Drive shortcuts to files or folders
+// Shortcut runs `agentio gdrive shortcut`: Create Drive shortcuts to files or folders
 func (s *GdriveService) Shortcut(ctx context.Context, p GdriveShortcutParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveShortcut, p, opts)
 }
 
-// Move a file to the trash
+// Trash runs `agentio gdrive trash`: Move a file to the trash
 func (s *GdriveService) Trash(ctx context.Context, p GdriveTrashParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveTrash, p, opts)
 }
 
-// List permissions on a file
+// Permissions runs `agentio gdrive permissions`: List permissions on a file
 func (s *GdriveService) Permissions(ctx context.Context, p GdrivePermissionsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdrivePermissions, p, opts)
 }
 
-// Share a file by creating a permission
+// Share runs `agentio gdrive share`: Share a file by creating a permission
 func (s *GdriveService) Share(ctx context.Context, p GdriveShareParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveShare, p, opts)
 }
 
-// Remove a permission from a file
+// Unshare runs `agentio gdrive unshare`: Remove a permission from a file
 func (s *GdriveService) Unshare(ctx context.Context, p GdriveUnshareParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveUnshare, p, opts)
 }
@@ -380,27 +380,27 @@ type GdriveProfileService struct {
 	r *runner
 }
 
-// List Google Drive profiles; one that fails shows its error and the list goes on
+// List runs `agentio gdrive profile list`: List Google Drive profiles; one that fails shows its error and the list goes on
 func (s *GdriveProfileService) List(ctx context.Context, p GdriveProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveProfileList, p, opts)
 }
 
-// Update a Google Drive profile
+// Update runs `agentio gdrive profile update`: Update a Google Drive profile
 func (s *GdriveProfileService) Update(ctx context.Context, p GdriveProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveProfileUpdate, p, opts)
 }
 
-// Rename a Google Drive profile
+// Rename runs `agentio gdrive profile rename`: Rename a Google Drive profile
 func (s *GdriveProfileService) Rename(ctx context.Context, p GdriveProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveProfileRename, p, opts)
 }
 
-// Remove a Google Drive profile
+// Remove runs `agentio gdrive profile remove`: Remove a Google Drive profile
 func (s *GdriveProfileService) Remove(ctx context.Context, p GdriveProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveProfileRemove, p, opts)
 }
 
-// Add a new Google Drive profile
+// Add runs `agentio gdrive profile add`: Add a new Google Drive profile
 func (s *GdriveProfileService) Add(ctx context.Context, p GdriveProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specGdriveProfileAdd, p, opts)
 }

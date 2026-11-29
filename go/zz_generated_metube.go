@@ -148,32 +148,32 @@ type MetubeService struct {
 	Profile *MetubeProfileService
 }
 
-// Download links on the server, then save the files here (~/Downloads by default) and remove them from the server
+// Get runs `agentio metube get`: Download links on the server, then save the files here (~/Downloads by default) and remove them from the server
 func (s *MetubeService) Get(ctx context.Context, p MetubeGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeGet, p, opts)
 }
 
-// List downloads on the server: queued, finished and failed
+// List runs `agentio metube list`: List downloads on the server: queued, finished and failed
 func (s *MetubeService) List(ctx context.Context, p MetubeListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeList, p, opts)
 }
 
-// Show one download: where it stands, its progress and its file
+// Status runs `agentio metube status`: Show one download: where it stands, its progress and its file
 func (s *MetubeService) Status(ctx context.Context, p MetubeStatusParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeStatus, p, opts)
 }
 
-// Save finished downloads here and remove them from the server
+// Fetch runs `agentio metube fetch`: Save finished downloads here and remove them from the server
 func (s *MetubeService) Fetch(ctx context.Context, p MetubeFetchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeFetch, p, opts)
 }
 
-// Remove downloads from the server: cancels queued ones, deletes finished ones with their files
+// Delete runs `agentio metube delete`: Remove downloads from the server: cancels queued ones, deletes finished ones with their files
 func (s *MetubeService) Delete(ctx context.Context, p MetubeDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeDelete, p, opts)
 }
 
-// Remove every finished or every failed download from the server (finished ones with their files)
+// Clear runs `agentio metube clear`: Remove every finished or every failed download from the server (finished ones with their files)
 func (s *MetubeService) Clear(ctx context.Context, p MetubeClearParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeClear, p, opts)
 }
@@ -183,27 +183,27 @@ type MetubeProfileService struct {
 	r *runner
 }
 
-// List MeTube profiles; one that fails shows its error and the list goes on
+// List runs `agentio metube profile list`: List MeTube profiles; one that fails shows its error and the list goes on
 func (s *MetubeProfileService) List(ctx context.Context, p MetubeProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeProfileList, p, opts)
 }
 
-// Update a MeTube profile
+// Update runs `agentio metube profile update`: Update a MeTube profile
 func (s *MetubeProfileService) Update(ctx context.Context, p MetubeProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeProfileUpdate, p, opts)
 }
 
-// Rename a MeTube profile
+// Rename runs `agentio metube profile rename`: Rename a MeTube profile
 func (s *MetubeProfileService) Rename(ctx context.Context, p MetubeProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeProfileRename, p, opts)
 }
 
-// Remove a MeTube profile
+// Remove runs `agentio metube profile remove`: Remove a MeTube profile
 func (s *MetubeProfileService) Remove(ctx context.Context, p MetubeProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeProfileRemove, p, opts)
 }
 
-// Add a MeTube server
+// Add runs `agentio metube profile add`: Add a MeTube server
 func (s *MetubeProfileService) Add(ctx context.Context, p MetubeProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specMetubeProfileAdd, p, opts)
 }

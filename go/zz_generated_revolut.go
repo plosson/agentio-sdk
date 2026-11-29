@@ -331,37 +331,37 @@ type RevolutService struct {
 	Profile        *RevolutProfileService
 }
 
-// List accounts and balances
+// Accounts runs `agentio revolut accounts`: List accounts and balances
 func (s *RevolutService) Accounts(ctx context.Context, p RevolutAccountsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutAccounts, p, opts)
 }
 
-// List transactions
+// Transactions runs `agentio revolut transactions`: List transactions
 func (s *RevolutService) Transactions(ctx context.Context, p RevolutTransactionsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutTransactions, p, opts)
 }
 
-// Get one transaction with its legs
+// Transaction runs `agentio revolut transaction`: Get one transaction with its legs
 func (s *RevolutService) Transaction(ctx context.Context, p RevolutTransactionParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutTransaction, p, opts)
 }
 
-// List expenses and their receipt counts
+// Expenses runs `agentio revolut expenses`: List expenses and their receipt counts
 func (s *RevolutService) Expenses(ctx context.Context, p RevolutExpensesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutExpenses, p, opts)
 }
 
-// Get one expense with its receipt IDs
+// Expense runs `agentio revolut expense`: Get one expense with its receipt IDs
 func (s *RevolutService) Expense(ctx context.Context, p RevolutExpenseParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutExpense, p, opts)
 }
 
-// Download the receipt files attached to an expense
+// Receipt runs `agentio revolut receipt`: Download the receipt files attached to an expense
 func (s *RevolutService) Receipt(ctx context.Context, p RevolutReceiptParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutReceipt, p, opts)
 }
 
-// Draft a payment to a counterparty, or move money between your own accounts
+// Pay runs `agentio revolut pay`: Draft a payment to a counterparty, or move money between your own accounts
 func (s *RevolutService) Pay(ctx context.Context, p RevolutPayParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutPay, p, opts)
 }
@@ -371,22 +371,22 @@ type RevolutCounterpartiesService struct {
 	r *runner
 }
 
-// List counterparties
+// List runs `agentio revolut counterparties list`: List counterparties
 func (s *RevolutCounterpartiesService) List(ctx context.Context, p RevolutCounterpartiesListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutCounterpartiesList, p, opts)
 }
 
-// Get one counterparty
+// Get runs `agentio revolut counterparties get`: Get one counterparty
 func (s *RevolutCounterpartiesService) Get(ctx context.Context, p RevolutCounterpartiesGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutCounterpartiesGet, p, opts)
 }
 
-// Add a counterparty
+// Add runs `agentio revolut counterparties add`: Add a counterparty
 func (s *RevolutCounterpartiesService) Add(ctx context.Context, p RevolutCounterpartiesAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutCounterpartiesAdd, p, opts)
 }
 
-// Delete a counterparty
+// Delete runs `agentio revolut counterparties delete`: Delete a counterparty
 func (s *RevolutCounterpartiesService) Delete(ctx context.Context, p RevolutCounterpartiesDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutCounterpartiesDelete, p, opts)
 }
@@ -396,17 +396,17 @@ type RevolutDraftsService struct {
 	r *runner
 }
 
-// List payment drafts awaiting approval
+// List runs `agentio revolut drafts list`: List payment drafts awaiting approval
 func (s *RevolutDraftsService) List(ctx context.Context, p RevolutDraftsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutDraftsList, p, opts)
 }
 
-// Get one payment draft with its payments
+// Get runs `agentio revolut drafts get`: Get one payment draft with its payments
 func (s *RevolutDraftsService) Get(ctx context.Context, p RevolutDraftsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutDraftsGet, p, opts)
 }
 
-// Delete a payment draft that has not been sent for processing
+// Delete runs `agentio revolut drafts delete`: Delete a payment draft that has not been sent for processing
 func (s *RevolutDraftsService) Delete(ctx context.Context, p RevolutDraftsDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutDraftsDelete, p, opts)
 }
@@ -416,17 +416,17 @@ type RevolutLinksService struct {
 	r *runner
 }
 
-// List payout links
+// List runs `agentio revolut links list`: List payout links
 func (s *RevolutLinksService) List(ctx context.Context, p RevolutLinksListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutLinksList, p, opts)
 }
 
-// Get one payout link
+// Get runs `agentio revolut links get`: Get one payout link
 func (s *RevolutLinksService) Get(ctx context.Context, p RevolutLinksGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutLinksGet, p, opts)
 }
 
-// Cancel a payout link that has not been claimed
+// Cancel runs `agentio revolut links cancel`: Cancel a payout link that has not been claimed
 func (s *RevolutLinksService) Cancel(ctx context.Context, p RevolutLinksCancelParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutLinksCancel, p, opts)
 }
@@ -436,27 +436,27 @@ type RevolutProfileService struct {
 	r *runner
 }
 
-// List Revolut profiles; one that fails shows its error and the list goes on
+// List runs `agentio revolut profile list`: List Revolut profiles; one that fails shows its error and the list goes on
 func (s *RevolutProfileService) List(ctx context.Context, p RevolutProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutProfileList, p, opts)
 }
 
-// Update a Revolut profile
+// Update runs `agentio revolut profile update`: Update a Revolut profile
 func (s *RevolutProfileService) Update(ctx context.Context, p RevolutProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutProfileUpdate, p, opts)
 }
 
-// Rename a Revolut profile
+// Rename runs `agentio revolut profile rename`: Rename a Revolut profile
 func (s *RevolutProfileService) Rename(ctx context.Context, p RevolutProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutProfileRename, p, opts)
 }
 
-// Remove a Revolut profile
+// Remove runs `agentio revolut profile remove`: Remove a Revolut profile
 func (s *RevolutProfileService) Remove(ctx context.Context, p RevolutProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutProfileRemove, p, opts)
 }
 
-// Add a new Revolut profile
+// Add runs `agentio revolut profile add`: Add a new Revolut profile
 func (s *RevolutProfileService) Add(ctx context.Context, p RevolutProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specRevolutProfileAdd, p, opts)
 }

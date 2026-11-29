@@ -369,22 +369,22 @@ type SlackService struct {
 	Profile  *SlackProfileService
 }
 
-// Send a message to Slack
+// Send runs `agentio slack send`: Send a message to Slack
 func (s *SlackService) Send(ctx context.Context, p SlackSendParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackSend, p, opts)
 }
 
-// Read every message since a date in the conversations you are in (with --include-public, every public channel too), threads included (needs a user token profile)
+// Messages runs `agentio slack messages`: Read every message since a date in the conversations you are in (with --include-public, every public channel too), threads included (needs a user token profile)
 func (s *SlackService) Messages(ctx context.Context, p SlackMessagesParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackMessages, p, opts)
 }
 
-// Download one file shared in Slack (needs files:read)
+// Download runs `agentio slack download`: Download one file shared in Slack (needs files:read)
 func (s *SlackService) Download(ctx context.Context, p SlackDownloadParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackDownload, p, opts)
 }
 
-// Download every file shared in a date range, with a manifest (needs files:read)
+// Attachments runs `agentio slack attachments`: Download every file shared in a date range, with a manifest (needs files:read)
 func (s *SlackService) Attachments(ctx context.Context, p SlackAttachmentsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackAttachments, p, opts)
 }
@@ -394,12 +394,12 @@ type SlackUsersService struct {
 	r *runner
 }
 
-// List workspace members, with their display names
+// List runs `agentio slack users list`: List workspace members, with their display names
 func (s *SlackUsersService) List(ctx context.Context, p SlackUsersListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackUsersList, p, opts)
 }
 
-// Show one member, by user id or email address
+// Get runs `agentio slack users get`: Show one member, by user id or email address
 func (s *SlackUsersService) Get(ctx context.Context, p SlackUsersGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackUsersGet, p, opts)
 }
@@ -409,52 +409,52 @@ type SlackChannelsService struct {
 	r *runner
 }
 
-// List channels: every public one, and the private ones you belong to
+// List runs `agentio slack channels list`: List channels: every public one, and the private ones you belong to
 func (s *SlackChannelsService) List(ctx context.Context, p SlackChannelsListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsList, p, opts)
 }
 
-// Show one channel, by id or name
+// Get runs `agentio slack channels get`: Show one channel, by id or name
 func (s *SlackChannelsService) Get(ctx context.Context, p SlackChannelsGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsGet, p, opts)
 }
 
-// Create a channel; you become its first member
+// Create runs `agentio slack channels create`: Create a channel; you become its first member
 func (s *SlackChannelsService) Create(ctx context.Context, p SlackChannelsCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsCreate, p, opts)
 }
 
-// Change a channel's name, topic or purpose
+// Set runs `agentio slack channels set`: Change a channel's name, topic or purpose
 func (s *SlackChannelsService) Set(ctx context.Context, p SlackChannelsSetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsSet, p, opts)
 }
 
-// Archive a channel: read-only and out of the sidebar, history kept
+// Archive runs `agentio slack channels archive`: Archive a channel: read-only and out of the sidebar, history kept
 func (s *SlackChannelsService) Archive(ctx context.Context, p SlackChannelsArchiveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsArchive, p, opts)
 }
 
-// Bring an archived channel back
+// Unarchive runs `agentio slack channels unarchive`: Bring an archived channel back
 func (s *SlackChannelsService) Unarchive(ctx context.Context, p SlackChannelsUnarchiveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsUnarchive, p, opts)
 }
 
-// Leave channels yourself
+// Leave runs `agentio slack channels leave`: Leave channels yourself
 func (s *SlackChannelsService) Leave(ctx context.Context, p SlackChannelsLeaveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsLeave, p, opts)
 }
 
-// List a channel's members
+// Members runs `agentio slack channels members`: List a channel's members
 func (s *SlackChannelsService) Members(ctx context.Context, p SlackChannelsMembersParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsMembers, p, opts)
 }
 
-// Add people to a channel; Slack adds them at once, without asking them
+// Invite runs `agentio slack channels invite`: Add people to a channel; Slack adds them at once, without asking them
 func (s *SlackChannelsService) Invite(ctx context.Context, p SlackChannelsInviteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsInvite, p, opts)
 }
 
-// Remove people from a channel
+// Uninvite runs `agentio slack channels uninvite`: Remove people from a channel
 func (s *SlackChannelsService) Uninvite(ctx context.Context, p SlackChannelsUninviteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackChannelsUninvite, p, opts)
 }
@@ -464,42 +464,42 @@ type SlackCanvasesService struct {
 	r *runner
 }
 
-// List the canvases you can see, newest edit first
+// List runs `agentio slack canvases list`: List the canvases you can see, newest edit first
 func (s *SlackCanvasesService) List(ctx context.Context, p SlackCanvasesListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesList, p, opts)
 }
 
-// Print a canvas as Markdown; what cannot be written back is listed on stderr
+// Get runs `agentio slack canvases get`: Print a canvas as Markdown; what cannot be written back is listed on stderr
 func (s *SlackCanvasesService) Get(ctx context.Context, p SlackCanvasesGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesGet, p, opts)
 }
 
-// Create a canvas from Markdown (file or stdin)
+// Create runs `agentio slack canvases create`: Create a canvas from Markdown (file or stdin)
 func (s *SlackCanvasesService) Create(ctx context.Context, p SlackCanvasesCreateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesCreate, p, opts)
 }
 
-// Replace a canvas's whole content with Markdown (file or stdin)
+// Set runs `agentio slack canvases set`: Replace a canvas's whole content with Markdown (file or stdin)
 func (s *SlackCanvasesService) Set(ctx context.Context, p SlackCanvasesSetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesSet, p, opts)
 }
 
-// Change a canvas's title
+// Rename runs `agentio slack canvases rename`: Change a canvas's title
 func (s *SlackCanvasesService) Rename(ctx context.Context, p SlackCanvasesRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesRename, p, opts)
 }
 
-// Give users or channels access to a canvas
+// Share runs `agentio slack canvases share`: Give users or channels access to a canvas
 func (s *SlackCanvasesService) Share(ctx context.Context, p SlackCanvasesShareParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesShare, p, opts)
 }
 
-// Remove users' or channels' access to a canvas
+// Unshare runs `agentio slack canvases unshare`: Remove users' or channels' access to a canvas
 func (s *SlackCanvasesService) Unshare(ctx context.Context, p SlackCanvasesUnshareParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesUnshare, p, opts)
 }
 
-// Delete a canvas; this cannot be undone
+// Delete runs `agentio slack canvases delete`: Delete a canvas; this cannot be undone
 func (s *SlackCanvasesService) Delete(ctx context.Context, p SlackCanvasesDeleteParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackCanvasesDelete, p, opts)
 }
@@ -509,27 +509,27 @@ type SlackProfileService struct {
 	r *runner
 }
 
-// List Slack profiles; one that fails shows its error and the list goes on
+// List runs `agentio slack profile list`: List Slack profiles; one that fails shows its error and the list goes on
 func (s *SlackProfileService) List(ctx context.Context, p SlackProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackProfileList, p, opts)
 }
 
-// Update a Slack profile
+// Update runs `agentio slack profile update`: Update a Slack profile
 func (s *SlackProfileService) Update(ctx context.Context, p SlackProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackProfileUpdate, p, opts)
 }
 
-// Rename a Slack profile
+// Rename runs `agentio slack profile rename`: Rename a Slack profile
 func (s *SlackProfileService) Rename(ctx context.Context, p SlackProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackProfileRename, p, opts)
 }
 
-// Remove a Slack profile
+// Remove runs `agentio slack profile remove`: Remove a Slack profile
 func (s *SlackProfileService) Remove(ctx context.Context, p SlackProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackProfileRemove, p, opts)
 }
 
-// Add a Slack profile: an incoming webhook, or a user token for the admin commands
+// Add runs `agentio slack profile add`: Add a Slack profile: an incoming webhook, or a user token for the admin commands
 func (s *SlackProfileService) Add(ctx context.Context, p SlackProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specSlackProfileAdd, p, opts)
 }

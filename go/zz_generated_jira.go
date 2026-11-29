@@ -161,32 +161,32 @@ type JiraService struct {
 	Profile *JiraProfileService
 }
 
-// List JIRA projects
+// Projects runs `agentio jira projects`: List JIRA projects
 func (s *JiraService) Projects(ctx context.Context, p JiraProjectsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraProjects, p, opts)
 }
 
-// Search JIRA issues (pages through every match up to --limit)
+// Search runs `agentio jira search`: Search JIRA issues (pages through every match up to --limit)
 func (s *JiraService) Search(ctx context.Context, p JiraSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraSearch, p, opts)
 }
 
-// Get JIRA issue details
+// Get runs `agentio jira get`: Get JIRA issue details
 func (s *JiraService) Get(ctx context.Context, p JiraGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraGet, p, opts)
 }
 
-// Add a comment to an issue
+// Comment runs `agentio jira comment`: Add a comment to an issue
 func (s *JiraService) Comment(ctx context.Context, p JiraCommentParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraComment, p, opts)
 }
 
-// List available transitions for an issue
+// Transitions runs `agentio jira transitions`: List available transitions for an issue
 func (s *JiraService) Transitions(ctx context.Context, p JiraTransitionsParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraTransitions, p, opts)
 }
 
-// Transition an issue to a new status
+// Transition runs `agentio jira transition`: Transition an issue to a new status
 func (s *JiraService) Transition(ctx context.Context, p JiraTransitionParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraTransition, p, opts)
 }
@@ -196,12 +196,12 @@ type JiraUsersService struct {
 	r *runner
 }
 
-// Find users by name or email
+// Search runs `agentio jira users search`: Find users by name or email
 func (s *JiraUsersService) Search(ctx context.Context, p JiraUsersSearchParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraUsersSearch, p, opts)
 }
 
-// Get one user by account id
+// Get runs `agentio jira users get`: Get one user by account id
 func (s *JiraUsersService) Get(ctx context.Context, p JiraUsersGetParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraUsersGet, p, opts)
 }
@@ -211,27 +211,27 @@ type JiraProfileService struct {
 	r *runner
 }
 
-// List JIRA profiles; one that fails shows its error and the list goes on
+// List runs `agentio jira profile list`: List JIRA profiles; one that fails shows its error and the list goes on
 func (s *JiraProfileService) List(ctx context.Context, p JiraProfileListParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraProfileList, p, opts)
 }
 
-// Update a JIRA profile
+// Update runs `agentio jira profile update`: Update a JIRA profile
 func (s *JiraProfileService) Update(ctx context.Context, p JiraProfileUpdateParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraProfileUpdate, p, opts)
 }
 
-// Rename a JIRA profile
+// Rename runs `agentio jira profile rename`: Rename a JIRA profile
 func (s *JiraProfileService) Rename(ctx context.Context, p JiraProfileRenameParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraProfileRename, p, opts)
 }
 
-// Remove a JIRA profile
+// Remove runs `agentio jira profile remove`: Remove a JIRA profile
 func (s *JiraProfileService) Remove(ctx context.Context, p JiraProfileRemoveParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraProfileRemove, p, opts)
 }
 
-// Add a new JIRA profile with OAuth authentication
+// Add runs `agentio jira profile add`: Add a new JIRA profile with OAuth authentication
 func (s *JiraProfileService) Add(ctx context.Context, p JiraProfileAddParams, opts ...CallOption) (*Result, error) {
 	return s.r.run(ctx, specJiraProfileAdd, p, opts)
 }
