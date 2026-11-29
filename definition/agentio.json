@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.47.0",
+  "version": "3.48.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -2019,7 +2019,8 @@
           "defaultValue": "",
           "long": "--attendee",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--rrule <rule>",
@@ -2027,7 +2028,8 @@
           "defaultValue": "",
           "long": "--rrule",
           "takesValue": "required",
-          "valueName": "rule"
+          "valueName": "rule",
+          "repeatable": true
         },
         {
           "flags": "--timezone <iana>",
@@ -2042,7 +2044,8 @@
           "defaultValue": "",
           "long": "--reminder",
           "takesValue": "required",
-          "valueName": "spec"
+          "valueName": "spec",
+          "repeatable": true
         },
         {
           "flags": "--color <id>",
@@ -2155,7 +2158,8 @@
           "defaultValue": "",
           "long": "--attendee",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--add-attendee <email>",
@@ -2163,7 +2167,8 @@
           "defaultValue": "",
           "long": "--add-attendee",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--rrule <rule>",
@@ -2171,7 +2176,8 @@
           "defaultValue": "",
           "long": "--rrule",
           "takesValue": "required",
-          "valueName": "rule"
+          "valueName": "rule",
+          "repeatable": true
         },
         {
           "flags": "--timezone <iana>",
@@ -2552,7 +2558,8 @@
           "defaultValue": "",
           "long": "--attachment",
           "takesValue": "required",
-          "valueName": "path"
+          "valueName": "path",
+          "repeatable": true
         }
       ]
     },
@@ -4333,7 +4340,8 @@
           "defaultValue": "",
           "long": "--label",
           "takesValue": "required",
-          "valueName": "label"
+          "valueName": "label",
+          "repeatable": true
         }
       ]
     },
@@ -4434,7 +4442,8 @@
           "defaultValue": "",
           "long": "--to",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--cc <email>",
@@ -4442,7 +4451,8 @@
           "defaultValue": "",
           "long": "--cc",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--bcc <email>",
@@ -4450,7 +4460,8 @@
           "defaultValue": "",
           "long": "--bcc",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--subject <subject>",
@@ -4505,7 +4516,8 @@
           "defaultValue": "",
           "long": "--attachment",
           "takesValue": "required",
-          "valueName": "path"
+          "valueName": "path",
+          "repeatable": true
         },
         {
           "flags": "--inline <cid:path>",
@@ -4513,7 +4525,8 @@
           "defaultValue": "",
           "long": "--inline",
           "takesValue": "required",
-          "valueName": "cid:path"
+          "valueName": "cid:path",
+          "repeatable": true
         }
       ]
     },
@@ -4546,7 +4559,8 @@
           "defaultValue": "",
           "long": "--to",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--cc <email>",
@@ -4554,7 +4568,8 @@
           "defaultValue": "",
           "long": "--cc",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--bcc <email>",
@@ -4562,7 +4577,8 @@
           "defaultValue": "",
           "long": "--bcc",
           "takesValue": "required",
-          "valueName": "email"
+          "valueName": "email",
+          "repeatable": true
         },
         {
           "flags": "--subject <subject>",
@@ -4617,7 +4633,8 @@
           "defaultValue": "",
           "long": "--attachment",
           "takesValue": "required",
-          "valueName": "path"
+          "valueName": "path",
+          "repeatable": true
         },
         {
           "flags": "--inline <cid:path>",
@@ -4625,7 +4642,8 @@
           "defaultValue": "",
           "long": "--inline",
           "takesValue": "required",
-          "valueName": "cid:path"
+          "valueName": "cid:path",
+          "repeatable": true
         }
       ]
     },
@@ -4958,7 +4976,8 @@
           "defaultValue": "",
           "long": "--apply",
           "takesValue": "required",
-          "valueName": "label"
+          "valueName": "label",
+          "repeatable": true
         },
         {
           "flags": "--remove <label>",
@@ -4966,7 +4985,8 @@
           "defaultValue": "",
           "long": "--remove",
           "takesValue": "required",
-          "valueName": "label"
+          "valueName": "label",
+          "repeatable": true
         },
         {
           "flags": "--forward <email>",
@@ -5033,7 +5053,8 @@
           "defaultValue": "",
           "long": "--apply",
           "takesValue": "required",
-          "valueName": "name"
+          "valueName": "name",
+          "repeatable": true
         },
         {
           "flags": "--remove <name>",
@@ -5041,7 +5062,8 @@
           "defaultValue": "",
           "long": "--remove",
           "takesValue": "required",
-          "valueName": "name"
+          "valueName": "name",
+          "repeatable": true
         },
         {
           "flags": "--thread",
@@ -7157,7 +7179,8 @@
           "defaultValue": "",
           "long": "--option",
           "takesValue": "required",
-          "valueName": "key=description"
+          "valueName": "key=description",
+          "repeatable": true
         },
         {
           "flags": "--state <text>",
@@ -7209,7 +7232,8 @@
           "defaultValue": "",
           "long": "--level",
           "takesValue": "required",
-          "valueName": "description"
+          "valueName": "description",
+          "repeatable": true
         },
         {
           "flags": "--state <text>",
@@ -10427,7 +10451,8 @@
           "description": "Group to search; repeat for several (default: the profile's default group, else all)",
           "long": "--group",
           "takesValue": "required",
-          "valueName": "id"
+          "valueName": "id",
+          "repeatable": true
         },
         {
           "flags": "--limit <n>",
@@ -11152,7 +11177,8 @@
           "description": "A body field; repeat it. A repeated key, or key[]=value, makes an array; true, false, null, numbers and [..]/{..} JSON are typed; a local .jpg/.jpeg/.png/.webp/.gif/.wav/.mp4 path is uploaded and replaced by its URL",
           "long": "--arg",
           "takesValue": "required",
-          "valueName": "key=value"
+          "valueName": "key=value",
+          "repeatable": true
         },
         {
           "flags": "--json-body <file>",
@@ -11210,7 +11236,8 @@
           "description": "A body field; repeat it. A repeated key, or key[]=value, makes an array; true, false, null, numbers and [..]/{..} JSON are typed; a local .jpg/.jpeg/.png/.webp/.gif/.wav/.mp4 path is uploaded and replaced by its URL",
           "long": "--arg",
           "takesValue": "required",
-          "valueName": "key=value"
+          "valueName": "key=value",
+          "repeatable": true
         },
         {
           "flags": "--json-body <file>",
@@ -13719,7 +13746,8 @@
           "description": "Only this conversation, by id or name; repeat for more",
           "long": "--channel",
           "takesValue": "required",
-          "valueName": "channel"
+          "valueName": "channel",
+          "repeatable": true
         },
         {
           "flags": "--types <list>",
@@ -13816,7 +13844,8 @@
           "description": "Only this conversation, by id or name; repeat for more (default: all)",
           "long": "--channel",
           "takesValue": "required",
-          "valueName": "channel"
+          "valueName": "channel",
+          "repeatable": true
         },
         {
           "flags": "--types <list>",
@@ -17260,7 +17289,8 @@
           "defaultValue": "",
           "long": "--scope",
           "takesValue": "required",
-          "valueName": "scope"
+          "valueName": "scope",
+          "repeatable": true
         },
         {
           "flags": "--json",
