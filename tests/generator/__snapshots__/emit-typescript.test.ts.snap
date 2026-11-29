@@ -17,8 +17,10 @@ const GmailListSpec: CommandSpec = {"path":["gmail","list"],"output":"text","par
 export type GmailDraftParams = {
   /** Recipient */
   to?: string | number;
+  /** Copy to (repeatable) */
+  cc?: string | number | Array<string | number>;
 };
-const GmailDraftSpec: CommandSpec = {"path":["gmail","draft"],"output":"text","params":[{"kind":"value","key":"to","flag":"--to","required":false,"variadic":false,"optionalValue":false}]};
+const GmailDraftSpec: CommandSpec = {"path":["gmail","draft"],"output":"text","params":[{"kind":"value","key":"to","flag":"--to","required":false,"variadic":false,"optionalValue":false},{"kind":"value","key":"cc","flag":"--cc","required":false,"variadic":true,"optionalValue":false}]};
 
 /** Parameters of \`agentio gmail draft delete\`. */
 export type GmailDraftDeleteParams = {

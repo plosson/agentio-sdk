@@ -155,7 +155,7 @@ export class Runner {
       child.stdout.on('data', (chunk: Buffer) => out.push(chunk));
       child.stderr.on('data', (chunk: Buffer) => err.push(chunk));
       child.on('error', (e: NodeJS.ErrnoException) => {
-        settle(() => reject(spawnFailure(e, this.bin, name)));
+        settle(() => reject(spawnFailure(e, this.bin, name, this.cwdFor(call))));
       });
       child.on('close', (code) => {
         settle(() => resolve({ stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8'), exitCode: code }));

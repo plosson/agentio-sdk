@@ -11,6 +11,8 @@ export interface DocsOption {
   valueName?: string;
   required?: boolean;
   variadic?: boolean;
+  /** An option given several times, each value collected. */
+  repeatable?: boolean;
   negates?: boolean;
   choices?: string[];
 }

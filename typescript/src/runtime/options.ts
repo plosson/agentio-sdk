@@ -8,6 +8,7 @@ export interface AgentioOptions {
   token?: string;
   /** --profile for commands that take one, unless the call gives it. */
   profile?: string;
+  /** Applies to event commands too, including a login waiting for someone to approve it. */
   timeoutMs?: number;
   cwd?: string;
   /** The environment agentio inherits (default: process.env). */

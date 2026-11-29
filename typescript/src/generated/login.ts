@@ -5,7 +5,7 @@ import type { AgentioEvent, CallOptions, CommandSpec, EventHandle, Result, Runne
 export type LoginParams = {
   /** How this machine introduces itself (default: hostname) */
   name?: string | number;
-  /** Ask for this access (profiles:read, profiles:write, profiles:manage); repeat for several. The owner approves all of it or nothing (default: ) */
+  /** Ask for this access (profiles:read, profiles:write, profiles:manage); repeat for several. The owner approves all of it or nothing */
   scope?: string | number;
   /** Print the approval URL instead of opening it */
   browser?: boolean;

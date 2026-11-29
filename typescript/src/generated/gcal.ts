@@ -58,13 +58,13 @@ export type GcalCreateParams = {
   description?: string | number;
   /** Event location */
   location?: string | number;
-  /** Attendee email (repeatable) (default: ) */
+  /** Attendee email (repeatable) */
   attendee?: string | number;
-  /** Recurrence rule (repeatable, e.g., RRULE:FREQ=WEEKLY;BYDAY=MO) (default: ) */
+  /** Recurrence rule (repeatable, e.g., RRULE:FREQ=WEEKLY;BYDAY=MO) */
   rrule?: string | number;
   /** Time zone for --from/--to, an IANA name (e.g., Europe/Brussels); with --rrule it defaults to the calendar's */
   timezone?: string | number;
-  /** Reminder as method:minutes (repeatable, e.g., popup:30, email:1440) (default: ) */
+  /** Reminder as method:minutes (repeatable, e.g., popup:30, email:1440) */
   reminder?: string | number;
   /** Color ID (1-11) */
   color?: string | number;
@@ -97,11 +97,11 @@ export type GcalUpdateParams = {
   description?: string | number;
   /** New location */
   location?: string | number;
-  /** Replace attendees (repeatable) (default: ) */
+  /** Replace attendees (repeatable) */
   attendee?: string | number;
-  /** Add attendee (repeatable) (default: ) */
+  /** Add attendee (repeatable) */
   addAttendee?: string | number;
-  /** Replace the recurrence rules (repeatable, e.g., RRULE:FREQ=WEEKLY;BYDAY=MO) (default: ) */
+  /** Replace the recurrence rules (repeatable, e.g., RRULE:FREQ=WEEKLY;BYDAY=MO) */
   rrule?: string | number;
   /** Time zone for the event's times, an IANA name (e.g., Europe/Brussels); a recurring event keeps its own, else the calendar's */
   timezone?: string | number;

@@ -9,7 +9,10 @@
         { "flags": "--limit <n>", "description": "Max results", "defaultValue": "10", "long": "--limit", "takesValue": "required", "valueName": "n" }
       ] },
     { "command": "agentio gmail draft", "description": "Create a draft", "group": "service", "output": "text", "arguments": [], "argumentDetails": [],
-      "options": [ { "flags": "--to <email>", "description": "Recipient", "long": "--to", "takesValue": "required", "valueName": "email" } ] },
+      "options": [
+        { "flags": "--to <email>", "description": "Recipient", "long": "--to", "takesValue": "required", "valueName": "email" },
+        { "flags": "--cc <email>", "description": "Copy to (repeatable)", "defaultValue": "", "long": "--cc", "takesValue": "required", "valueName": "email", "repeatable": true }
+      ] },
     { "command": "agentio gmail draft delete <draft-id>", "description": "Delete a draft", "group": "service", "output": "text", "arguments": ["<draft-id>"],
       "argumentDetails": [ { "name": "draft-id", "description": "Draft id", "required": true } ], "options": [] },
     { "command": "agentio gmail profile update", "description": "Update a profile", "group": "profile", "output": "text", "arguments": [], "argumentDetails": [],

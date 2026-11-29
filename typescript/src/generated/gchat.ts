@@ -11,7 +11,7 @@ export type GchatSendParams = {
   thread?: string | number;
   /** Send rich message from JSON file (or stdin if no file specified) */
   json?: string | number | boolean;
-  /** File to attach (repeatable, OAuth profiles only) (default: ) */
+  /** File to attach (repeatable, OAuth profiles only) */
   attachment?: string | number;
   /** Message text (or pipe via stdin) */
   message?: string | number;

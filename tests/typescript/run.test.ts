@@ -77,6 +77,13 @@ describe('Runner.run', () => {
     expect(err).toMatchObject({ code: 'AGENTIO_NOT_FOUND' });
   });
 
+  test('a missing working directory is SPAWN_FAILED naming it, not AGENTIO_NOT_FOUND', async () => {
+    const err = await runner({ cwd: '/nonexistent-dir-xyz', versionCheck: false }).run(spec('echo')).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(AgentioError);
+    expect(err).toMatchObject({ code: 'SPAWN_FAILED' });
+    expect((err as Error).message).toContain('/nonexistent-dir-xyz');
+  });
+
   test('invalid parameters fail before agentio starts', async () => {
     await expect(runner({ bin: '/nonexistent/agentio' }).run(spec('echo'), { nope: 1 })).rejects.toMatchObject({ code: 'INVALID_PARAMS' });
   });

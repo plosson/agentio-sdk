@@ -56,7 +56,7 @@ function paramsOf(cmd: DocsCommand, path: string[]): ParamModel[] {
       flag,
       description: opt.description ?? '',
       required: opt.required === true,
-      variadic: opt.variadic === true,
+      variadic: opt.variadic === true || opt.repeatable === true,
       optionalValue: opt.takesValue === 'optional',
       ...(opt.choices ? { choices: [...opt.choices] } : {}),
       ...(opt.defaultValue !== undefined ? { defaultValue: opt.defaultValue } : {}),

@@ -55,6 +55,8 @@ describe('loadDefinition', () => {
   test('reads the committed definition', async () => {
     const def = await loadDefinition(`${import.meta.dir}/../../definition/agentio.json`);
     expect(def.formatVersion).toBe(1);
-    expect(def.version).toBe('3.47.0');
+    const pkg = await Bun.file(`${import.meta.dir}/../../typescript/package.json`).json();
+    expect(def.version).toMatch(/^\d+\.\d+\.\d+/);
+    expect(def.version).toBe(pkg.version);
   });
 });

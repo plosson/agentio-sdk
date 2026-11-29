@@ -6,7 +6,10 @@ export type ParamValue = string | number | boolean | Array<string | number> | nu
 const invalid = (message: string) => new AgentioError('INVALID_PARAMS', message);
 
 function text(key: string, value: unknown): string {
-  if (typeof value === 'string') return value;
+  if (typeof value === 'string') {
+    if (value.includes('\0')) throw invalid(`${key} must not contain a NUL character`);
+    return value;
+  }
   if (typeof value === 'number' && Number.isFinite(value)) return String(value);
   throw invalid(`${key} must be a string or a number`);
 }

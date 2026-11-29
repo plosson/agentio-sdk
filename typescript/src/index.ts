@@ -2,6 +2,7 @@ import { createServices, GENERATED_VERSION, type Services } from './generated/in
 import { Runner, type AgentioOptions } from './runtime/index.js';
 
 export * from './runtime/index.js';
+export type * from './generated/index.js';
 export { GENERATED_VERSION } from './generated/index.js';
 
 /** Every agentio service as methods: `new Agentio().gmail.list({ limit: 5 })`. */

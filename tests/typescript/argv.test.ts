@@ -36,6 +36,15 @@ describe('buildArgv', () => {
     expect(buildArgv(put, { file: 'r.pdf', mode: 'move', names: ['a', 'b'] })).toEqual(['gdrive', 'put', '--mode', 'move', '--', 'r.pdf', 'a', 'b']);
   });
 
+  test('an events command gets --json', () => {
+    expect(buildArgv({ path: ['login'], output: 'events', params: [] }, {})).toEqual(['login', '--json']);
+  });
+
+  test('a NUL character is refused', () => {
+    fails(() => buildArgv(swap, { output: 'a\0b' }), 'output must not contain a NUL character');
+    fails(() => buildArgv(put, { file: 'x\0' }), 'file must not contain a NUL character');
+  });
+
   test('a JSON command gets --json, a text command never does', () => {
     expect(buildArgv(swap, { output: 'o.png' })).toEqual(['picsi', 'swap', '--output', 'o.png', '--json']);
     expect(buildArgv(put, { file: 'x' })).not.toContain('--json');

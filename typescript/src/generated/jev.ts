@@ -18,7 +18,7 @@ const JevYesnoSpec: CommandSpec = {"path":["jev","yesno"],"output":"json","param
 
 /** Parameters of `agentio jev choice`. */
 export type JevChoiceParams = {
-  /** An option, as key=description (repeat, at least 2) (default: ) */
+  /** An option, as key=description (repeat, at least 2) */
   option?: string | number;
   /** What to evaluate, when nothing is piped on stdin */
   state?: string | number;
@@ -33,7 +33,7 @@ const JevChoiceSpec: CommandSpec = {"path":["jev","choice"],"output":"json","par
 
 /** Parameters of `agentio jev score`. */
 export type JevScoreParams = {
-  /** A level, lowest first (repeat, 2 to 10) (default: ) */
+  /** A level, lowest first (repeat, 2 to 10) */
   level?: string | number;
   /** What to evaluate, when nothing is piped on stdin */
   state?: string | number;

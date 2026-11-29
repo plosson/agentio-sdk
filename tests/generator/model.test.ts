@@ -25,6 +25,11 @@ describe('which commands', () => {
 });
 
 describe('parameters', () => {
+  test('a repeatable option is variadic', () => {
+    expect(command('gmail draft').params.find((p) => p.key === 'cc')).toMatchObject({ kind: 'value', variadic: true });
+    expect(command('gmail draft').params.find((p) => p.key === 'to')).toMatchObject({ variadic: false });
+  });
+
   test('the output --json switch is left out; an input --json [file] stays', () => {
     expect(command('picsi swap').params.map((p) => p.key)).not.toContain('json');
     expect(command('slack send').params.find((p) => p.key === 'json')).toMatchObject({ kind: 'value', flag: '--json', optionalValue: true });

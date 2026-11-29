@@ -12,6 +12,7 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const USAGE = `
 import { Agentio, AgentioError } from './index.js';
+import type { GmailListParams, LoginHandle } from './index.js';
 const a = new Agentio({ bin: 'agentio', versionCheck: false, profile: 'work' });
 export async function check(): Promise<void> {
   await a.gmail.list({ limit: 5 });
@@ -26,6 +27,11 @@ export async function check(): Promise<void> {
   await a.gdrive.put({ file: 'x', mode: 'copyy' });
   await a.gdrive.put({ file: 'x', mode: 'move', names: ['a', 'b'], title: true, tag: ['t1', 2] });
   await a.gmail.draft({ to: 'a@b.example' });
+  await a.gmail.draft({ to: 'a@b.example', cc: ['x@y', 'z@w'] });
+  const lp: GmailListParams = { limit: 1 };
+  const lh: LoginHandle | undefined = undefined;
+  void lp;
+  void lh;
   await a.gmail.draft.delete({ draftId: 'd1' });
   // @ts-expect-error the draft id is required
   await a.gmail.draft.delete({});
@@ -93,5 +99,28 @@ describe('emitTypeScript siblings', () => {
       { command: 'agentio x foo b', description: 'b', group: 'service', output: 'text', arguments: [], argumentDetails: [], options: [] },
     ] }));
     expect(() => emitTypeScript(clash)).toThrow('both become foo');
+  });
+});
+
+describe('emitTypeScript names', () => {
+  const mk = (commands: unknown[]) => buildModel(parseDefinition({ ...JSON.parse(JSON.stringify(require('../fixtures/definition.json'))), commands }));
+  const cmd = (command: string, extra: Record<string, unknown> = {}) => ({ command, description: 'd', group: 'service', output: 'text', arguments: [], argumentDetails: [], options: [], ...extra });
+
+  test('an unsafe segment stops the generator', () => {
+    expect(() => emitTypeScript(mk([cmd('agentio x ../evil')]))).toThrow('unsafe command name "../evil"');
+    expect(() => emitTypeScript(mk([cmd('agentio x/y z')]))).toThrow('unsafe command name "x/y"');
+  });
+
+  test('a subcommand cannot shadow a function property', () => {
+    for (const name of ['name', 'length', 'prototype', 'call', 'apply', 'bind', 'arguments', 'caller']) {
+      expect(() => emitTypeScript(mk([cmd('agentio x run'), cmd(`agentio x run ${name}`)]))).toThrow(`"${name}" cannot be a subcommand of a command`);
+    }
+  });
+
+  test('an event cannot hide a handle member', () => {
+    for (const name of ['done', 'events', 'next', 'cancel']) {
+      const ev = cmd('agentio x go', { output: 'events', events: { progress: [name] } });
+      expect(() => emitTypeScript(mk([ev]))).toThrow(`x go: event "${name}" would hide the handle's ${name}`);
+    }
   });
 });

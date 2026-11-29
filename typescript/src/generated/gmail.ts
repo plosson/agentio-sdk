@@ -9,7 +9,7 @@ export type GmailListParams = {
   limit?: string | number;
   /** Gmail search query (see "gmail search --help" for syntax) */
   query?: string | number;
-  /** Filter by label (repeatable) (default: ) */
+  /** Filter by label (repeatable) */
   label?: string | number;
 };
 const GmailListSpec: CommandSpec = {"path":["gmail","list"],"output":"text","params":[{"kind":"value","key":"profile","flag":"--profile","required":false,"variadic":false,"optionalValue":false},{"kind":"value","key":"limit","flag":"--limit","required":false,"variadic":false,"optionalValue":false},{"kind":"value","key":"query","flag":"--query","required":false,"variadic":false,"optionalValue":false},{"kind":"value","key":"label","flag":"--label","required":false,"variadic":false,"optionalValue":false}]};
@@ -44,11 +44,11 @@ const GmailSearchSpec: CommandSpec = {"path":["gmail","search"],"output":"text",
 export type GmailSendParams = {
   /** Profile name (optional if only one profile exists) */
   profile?: string | number;
-  /** Recipient (repeatable, required unless --reply-to) (default: ) */
+  /** Recipient (repeatable, required unless --reply-to) */
   to?: string | number;
-  /** CC recipient (repeatable) (default: ) */
+  /** CC recipient (repeatable) */
   cc?: string | number;
-  /** BCC recipient (repeatable) (default: ) */
+  /** BCC recipient (repeatable) */
   bcc?: string | number;
   /** Email subject (required unless --reply-to) */
   subject?: string | number;
@@ -62,9 +62,9 @@ export type GmailSendParams = {
   spec?: string | number;
   /** Thread ID to reply to (derives to/subject from thread) */
   replyTo?: string | number;
-  /** File to attach (repeatable) (default: ) */
+  /** File to attach (repeatable) */
   attachment?: string | number;
-  /** Inline image (repeatable, format: contentId:filepath). Supports PNG, JPG, GIF only (not SVG) (default: ) */
+  /** Inline image (repeatable, format: contentId:filepath). Supports PNG, JPG, GIF only (not SVG) */
   inline?: string | number;
   /** Treat body as HTML */
   html?: boolean;
@@ -75,11 +75,11 @@ const GmailSendSpec: CommandSpec = {"path":["gmail","send"],"output":"text","par
 export type GmailDraftParams = {
   /** Profile name (optional if only one profile exists) */
   profile?: string | number;
-  /** Recipient (repeatable, required unless --reply-to) (default: ) */
+  /** Recipient (repeatable, required unless --reply-to) */
   to?: string | number;
-  /** CC recipient (repeatable) (default: ) */
+  /** CC recipient (repeatable) */
   cc?: string | number;
-  /** BCC recipient (repeatable) (default: ) */
+  /** BCC recipient (repeatable) */
   bcc?: string | number;
   /** Email subject (required unless --reply-to) */
   subject?: string | number;
@@ -93,9 +93,9 @@ export type GmailDraftParams = {
   spec?: string | number;
   /** Thread ID to reply to (derives to/subject from thread) */
   replyTo?: string | number;
-  /** File to attach (repeatable) (default: ) */
+  /** File to attach (repeatable) */
   attachment?: string | number;
-  /** Inline image (repeatable, format: contentId:filepath). Supports PNG, JPG, GIF only (not SVG) (default: ) */
+  /** Inline image (repeatable, format: contentId:filepath). Supports PNG, JPG, GIF only (not SVG) */
   inline?: string | number;
   /** Treat body as HTML */
   html?: boolean;
@@ -211,9 +211,9 @@ export type GmailFiltersCreateParams = {
   size?: string | number;
   /** Size comparison: larger|smaller (paired with --size) */
   sizeComparison?: string | number;
-  /** Label to apply (name or ID, repeatable) (default: ) */
+  /** Label to apply (name or ID, repeatable) */
   apply?: string | number;
-  /** Label to remove (name or ID, repeatable) (default: ) */
+  /** Label to remove (name or ID, repeatable) */
   remove?: string | number;
   /** Forward to a verified forwarding address */
   forward?: string | number;
@@ -237,9 +237,9 @@ const GmailFiltersDeleteSpec: CommandSpec = {"path":["gmail","filters","delete"]
 export type GmailLabelParams = {
   /** Profile name (optional if only one profile exists) */
   profile?: string | number;
-  /** Label to apply (name or ID, repeatable) (default: ) */
+  /** Label to apply (name or ID, repeatable) */
   apply?: string | number;
-  /** Label to remove (name or ID, repeatable) (default: ) */
+  /** Label to remove (name or ID, repeatable) */
   remove?: string | number;
   /** IDs per batchModify call (max 1000) (default: 1000) */
   chunkSize?: string | number;

@@ -125,7 +125,7 @@ export function startEvents(start: Start): EventHandle {
     stderr += chunk;
   });
   child.on('error', (e: NodeJS.ErrnoException) => {
-    finish(null, spawnFailure(e, start.bin, name));
+    finish(null, spawnFailure(e, start.bin, name, start.cwd));
   });
   child.on('close', (code) => {
     if (buffer.trim() !== '') handle(buffer);

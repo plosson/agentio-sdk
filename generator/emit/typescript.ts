@@ -24,7 +24,7 @@ function fieldType(p: ParamModel): string {
 }
 
 function paramDoc(p: ParamModel): string {
-  if (p.kind === 'value' && p.defaultValue !== undefined) return `${p.description} (default: ${p.defaultValue})`;
+  if (p.kind === 'value' && p.defaultValue !== undefined && p.defaultValue !== '') return `${p.description} (default: ${p.defaultValue})`;
   return p.description;
 }
 
@@ -75,12 +75,32 @@ function value(node: Node, indent: string): string {
   return object;
 }
 
+/** A command node with children becomes a function; its children must not collide with the function's own members. */
+function checkShadowing(level: Map<string, Node>): void {
+  for (const node of level.values()) {
+    if (node.command) {
+      for (const child of node.children.keys()) {
+        if (FUNCTION_MEMBERS.has(camel(child))) throw new Error(`"${child}" cannot be a subcommand of a command`);
+      }
+    }
+    checkShadowing(node.children);
+  }
+}
+
+const SAFE_SEGMENT = /^[A-Za-z0-9-]+$/;
+const FUNCTION_MEMBERS: ReadonlySet<string> = new Set(['name', 'length', 'prototype', 'call', 'apply', 'bind', 'arguments', 'caller']);
+const HANDLE_MEMBERS: ReadonlySet<string> = new Set(['done', 'events', 'next', 'cancel']);
+
 function tree(commands: CommandModel[]): Map<string, Node> {
   const top = new Map<string, Node>();
   for (const cmd of commands) {
     let level = top;
     let node: Node | undefined;
+    for (const e of cmd.events?.progress ?? []) {
+      if (HANDLE_MEMBERS.has(e)) throw new Error(`${cmd.path.join(' ')}: event "${e}" would hide the handle's ${e}`);
+    }
     for (const [i, segment] of cmd.path.entries()) {
+      if (!SAFE_SEGMENT.test(segment)) throw new Error(`unsafe command name "${segment}"`);
       for (const other of level.keys()) {
         if (other !== segment && camel(other) === camel(segment)) {
           throw new Error(`${cmd.path.slice(0, i).join(' ') || 'agentio'}: "${other}" and "${segment}" both become ${camel(segment)}`);
@@ -92,6 +112,7 @@ function tree(commands: CommandModel[]): Map<string, Node> {
     }
     node!.command = cmd;
   }
+  checkShadowing(top);
   return top;
 }
 
@@ -105,6 +126,7 @@ export function emitTypeScript(model: Model): Map<string, string> {
   const top = tree(model.commands);
   const imports = "import type { AgentioEvent, CallOptions, CommandSpec, EventHandle, Result, Runner } from '../runtime/index.js';\n";
   const index: string[] = [];
+  const exported: string[] = [];
   for (const node of top.values()) {
     const fn = `${camel(node.segment)}Api`;
     let out = header(model.version) + imports + '\n';
@@ -112,12 +134,14 @@ export function emitTypeScript(model: Model): Map<string, string> {
     out += `export function ${fn}(r: Runner) {\n  return ${value(node, '  ')};\n}\n`;
     files.set(`${node.segment}.ts`, out);
     index.push(node.segment);
+    exported.push(`export type * from './${node.segment}.js';\n`);
   }
   let idx = header(model.version) + "import type { Runner } from '../runtime/index.js';\n";
   for (const segment of index) idx += `import { ${camel(segment)}Api } from './${segment}.js';\n`;
   idx += `\nexport const GENERATED_VERSION = ${JSON.stringify(model.version)};\n\n`;
   idx += `export function createServices(r: Runner) {\n  return {\n${index.map((s) => `    ${JSON.stringify(camel(s))}: ${camel(s)}Api(r),\n`).join('')}  };\n}\n\n`;
   idx += 'export type Services = ReturnType<typeof createServices>;\n';
+  idx += exported.join('');
   files.set('index.ts', idx);
   return files;
 }
