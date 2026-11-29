@@ -1,0 +1,170 @@
+package agentio
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+var loginSpec = &CommandSpec{
+	Path:   []string{"login"},
+	Output: "events",
+	Params: []ParamSpec{{Kind: Argument, Key: "hubUrl", Required: true}},
+	Events: &EventsSpec{Progress: []string{"code"}, Success: []string{"approved"}, Failure: []string{"denied", "expired", "error"}},
+}
+
+type loginParams struct {
+	HubUrl string `agentio:"hubUrl"`
+}
+
+func startLogin(t *testing.T, how string, spec *CommandSpec, extra ...string) *EventHandle {
+	t.Helper()
+	r := testRunner(t, WithEnv(append(append(os.Environ(), "FAKE_LOGIN="+how), extra...)))
+	h, err := r.events(context.Background(), spec, loginParams{HubUrl: "https://hub"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return h
+}
+
+func TestEventsApprove(t *testing.T) {
+	ctx := context.Background()
+	h := startLogin(t, "approve", loginSpec)
+	code, err := h.Next(ctx, "code")
+	if err != nil || code["userCode"] != "BCDF-2345" || code.Name() != "code" {
+		t.Fatalf("code: %v %v", code, err)
+	}
+	if _, ok := code["v"]; ok {
+		t.Fatal("the format version is dropped")
+	}
+	done, err := h.Done(ctx)
+	if err != nil || done.Name() != "approved" || done["url"] != "https://hub" {
+		t.Fatalf("done: %v %v", done, err)
+	}
+}
+
+func TestEventsChannelClosesInOrder(t *testing.T) {
+	var names []string
+	for e := range startLogin(t, "approve", loginSpec).Events() {
+		names = append(names, e.Name())
+	}
+	if len(names) != 2 || names[0] != "code" || names[1] != "approved" {
+		t.Fatalf("events: %v", names)
+	}
+}
+
+func TestEventsNoiseAndSplitLines(t *testing.T) {
+	if done, err := startLogin(t, "noisy", loginSpec).Done(context.Background()); err != nil || done.Name() != "approved" {
+		t.Fatalf("noisy: %v %v", done, err)
+	}
+}
+
+func TestEventsFailures(t *testing.T) {
+	ctx := context.Background()
+	cases := map[string]string{"deny": "DENIED", "expire": "EXPIRED", "json-error": "NETWORK_ERROR"}
+	for how, want := range cases {
+		_, err := startLogin(t, how, loginSpec).Done(ctx)
+		if codeOf(t, err) != want {
+			t.Fatalf("%s: %v", how, err)
+		}
+	}
+	_, err := startLogin(t, "deny", loginSpec).Done(ctx)
+	if e := err.(*Error); e.Message != "Login denied" || e.Suggestion != "Run agentio login again" || e.ExitCode != 2 {
+		t.Fatalf("denied details: %+v", e)
+	}
+}
+
+func TestEventsCrashBeforeCode(t *testing.T) {
+	ctx := context.Background()
+	h := startLogin(t, "crash", loginSpec)
+	waiting := make(chan error, 1)
+	go func() { _, err := h.Next(ctx, "code"); waiting <- err }()
+	if _, err := h.Done(ctx); codeOf(t, err) != "NETWORK_ERROR" {
+		t.Fatalf("done: %v", err)
+	}
+	select {
+	case err := <-waiting:
+		if codeOf(t, err) != "EVENT_NOT_SENT" {
+			t.Fatalf("pending code: %v", err)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("a pending wait for the code must end when agentio does")
+	}
+	if _, err := h.Next(ctx, "code"); codeOf(t, err) != "EVENT_NOT_SENT" {
+		t.Fatalf("after the end: %v", err)
+	}
+}
+
+func TestEventsSuccessByExit(t *testing.T) {
+	noSuccess := &CommandSpec{Path: loginSpec.Path, Output: "events", Params: loginSpec.Params, Events: &EventsSpec{Progress: []string{"code"}, Failure: []string{"error"}}}
+	if done, err := startLogin(t, "quiet-success", noSuccess).Done(context.Background()); err != nil || done != nil {
+		t.Fatalf("exit 0 without success events: %v %v", done, err)
+	}
+	if _, err := startLogin(t, "quiet-success", loginSpec).Done(context.Background()); codeOf(t, err) != "UNEXPECTED_EXIT" {
+		t.Fatalf("exit 0 without the declared success: %v", err)
+	}
+}
+
+func TestEventsCancelTimeoutAbortKillAgentio(t *testing.T) {
+	ctx := context.Background()
+	pid := filepath.Join(t.TempDir(), "pid")
+	h := startLogin(t, "wait", loginSpec, "FAKE_PID_FILE="+pid)
+	if _, err := h.Next(ctx, "code"); err != nil {
+		t.Fatal(err)
+	}
+	pending := make(chan error, 1)
+	go func() { _, err := h.Next(ctx, "approved"); pending <- err }()
+	time.Sleep(50 * time.Millisecond)
+	h.Cancel()
+	if _, err := h.Done(ctx); codeOf(t, err) != "CANCELLED" {
+		t.Fatalf("cancel: %v", err)
+	}
+	if err := <-pending; codeOf(t, err) != "CANCELLED" {
+		t.Fatalf("a wait pending at cancel: %v", err)
+	}
+	gone(t, pid)
+
+	pid2 := filepath.Join(t.TempDir(), "pid")
+	r := testRunner(t, WithTimeout(300*time.Millisecond), WithEnv(append(os.Environ(), "FAKE_LOGIN=wait", "FAKE_PID_FILE="+pid2)))
+	h, _ = r.events(ctx, loginSpec, loginParams{HubUrl: "https://hub"}, nil)
+	if _, err := h.Done(ctx); codeOf(t, err) != "TIMEOUT" {
+		t.Fatalf("timeout: %v", err)
+	}
+	gone(t, pid2)
+
+	pid3 := filepath.Join(t.TempDir(), "pid")
+	r = testRunner(t, WithEnv(append(os.Environ(), "FAKE_LOGIN=wait", "FAKE_PID_FILE="+pid3)))
+	parent, cancel := context.WithCancel(ctx)
+	h, _ = r.events(parent, loginSpec, loginParams{HubUrl: "https://hub"}, nil)
+	go func() { time.Sleep(300 * time.Millisecond); cancel() }()
+	if _, err := h.Done(ctx); codeOf(t, err) != "ABORTED" {
+		t.Fatalf("abort: %v", err)
+	}
+	gone(t, pid3)
+}
+
+func TestEventsDoneHonoursItsOwnContext(t *testing.T) {
+	h := startLogin(t, "wait", loginSpec)
+	defer h.Cancel()
+	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
+	defer cancel()
+	if _, err := h.Done(ctx); codeOf(t, err) != "TIMEOUT" {
+		t.Fatalf("waiting for done gives up with its context: %v", err)
+	}
+}
+
+func TestEventsRefusals(t *testing.T) {
+	r := newRunner("9.9.9", WithBin("/nonexistent/agentio"), WithVersionCheck(false), WithToken("agio1.t"))
+	if _, err := r.events(context.Background(), loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "CONFIG_ERROR" {
+		t.Fatalf("login with a token: %v", err)
+	}
+	r = newRunner("9.9.9", WithBin("/nonexistent/agentio"), WithVersionCheck(false))
+	if _, err := r.events(context.Background(), loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "AGENTIO_NOT_FOUND" {
+		t.Fatalf("missing agentio: %v", err)
+	}
+	if _, err := r.events(context.Background(), loginSpec, loginParams{}, nil); codeOf(t, err) != "INVALID_PARAMS" {
+		t.Fatalf("missing hub: %v", err)
+	}
+}
