@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "version": "9.9.9",
+  "errors": { "AUTH_FAILED": 2, "NOT_FOUND": 5, "UNKNOWN_ERROR": 1 },
+  "commands": [
+    { "command": "agentio gmail list", "description": "List messages", "group": "service", "output": "text", "arguments": [], "argumentDetails": [],
+      "options": [
+        { "flags": "--profile <name>", "description": "Profile name", "long": "--profile", "takesValue": "required", "valueName": "name" },
+        { "flags": "--limit <n>", "description": "Max results", "defaultValue": "10", "long": "--limit", "takesValue": "required", "valueName": "n" }
+      ] },
+    { "command": "agentio gmail draft", "description": "Create a draft", "group": "service", "output": "text", "arguments": [], "argumentDetails": [],
+      "options": [ { "flags": "--to <email>", "description": "Recipient", "long": "--to", "takesValue": "required", "valueName": "email" } ] },
+    { "command": "agentio gmail draft delete <draft-id>", "description": "Delete a draft", "group": "service", "output": "text", "arguments": ["<draft-id>"],
+      "argumentDetails": [ { "name": "draft-id", "description": "Draft id", "required": true } ], "options": [] },
+    { "command": "agentio gmail profile update", "description": "Update a profile", "group": "profile", "output": "text", "arguments": [], "argumentDetails": [],
+      "options": [
+        { "flags": "--read-only", "description": "Make it read-only", "long": "--read-only" },
+        { "flags": "--no-read-only", "description": "Allow writes", "long": "--no-read-only", "negates": true }
+      ] },
+    { "command": "agentio gdrive put <file> [names...]", "description": "Upload a file", "group": "service", "output": "text", "arguments": ["<file>", "[names...]"],
+      "argumentDetails": [ { "name": "file", "description": "File to upload", "required": true }, { "name": "names", "description": "Other names", "required": false, "variadic": true } ],
+      "options": [
+        { "flags": "--mode <m>", "description": "How", "defaultValue": "copy", "long": "--mode", "takesValue": "required", "valueName": "m", "choices": ["copy", "move"] },
+        { "flags": "--title [text]", "description": "Title, or the file name when given alone", "long": "--title", "takesValue": "optional", "valueName": "text" },
+        { "flags": "--tag <tags...>", "description": "Tags", "long": "--tag", "takesValue": "required", "valueName": "tags", "variadic": true }
+      ] },
+    { "command": "agentio picsi swap", "description": "Swap a face", "group": "service", "output": "json", "arguments": [], "argumentDetails": [],
+      "options": [
+        { "flags": "--source <file>", "description": "Source face", "long": "--source", "takesValue": "required", "valueName": "file", "required": true },
+        { "flags": "--target <file>", "description": "Target image", "long": "--target", "takesValue": "required", "valueName": "file", "required": true },
+        { "flags": "-o, --output <file>", "description": "Where to save", "long": "--output", "short": "-o", "takesValue": "required", "valueName": "file", "required": true },
+        { "flags": "--no-dax", "description": "Turn off Dax", "long": "--no-dax", "negates": true },
+        { "flags": "--fix-hairline", "description": "Fix the hairline", "long": "--fix-hairline" },
+        { "flags": "--json", "description": "Output JSON for programs to read", "long": "--json" }
+      ] },
+    { "command": "agentio slack send [message]", "description": "Send a message", "group": "service", "output": "text", "arguments": ["[message]"],
+      "argumentDetails": [ { "name": "message", "description": "Text", "required": false } ],
+      "options": [
+        { "flags": "--channel <target>", "description": "Where", "long": "--channel", "takesValue": "required", "valueName": "target" },
+        { "flags": "--json [file]", "description": "Block Kit from a file", "long": "--json", "takesValue": "optional", "valueName": "file" }
+      ] },
+    { "command": "agentio kite delete <id>", "description": "Delete a document", "group": "service", "output": "json", "arguments": ["<id>"],
+      "argumentDetails": [ { "name": "id", "description": "Document id", "required": true } ],
+      "options": [ { "flags": "--json", "description": "Output JSON", "long": "--json" } ] },
+    { "command": "agentio login <hub-url>", "description": "Log in to a hub", "group": "meta", "output": "events",
+      "events": { "progress": ["code"], "success": ["approved"], "failure": ["denied", "expired", "error"] },
+      "arguments": ["<hub-url>"], "argumentDetails": [ { "name": "hub-url", "description": "The hub", "required": true } ],
+      "options": [
+        { "flags": "--name <name>", "description": "Machine name", "long": "--name", "takesValue": "required", "valueName": "name" },
+        { "flags": "--no-browser", "description": "Do not open a browser", "long": "--no-browser", "negates": true },
+        { "flags": "--json", "description": "Events", "long": "--json" }
+      ] },
+    { "command": "agentio logout", "description": "Forget the hub token", "group": "meta", "output": "text", "arguments": [], "argumentDetails": [], "options": [] },
+    { "command": "agentio vault status", "description": "Show the vault", "group": "meta", "output": "json", "arguments": [], "argumentDetails": [],
+      "options": [ { "flags": "--json", "description": "JSON", "long": "--json" } ] },
+    { "command": "agentio vault init", "description": "Create a vault", "group": "meta", "output": "text", "arguments": [], "argumentDetails": [], "options": [] },
+    { "command": "agentio docs", "description": "Reference", "group": "meta", "output": "text", "arguments": [], "argumentDetails": [], "options": [] },
+    { "command": "agentio daemon start", "description": "Run the daemon", "group": "meta", "output": "events",
+      "events": { "progress": ["listening"], "success": ["stopped"], "failure": ["error"] },
+      "arguments": [], "argumentDetails": [], "options": [ { "flags": "--json", "description": "Events", "long": "--json" } ] }
+  ]
+}
