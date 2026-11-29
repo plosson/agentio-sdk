@@ -6,9 +6,13 @@ import (
 	"context"
 	"io"
 	"os/exec"
+	"strconv"
 	"strings"
 	"sync"
 )
+
+// maxEventLine is the longest line of agentio output the SDK reads. A variable so tests can lower it.
+var maxEventLine = 16 * 1024 * 1024
 
 // Event is one event an event command printed; its name is Name().
 type Event map[string]any
@@ -29,6 +33,8 @@ type EventHandle struct {
 	stopped   *Error
 	cancelled bool
 	cancel    context.CancelFunc
+	quit      chan struct{}
+	quitOnce  sync.Once
 	done      chan struct{}
 	result    Event
 	err       error
@@ -79,7 +85,7 @@ func (h *EventHandle) Done(ctx context.Context) (Event, error) {
 }
 
 // Events is every event in order; the channel closes when agentio ends.
-// Read it to the end, or the goroutine feeding it waits.
+// Read it to the end, or call Cancel.
 func (h *EventHandle) Events() <-chan Event {
 	out := make(chan Event)
 	go func() {
@@ -91,7 +97,11 @@ func (h *EventHandle) Events() <-chan Event {
 				e := h.seen[i]
 				i++
 				h.mu.Unlock()
-				out <- e
+				select {
+				case out <- e:
+				case <-h.quit:
+					return
+				}
 				continue
 			}
 			if h.ended {
@@ -100,7 +110,11 @@ func (h *EventHandle) Events() <-chan Event {
 			}
 			changed := h.changed
 			h.mu.Unlock()
-			<-changed
+			select {
+			case <-changed:
+			case <-h.quit:
+				return
+			}
 		}
 	}()
 	return out
@@ -113,6 +127,7 @@ func (h *EventHandle) Cancel() {
 		h.cancelled = true
 	}
 	h.mu.Unlock()
+	h.quitOnce.Do(func() { close(h.quit) })
 	h.cancel()
 }
 
@@ -140,12 +155,10 @@ func (r *runner) events(ctx context.Context, spec *CommandSpec, params any, opts
 	r.checkVersion(ctx)
 	c := callOptions(opts)
 	name := "agentio " + strings.Join(spec.Path, " ")
-	var runCtx context.Context
-	var cancel context.CancelFunc
-	if r.s.timeout > 0 {
-		runCtx, cancel = context.WithTimeout(ctx, r.s.timeout)
-	} else {
-		runCtx, cancel = context.WithCancel(ctx)
+	runCtx, cancel := r.callContext(ctx)
+	if runCtx.Err() != nil {
+		cancel()
+		return nil, ctxError(runCtx, name)
 	}
 	cmd, dir := r.command(runCtx, argv, c)
 	stdout, err := cmd.StdoutPipe()
@@ -159,7 +172,7 @@ func (r *runner) events(ctx context.Context, spec *CommandSpec, params any, opts
 		cancel()
 		return nil, startFailure(err, r.s.bin, name, dir)
 	}
-	h := &EventHandle{name: name, changed: make(chan struct{}), cancel: cancel, done: make(chan struct{})}
+	h := &EventHandle{name: name, changed: make(chan struct{}), cancel: cancel, done: make(chan struct{}), quit: make(chan struct{})}
 	go h.follow(runCtx, spec, cmd, stdout, &stderr)
 	return h, nil
 }
@@ -181,7 +194,7 @@ func (h *EventHandle) follow(ctx context.Context, spec *CommandSpec, cmd *exec.C
 	var ok Event
 	var failed *Error
 	scanner := bufio.NewScanner(stdout)
-	scanner.Buffer(make([]byte, 64*1024), 16*1024*1024)
+	scanner.Buffer(make([]byte, min(64*1024, maxEventLine)), maxEventLine)
 	for scanner.Scan() {
 		parsed := parseLine(scanner.Text())
 		if parsed == nil {
@@ -212,6 +225,11 @@ func (h *EventHandle) follow(ctx context.Context, spec *CommandSpec, cmd *exec.C
 			failed = &Error{Code: code, Message: message, Suggestion: suggestion, ExitCode: -1}
 		}
 	}
+	scanErr := scanner.Err()
+	if scanErr != nil {
+		// Keep reading so agentio is never blocked writing, and Wait returns.
+		_, _ = io.Copy(io.Discard, stdout)
+	}
 	waitErr := cmd.Wait()
 	exit, known := exitCode(cmd, waitErr)
 	if !known {
@@ -233,6 +251,8 @@ func (h *EventHandle) follow(ctx context.Context, spec *CommandSpec, cmd *exec.C
 		h.err = failed
 	case ok != nil:
 		h.result = ok
+	case scanErr != nil:
+		h.err = &Error{Code: "UNEXPECTED_EXIT", Message: h.name + " wrote a line longer than " + strconv.Itoa(maxEventLine) + " bytes, so its events could not be read", ExitCode: exit, Stderr: stderr.String()}
 	case exit == 0 && len(success) == 0:
 	case exit == 0:
 		h.err = &Error{Code: "UNEXPECTED_EXIT", Message: h.name + " ended without " + strings.Join(events.Success, " or "), ExitCode: 0, Stderr: stderr.String()}

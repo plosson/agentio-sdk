@@ -64,6 +64,11 @@ switch (args[0]) {
     if (how === 'noisy') out('Warning: not an event\n');
     event({ event: 'code', userCode: 'BCDF-2345', verifyUrl: 'https://hub/ui#authorize=BCDF-2345', expiresIn: 600 });
     await Bun.sleep(30);
+    if (how === 'long') {
+      out('x'.repeat(4096) + '\n');
+      event({ event: 'approved', url: 'https://hub' });
+      break;
+    }
     if (how === 'wait') await new Promise(() => setInterval(() => {}, 1000));
     if (how === 'approve' || how === 'noisy') {
       if (how === 'noisy') out('not json\n\n');

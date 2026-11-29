@@ -72,6 +72,14 @@ func (r *runner) env() []string {
 	return append(out, "AGENTIO_NO_AUTO_UPDATE=1")
 }
 
+// callContext is ctx bounded by the client's timeout, when it has one.
+func (r *runner) callContext(ctx context.Context) (context.Context, context.CancelFunc) {
+	if r.s.timeout > 0 {
+		return context.WithTimeout(ctx, r.s.timeout)
+	}
+	return context.WithCancel(ctx)
+}
+
 func ctxError(ctx context.Context, name string) *Error {
 	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 		return newError("TIMEOUT", name+" took too long and was stopped")
@@ -109,11 +117,8 @@ func (r *runner) run(ctx context.Context, spec *CommandSpec, params any, opts []
 
 func (r *runner) exec(ctx context.Context, argv []string, c callSettings) (string, string, int, error) {
 	name := "agentio " + argv[0]
-	if r.s.timeout > 0 {
-		var cancel context.CancelFunc
-		ctx, cancel = context.WithTimeout(ctx, r.s.timeout)
-		defer cancel()
-	}
+	ctx, cancel := r.callContext(ctx)
+	defer cancel()
 	if ctx.Err() != nil {
 		return "", "", -1, ctxError(ctx, name)
 	}

@@ -168,3 +168,49 @@ func TestEventsRefusals(t *testing.T) {
 		t.Fatalf("missing hub: %v", err)
 	}
 }
+
+func TestEventsContextAlreadyDone(t *testing.T) {
+	r := testRunner(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, err := r.events(ctx, loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "ABORTED" {
+		t.Fatalf("cancelled context: %v", err)
+	}
+	expired, cancel2 := context.WithDeadline(context.Background(), time.Now().Add(-time.Second))
+	defer cancel2()
+	if _, err := r.events(expired, loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "TIMEOUT" {
+		t.Fatalf("expired context: %v", err)
+	}
+}
+
+func TestEventsOversizedLineDoesNotHang(t *testing.T) {
+	old := maxEventLine
+	maxEventLine = 1024
+	defer func() { maxEventLine = old }()
+	pid := filepath.Join(t.TempDir(), "pid")
+	h := startLogin(t, "long", loginSpec, "FAKE_PID_FILE="+pid)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	done, err := h.Done(ctx)
+	if done != nil || codeOf(t, err) != "UNEXPECTED_EXIT" {
+		t.Fatalf("oversized line: %v %v", done, err)
+	}
+	gone(t, pid)
+}
+
+func TestEventsAbandonedChannelIsFreedByCancel(t *testing.T) {
+	pid := filepath.Join(t.TempDir(), "pid")
+	h := startLogin(t, "wait", loginSpec, "FAKE_PID_FILE="+pid)
+	ch := h.Events()
+	<-ch
+	h.Cancel()
+	deadline := time.After(2 * time.Second)
+	for open := true; open; {
+		select {
+		case _, open = <-ch:
+		case <-deadline:
+			t.Fatal("the feeder must end after Cancel")
+		}
+	}
+	gone(t, pid)
+}
