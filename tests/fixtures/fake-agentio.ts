@@ -5,6 +5,7 @@ const out = (text: string) => process.stdout.write(text);
 
 switch (args[0]) {
   case '--version':
+    if (process.env.FAKE_VERSION_HANG === '1') await new Promise(() => setInterval(() => {}, 1000));
     out(`${process.env.FAKE_VERSION ?? '9.9.9'}\n`);
     break;
   case 'echo':
@@ -40,6 +41,7 @@ switch (args[0]) {
     process.stderr.write('boom\n');
     process.exit(3);
   case 'hang':
+    if (process.env.FAKE_PID_FILE) await Bun.write(process.env.FAKE_PID_FILE, String(process.pid));
     await new Promise(() => setInterval(() => {}, 1000));
     break;
   default:

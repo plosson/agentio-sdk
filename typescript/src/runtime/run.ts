@@ -36,6 +36,9 @@ export function parseJsonOutput(stdout: string): unknown {
   return values.every((v) => v !== undefined) ? values : undefined;
 }
 
+/** The longest the version check may take before the call goes on without it. */
+export const VERSION_CHECK_TIMEOUT_MS = 3000;
+
 export class Runner {
   private versionChecked: Promise<void> | undefined;
 
@@ -67,16 +70,16 @@ export class Runner {
 
   async run(spec: CommandSpec, params: Readonly<Record<string, ParamValue>> = {}, call: CallOptions = {}): Promise<Result> {
     const argv = buildArgv(spec, params, this.defaults);
-    await this.checkVersion();
+    await this.checkVersion(call.signal);
     const done = await this.exec(argv, call);
     if (done.exitCode !== 0) throw errorFromOutput(done.stdout, done.stderr, done.exitCode);
     return { ...(spec.output === 'json' ? { data: parseJsonOutput(done.stdout) } : {}), text: done.stdout, stderr: done.stderr };
   }
 
   /** Once per client: warn when the installed agentio is not the version this SDK was generated from. Never fails a call. */
-  checkVersion(): Promise<void> {
+  checkVersion(signal?: AbortSignal): Promise<void> {
     if (this.options.versionCheck === false) return Promise.resolve();
-    this.versionChecked ??= this.exec(['--version'], {}).then(
+    this.versionChecked ??= this.exec(['--version'], { timeoutMs: VERSION_CHECK_TIMEOUT_MS, ...(signal ? { signal } : {}) }).then(
       (r) => {
         const found = r.stdout.trim();
         if (r.exitCode === 0 && found !== this.generatedVersion) {
