@@ -9,7 +9,7 @@ type HiggsfieldRunParams struct {
 	// A body field; repeat it. A repeated key, or key[]=value, makes an array; true, false, null, numbers and [..]/{..} JSON are typed; a local .jpg/.jpeg/.png/.webp/.gif/.wav/.mp4 path is uploaded and replaced by its URL
 	Arg []string `agentio:"arg"`
 	// The body as a JSON object, from a file or - for stdin; --arg fields replace its keys
-	JsonBody string `agentio:"jsonBody"`
+	JSONBody string `agentio:"jsonBody"`
 	// A folder (existing, or ending in /) or a file name for the outputs (default: the current folder)
 	Output string `agentio:"output"`
 	// Profile name (optional if only one profile exists)
@@ -17,7 +17,7 @@ type HiggsfieldRunParams struct {
 	// Only submit and print the request id; save the outputs later with fetch
 	Wait *bool `agentio:"wait"`
 	// The model endpoint, such as higgsfield-ai/soul/v2/standard (listed at console.higgsfield.ai) (required)
-	ModelId string `agentio:"modelId"`
+	ModelID string `agentio:"modelId"`
 }
 
 var specHiggsfieldRun = &commandSpec{Path: []string{"higgsfield", "run"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "arg", Flag: "--arg", Variadic: true}, {Kind: kindValue, Key: "jsonBody", Flag: "--json-body"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "wait", Off: "--no-wait"}, {Kind: kindArgument, Key: "modelId", Required: true}}}
@@ -27,11 +27,11 @@ type HiggsfieldEstimateParams struct {
 	// A body field; repeat it. A repeated key, or key[]=value, makes an array; true, false, null, numbers and [..]/{..} JSON are typed; a local .jpg/.jpeg/.png/.webp/.gif/.wav/.mp4 path is uploaded and replaced by its URL
 	Arg []string `agentio:"arg"`
 	// The body as a JSON object, from a file or - for stdin; --arg fields replace its keys
-	JsonBody string `agentio:"jsonBody"`
+	JSONBody string `agentio:"jsonBody"`
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// The model endpoint (required)
-	ModelId string `agentio:"modelId"`
+	ModelID string `agentio:"modelId"`
 }
 
 var specHiggsfieldEstimate = &commandSpec{Path: []string{"higgsfield", "estimate"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "arg", Flag: "--arg", Variadic: true}, {Kind: kindValue, Key: "jsonBody", Flag: "--json-body"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "modelId", Required: true}}}
@@ -53,7 +53,7 @@ type HiggsfieldStatusParams struct {
 	// Wait until it is completed, failed, nsfw or canceled
 	Follow *bool `agentio:"follow"`
 	// The id run printed (required)
-	RequestId string `agentio:"requestId"`
+	RequestID string `agentio:"requestId"`
 }
 
 var specHiggsfieldStatus = &commandSpec{Path: []string{"higgsfield", "status"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "follow", On: "--follow"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
@@ -67,7 +67,7 @@ type HiggsfieldFetchParams struct {
 	// Wait for the request to finish first
 	Wait *bool `agentio:"wait"`
 	// The id run printed (required)
-	RequestId string `agentio:"requestId"`
+	RequestID string `agentio:"requestId"`
 }
 
 var specHiggsfieldFetch = &commandSpec{Path: []string{"higgsfield", "fetch"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "wait", On: "--wait"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
@@ -77,7 +77,7 @@ type HiggsfieldCancelParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// The id run printed (required)
-	RequestId string `agentio:"requestId"`
+	RequestID string `agentio:"requestId"`
 }
 
 var specHiggsfieldCancel = &commandSpec{Path: []string{"higgsfield", "cancel"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "requestId", Required: true}}}
@@ -87,7 +87,7 @@ type HiggsfieldDeleteParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// The id run printed (required)
-	RequestId string `agentio:"requestId"`
+	RequestID string `agentio:"requestId"`
 }
 
 var specHiggsfieldDelete = &commandSpec{Path: []string{"higgsfield", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "requestId", Required: true}}}

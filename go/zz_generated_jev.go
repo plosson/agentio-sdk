@@ -91,7 +91,7 @@ var specJevProfileRemove = &commandSpec{Path: []string{"jev", "profile", "remove
 // JevProfileAddParams are the parameters of `agentio jev profile add`.
 type JevProfileAddParams struct {
 	// API key, from console.typesafe.ai (asked for when absent)
-	ApiKey string `agentio:"apiKey"`
+	APIKey string `agentio:"apiKey"`
 	// Default model (default: jev-latest)
 	Model string `agentio:"model"`
 	// Profile name (default: default)

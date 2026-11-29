@@ -69,7 +69,7 @@ type JiraUsersGetParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Atlassian account id (required)
-	AccountId string `agentio:"accountId"`
+	AccountID string `agentio:"accountId"`
 }
 
 var specJiraUsersGet = &commandSpec{Path: []string{"jira", "users", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "accountId", Required: true}}}
@@ -103,7 +103,7 @@ type JiraTransitionParams struct {
 	// Issue key (e.g., PROJ-123) (required)
 	IssueKey string `agentio:"issueKey"`
 	// Transition ID (use "transitions" command to see available) (required)
-	TransitionId string `agentio:"transitionId"`
+	TransitionID string `agentio:"transitionId"`
 }
 
 var specJiraTransition = &commandSpec{Path: []string{"jira", "transition"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "issueKey", Required: true}, {Kind: kindArgument, Key: "transitionId", Required: true}}}

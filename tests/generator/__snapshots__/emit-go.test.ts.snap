@@ -30,7 +30,7 @@ var specGmailDraft = &commandSpec{Path: []string{"gmail", "draft"}, Output: "tex
 // GmailDraftDeleteParams are the parameters of \`agentio gmail draft delete\`.
 type GmailDraftDeleteParams struct {
 	// Draft id (required)
-	DraftId string \`agentio:"draftId"\`
+	DraftID string \`agentio:"draftId"\`
 }
 
 var specGmailDraftDelete = &commandSpec{Path: []string{"gmail", "draft", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "draftId", Required: true}}}

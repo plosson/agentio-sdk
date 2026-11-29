@@ -32,16 +32,38 @@ function comment(text: string, indent: string): string {
   return lines.map((l) => `${indent}// ${l}\n`).join('');
 }
 
+/** Words Go writes in capitals in a name (OAuth stays as it is). */
+const INITIALISMS: ReadonlySet<string> = new Set([
+  'ID', 'URL', 'URI', 'HTML', 'JSON', 'SQL', 'API', 'HTTP', 'HTTPS', 'QR', 'UID', 'UUID', 'IP', 'TLS', 'SSH', 'CSV', 'PDF', 'XML', 'DNS', 'JWT', 'CPU', 'TTL',
+]);
+
+/**
+ * A PascalCase identifier with Go's initialisms: HubUrl → HubURL, Ids → IDs, Identity unchanged.
+ * A word starts with a capital, or is the leading run before the first one; only whole words
+ * (with an optional plural s) match.
+ */
+function initialisms(id: string): string {
+  return id.replace(/[A-Z][^A-Z]*|[^A-Z]+/g, (word) => {
+    const upper = word.toUpperCase();
+    if (INITIALISMS.has(upper)) return upper;
+    if (word.endsWith('s') && INITIALISMS.has(upper.slice(0, -1))) return `${upper.slice(0, -1)}s`;
+    return word;
+  });
+}
+
+/** The Go identifier of a segment, event or command path: sql → SQL, hub-url → HubURL. */
+const goIdent = (name: string) => initialisms(pascal(name));
+
 /** The exported Go name of a segment or event; one that cannot start with a capital (a leading digit) is an error, as Go would not export it. */
 function goName(name: string): string {
-  const id = pascal(name);
+  const id = goIdent(name);
   if (!/^[A-Z]/.test(id)) throw new Error(`"${name}" would become ${id}, which Go does not export; name it so it starts with a letter`);
   return id;
 }
 
-/** fixHairline → FixHairline; keys are already identifiers. */
+/** fixHairline → FixHairline, messageId → MessageID; keys are already identifiers. */
 function exported(key: string): string {
-  const id = key[0]!.toUpperCase() + key.slice(1);
+  const id = initialisms(key[0]!.toUpperCase() + key.slice(1));
   if (!/^[A-Z]/.test(id)) throw new Error(`parameter "${key}" would become ${id}, which Go does not export; reflection would skip it`);
   return id;
 }
@@ -71,34 +93,51 @@ function paramSpec(p: ParamModel): string {
 
 const list = (items: string[]) => `[]string{${items.map(quote).join(', ')}}`;
 
-/** A generated package-level name; it must not be the runtime's. */
+/** The generated package-level names of the current emitGo run, each with the command or group that owns it. */
+let claimed = new Map<string, string>();
+
+/** A generated package-level name; it must not be the runtime's or another command's. */
 function claim(name: string, what: string): string {
   if (RUNTIME_EXPORTS.has(name)) throw new Error(`${what} would be named ${name}, which the SDK runtime already defines`);
+  const owner = claimed.get(name);
+  if (owner !== undefined && owner !== what) throw new Error(`${owner} and ${what} would both be named ${name}`);
+  claimed.set(name, what);
   return name;
 }
 
+/** The Go name a command's types and spec start with: sql query → SQLQuery. */
+const typeName = (cmd: CommandModel) => goName(cmd.path.join('-'));
+
 function commandTypes(cmd: CommandModel): string {
-  claim(`${cmd.typeName}Params`, `agentio ${cmd.path.join(' ')}`);
-  if (cmd.output === 'events') claim(`${cmd.typeName}Handle`, `agentio ${cmd.path.join(' ')}`);
-  let out = comment(`${cmd.typeName}Params are the parameters of \`agentio ${cmd.path.join(' ')}\`.`, '');
-  out += `type ${cmd.typeName}Params struct {\n`;
+  const type = typeName(cmd);
+  const what = `agentio ${cmd.path.join(' ')}`;
+  claim(`${type}Params`, what);
+  claim(`spec${type}`, what);
+  if (cmd.output === 'events') claim(`${type}Handle`, what);
+  let out = comment(`${type}Params are the parameters of \`${what}\`.`, '');
+  out += `type ${type}Params struct {\n`;
+  const fields = new Map<string, string>();
   for (const p of cmd.params) {
+    const field = exported(p.key);
+    const other = fields.get(field);
+    if (other !== undefined) throw new Error(`${what}: parameters "${other}" and "${p.key}" both become ${field}`);
+    fields.set(field, p.key);
     out += comment(fieldDoc(p), '\t');
-    out += `\t${exported(p.key)} ${fieldType(p)} \`agentio:${quote(p.key)}\`\n`;
+    out += `\t${field} ${fieldType(p)} \`agentio:${quote(p.key)}\`\n`;
   }
   out += '}\n\n';
   const events = cmd.events
     ? `, Events: &eventsSpec{Progress: ${list(cmd.events.progress)}, Success: ${list(cmd.events.success ?? [])}, Failure: ${list(cmd.events.failure ?? [])}}`
     : '';
-  out += `var spec${cmd.typeName} = &commandSpec{Path: ${list(cmd.path)}, Output: ${quote(cmd.output)}, Params: []paramSpec{${cmd.params.map(paramSpec).join(', ')}}${events}}\n\n`;
+  out += `var spec${type} = &commandSpec{Path: ${list(cmd.path)}, Output: ${quote(cmd.output)}, Params: []paramSpec{${cmd.params.map(paramSpec).join(', ')}}${events}}\n\n`;
   if (cmd.output === 'events') {
-    out += comment(`${cmd.typeName}Handle follows \`agentio ${cmd.path.join(' ')}\`.`, '');
-    out += `type ${cmd.typeName}Handle struct{ *EventHandle }\n\n`;
+    out += comment(`${type}Handle follows \`${what}\`.`, '');
+    out += `type ${type}Handle struct{ *EventHandle }\n\n`;
     for (const e of cmd.events?.progress ?? []) {
       const method = goName(e);
-      if (HANDLE_METHODS.has(method)) throw new Error(`agentio ${cmd.path.join(' ')}: event "${e}" would hide the handle's ${method}`);
+      if (HANDLE_METHODS.has(method)) throw new Error(`${what}: event "${e}" would hide the handle's ${method}`);
       out += comment(`${method} waits for the "${e}" event.`, '');
-      out += `func (h ${cmd.typeName}Handle) ${method}(ctx context.Context) (Event, error) { return h.Next(ctx, ${quote(e)}) }\n\n`;
+      out += `func (h ${type}Handle) ${method}(ctx context.Context) (Event, error) { return h.Next(ctx, ${quote(e)}) }\n\n`;
     }
   }
   return out;
@@ -106,13 +145,14 @@ function commandTypes(cmd: CommandModel): string {
 
 /** A method that calls one command; recv is the receiver ("s *GmailService" or "c *Client"), r the runner expression. */
 function method(cmd: CommandModel, name: string, recv: string, r: string): string {
+  const type = typeName(cmd);
   let out = comment(cmd.description || `${name} runs \`agentio ${cmd.path.join(' ')}\`.`, '');
   if (cmd.output === 'events') {
-    out += `func (${recv}) ${name}(ctx context.Context, p ${cmd.typeName}Params, opts ...CallOption) (${cmd.typeName}Handle, error) {\n`;
-    out += `\th, err := ${r}.events(ctx, spec${cmd.typeName}, p, opts)\n\treturn ${cmd.typeName}Handle{h}, err\n}\n\n`;
+    out += `func (${recv}) ${name}(ctx context.Context, p ${type}Params, opts ...CallOption) (${type}Handle, error) {\n`;
+    out += `\th, err := ${r}.events(ctx, spec${type}, p, opts)\n\treturn ${type}Handle{h}, err\n}\n\n`;
   } else {
-    out += `func (${recv}) ${name}(ctx context.Context, p ${cmd.typeName}Params, opts ...CallOption) (*Result, error) {\n`;
-    out += `\treturn ${r}.run(ctx, spec${cmd.typeName}, p, opts)\n}\n\n`;
+    out += `func (${recv}) ${name}(ctx context.Context, p ${type}Params, opts ...CallOption) (*Result, error) {\n`;
+    out += `\treturn ${r}.run(ctx, spec${type}, p, opts)\n}\n\n`;
   }
   return out;
 }
@@ -150,7 +190,8 @@ function construct(node: Node, r: string): string {
 /** File name under go/ → Go source (format it with formatGo). */
 export function emitGo(model: Model): Map<string, string> {
   const files = new Map<string, string>();
-  const top = buildTree(model.commands, pascal);
+  claimed = new Map();
+  const top = buildTree(model.commands, goIdent);
   for (const node of top.values()) {
     let out = header(model.version) + 'import "context"\n\n';
     for (const cmd of collect(node)) out += commandTypes(cmd);

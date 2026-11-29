@@ -4,8 +4,8 @@ package agentio
 
 import "context"
 
-// SqlQueryParams are the parameters of `agentio sql query`.
-type SqlQueryParams struct {
+// SQLQueryParams are the parameters of `agentio sql query`.
+type SQLQueryParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Maximum rows to return (default: 100)
@@ -14,46 +14,46 @@ type SqlQueryParams struct {
 	Query string `agentio:"query"`
 }
 
-var specSqlQuery = &commandSpec{Path: []string{"sql", "query"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindArgument, Key: "query"}}}
+var specSQLQuery = &commandSpec{Path: []string{"sql", "query"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindArgument, Key: "query"}}}
 
-// SqlProfileListParams are the parameters of `agentio sql profile list`.
-type SqlProfileListParams struct {
+// SQLProfileListParams are the parameters of `agentio sql profile list`.
+type SQLProfileListParams struct {
 	// Exit non-zero if any profile failed
 	Strict *bool `agentio:"strict"`
 }
 
-var specSqlProfileList = &commandSpec{Path: []string{"sql", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
+var specSQLProfileList = &commandSpec{Path: []string{"sql", "profile", "list"}, Output: "text", Params: []paramSpec{{Kind: kindSwitch, Key: "strict", On: "--strict"}}}
 
-// SqlProfileUpdateParams are the parameters of `agentio sql profile update`.
-type SqlProfileUpdateParams struct {
+// SQLProfileUpdateParams are the parameters of `agentio sql profile update`.
+type SQLProfileUpdateParams struct {
 	// Profile name (required)
 	Profile string `agentio:"profile"`
 	// Set profile as read-only / Remove read-only restriction
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSqlProfileUpdate = &commandSpec{Path: []string{"sql", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
+var specSQLProfileUpdate = &commandSpec{Path: []string{"sql", "profile", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only", Off: "--no-read-only"}}}
 
-// SqlProfileRenameParams are the parameters of `agentio sql profile rename`.
-type SqlProfileRenameParams struct {
+// SQLProfileRenameParams are the parameters of `agentio sql profile rename`.
+type SQLProfileRenameParams struct {
 	// Current profile name (required)
 	Profile string `agentio:"profile"`
 	// New profile name (required)
 	To string `agentio:"to"`
 }
 
-var specSqlProfileRename = &commandSpec{Path: []string{"sql", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
+var specSQLProfileRename = &commandSpec{Path: []string{"sql", "profile", "rename"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}}}
 
-// SqlProfileRemoveParams are the parameters of `agentio sql profile remove`.
-type SqlProfileRemoveParams struct {
+// SQLProfileRemoveParams are the parameters of `agentio sql profile remove`.
+type SQLProfileRemoveParams struct {
 	// Profile name (required)
 	Profile string `agentio:"profile"`
 }
 
-var specSqlProfileRemove = &commandSpec{Path: []string{"sql", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
+var specSQLProfileRemove = &commandSpec{Path: []string{"sql", "profile", "remove"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile", Required: true}}}
 
-// SqlProfileAddParams are the parameters of `agentio sql profile add`.
-type SqlProfileAddParams struct {
+// SQLProfileAddParams are the parameters of `agentio sql profile add`.
+type SQLProfileAddParams struct {
 	// Profile name (auto-detected from connection if not provided)
 	Profile string `agentio:"profile"`
 	// Interactive mode: prompt for individual connection components
@@ -62,45 +62,45 @@ type SqlProfileAddParams struct {
 	ReadOnly *bool `agentio:"readOnly"`
 }
 
-var specSqlProfileAdd = &commandSpec{Path: []string{"sql", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "interactive", On: "--interactive"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
+var specSQLProfileAdd = &commandSpec{Path: []string{"sql", "profile", "add"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "interactive", On: "--interactive"}, {Kind: kindSwitch, Key: "readOnly", On: "--read-only"}}}
 
-// SqlService holds `agentio sql`.
-type SqlService struct {
+// SQLService holds `agentio sql`.
+type SQLService struct {
 	r       *runner
-	Profile *SqlProfileService
+	Profile *SQLProfileService
 }
 
 // Execute a SQL query
-func (s *SqlService) Query(ctx context.Context, p SqlQueryParams, opts ...CallOption) (*Result, error) {
-	return s.r.run(ctx, specSqlQuery, p, opts)
+func (s *SQLService) Query(ctx context.Context, p SQLQueryParams, opts ...CallOption) (*Result, error) {
+	return s.r.run(ctx, specSQLQuery, p, opts)
 }
 
-// SqlProfileService holds `agentio sql profile`.
-type SqlProfileService struct {
+// SQLProfileService holds `agentio sql profile`.
+type SQLProfileService struct {
 	r *runner
 }
 
 // List SQL profiles; one that fails shows its error and the list goes on
-func (s *SqlProfileService) List(ctx context.Context, p SqlProfileListParams, opts ...CallOption) (*Result, error) {
-	return s.r.run(ctx, specSqlProfileList, p, opts)
+func (s *SQLProfileService) List(ctx context.Context, p SQLProfileListParams, opts ...CallOption) (*Result, error) {
+	return s.r.run(ctx, specSQLProfileList, p, opts)
 }
 
 // Update a SQL profile
-func (s *SqlProfileService) Update(ctx context.Context, p SqlProfileUpdateParams, opts ...CallOption) (*Result, error) {
-	return s.r.run(ctx, specSqlProfileUpdate, p, opts)
+func (s *SQLProfileService) Update(ctx context.Context, p SQLProfileUpdateParams, opts ...CallOption) (*Result, error) {
+	return s.r.run(ctx, specSQLProfileUpdate, p, opts)
 }
 
 // Rename a SQL profile
-func (s *SqlProfileService) Rename(ctx context.Context, p SqlProfileRenameParams, opts ...CallOption) (*Result, error) {
-	return s.r.run(ctx, specSqlProfileRename, p, opts)
+func (s *SQLProfileService) Rename(ctx context.Context, p SQLProfileRenameParams, opts ...CallOption) (*Result, error) {
+	return s.r.run(ctx, specSQLProfileRename, p, opts)
 }
 
 // Remove a SQL profile
-func (s *SqlProfileService) Remove(ctx context.Context, p SqlProfileRemoveParams, opts ...CallOption) (*Result, error) {
-	return s.r.run(ctx, specSqlProfileRemove, p, opts)
+func (s *SQLProfileService) Remove(ctx context.Context, p SQLProfileRemoveParams, opts ...CallOption) (*Result, error) {
+	return s.r.run(ctx, specSQLProfileRemove, p, opts)
 }
 
 // Add a new SQL database profile
-func (s *SqlProfileService) Add(ctx context.Context, p SqlProfileAddParams, opts ...CallOption) (*Result, error) {
-	return s.r.run(ctx, specSqlProfileAdd, p, opts)
+func (s *SQLProfileService) Add(ctx context.Context, p SQLProfileAddParams, opts ...CallOption) (*Result, error) {
+	return s.r.run(ctx, specSQLProfileAdd, p, opts)
 }

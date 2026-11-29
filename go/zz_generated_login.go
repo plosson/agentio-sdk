@@ -13,7 +13,7 @@ type LoginParams struct {
 	// Print the approval URL instead of opening it
 	Browser *bool `agentio:"browser"`
 	// The hub, e.g. https://vault.example.com (required)
-	HubUrl string `agentio:"hubUrl"`
+	HubURL string `agentio:"hubUrl"`
 }
 
 var specLogin = &commandSpec{Path: []string{"login"}, Output: "events", Params: []paramSpec{{Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "scope", Flag: "--scope", Variadic: true}, {Kind: kindSwitch, Key: "browser", Off: "--no-browser"}, {Kind: kindArgument, Key: "hubUrl", Required: true}}, Events: &eventsSpec{Progress: []string{"code"}, Success: []string{"approved"}, Failure: []string{"denied", "expired", "error"}}}

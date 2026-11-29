@@ -63,7 +63,7 @@ var specPagerioProfileRemove = &commandSpec{Path: []string{"pagerio", "profile",
 // PagerioProfileAddParams are the parameters of `agentio pagerio profile add`.
 type PagerioProfileAddParams struct {
 	// Pager URL, from the dashboard's Copy button (asked for when absent)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// Profile name (default: default)
 	Profile string `agentio:"profile"`
 	// Create as read-only profile (blocks write operations)

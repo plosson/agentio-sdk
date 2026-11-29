@@ -127,8 +127,8 @@ var specWhatsappProfileAdd = &commandSpec{Path: []string{"whatsapp", "profile", 
 // WhatsappProfileAddHandle follows `agentio whatsapp profile add`.
 type WhatsappProfileAddHandle struct{ *EventHandle }
 
-// Qr waits for the "qr" event.
-func (h WhatsappProfileAddHandle) Qr(ctx context.Context) (Event, error) { return h.Next(ctx, "qr") }
+// QR waits for the "qr" event.
+func (h WhatsappProfileAddHandle) QR(ctx context.Context) (Event, error) { return h.Next(ctx, "qr") }
 
 // Code waits for the "code" event.
 func (h WhatsappProfileAddHandle) Code(ctx context.Context) (Event, error) {

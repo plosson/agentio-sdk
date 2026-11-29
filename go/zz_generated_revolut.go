@@ -43,7 +43,7 @@ type RevolutTransactionParams struct {
 	// Output format: text or json (default: text)
 	Format string `agentio:"format"`
 	// Transaction ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutTransaction = &commandSpec{Path: []string{"revolut", "transaction"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -73,7 +73,7 @@ type RevolutExpenseParams struct {
 	// Output format: text or json (default: text)
 	Format string `agentio:"format"`
 	// Expense ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutExpense = &commandSpec{Path: []string{"revolut", "expense"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -87,7 +87,7 @@ type RevolutReceiptParams struct {
 	// Output directory (default: .)
 	Output string `agentio:"output"`
 	// Expense ID (required)
-	ExpenseId string `agentio:"expenseId"`
+	ExpenseID string `agentio:"expenseId"`
 }
 
 var specRevolutReceipt = &commandSpec{Path: []string{"revolut", "receipt"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "receipt", Flag: "--receipt"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "expenseId", Required: true}}}
@@ -117,7 +117,7 @@ type RevolutPayParams struct {
 	// Transfer reason code, required by some corridors
 	ReasonCode string `agentio:"reasonCode"`
 	// Idempotency key for an own-account move (a UUID is generated when omitted)
-	RequestId string `agentio:"requestId"`
+	RequestID string `agentio:"requestId"`
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Output format: text or json (default: text)
@@ -145,7 +145,7 @@ type RevolutCounterpartiesGetParams struct {
 	// Output format: text or json (default: text)
 	Format string `agentio:"format"`
 	// Counterparty ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutCounterpartiesGet = &commandSpec{Path: []string{"revolut", "counterparties", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -189,7 +189,7 @@ type RevolutCounterpartiesDeleteParams struct {
 	// Skip the confirmation prompt
 	Force *bool `agentio:"force"`
 	// Counterparty ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutCounterpartiesDelete = &commandSpec{Path: []string{"revolut", "counterparties", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -213,7 +213,7 @@ type RevolutDraftsGetParams struct {
 	// Output format: text or json (default: text)
 	Format string `agentio:"format"`
 	// Payment draft ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutDraftsGet = &commandSpec{Path: []string{"revolut", "drafts", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -225,7 +225,7 @@ type RevolutDraftsDeleteParams struct {
 	// Skip the confirmation prompt
 	Force *bool `agentio:"force"`
 	// Payment draft ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutDraftsDelete = &commandSpec{Path: []string{"revolut", "drafts", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -251,7 +251,7 @@ type RevolutLinksGetParams struct {
 	// Output format: text or json (default: text)
 	Format string `agentio:"format"`
 	// Payout link ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutLinksGet = &commandSpec{Path: []string{"revolut", "links", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -263,7 +263,7 @@ type RevolutLinksCancelParams struct {
 	// Skip the confirmation prompt
 	Force *bool `agentio:"force"`
 	// Payout link ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specRevolutLinksCancel = &commandSpec{Path: []string{"revolut", "links", "cancel"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -311,11 +311,11 @@ type RevolutProfileAddParams struct {
 	// production or sandbox
 	Environment string `agentio:"environment"`
 	// Client ID issued by Revolut
-	ClientId string `agentio:"clientId"`
+	ClientID string `agentio:"clientId"`
 	// Path to the PEM private key matching your uploaded certificate
 	PrivateKey string `agentio:"privateKey"`
 	// OAuth redirect URI registered with Revolut
-	RedirectUri string `agentio:"redirectUri"`
+	RedirectURI string `agentio:"redirectUri"`
 	// Create as read-only profile (blocks write operations)
 	ReadOnly *bool `agentio:"readOnly"`
 }

@@ -21,7 +21,7 @@ type GslidesMetadataParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Presentation ID or URL (required)
-	IdOrUrl string `agentio:"idOrUrl"`
+	IDOrURL string `agentio:"idOrUrl"`
 }
 
 var specGslidesMetadata = &commandSpec{Path: []string{"gslides", "metadata"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
@@ -33,7 +33,7 @@ type GslidesGetParams struct {
 	// Zero-based slide index to read (omit for all slides)
 	Slide string `agentio:"slide"`
 	// Presentation ID or URL (required)
-	IdOrUrl string `agentio:"idOrUrl"`
+	IDOrURL string `agentio:"idOrUrl"`
 }
 
 var specGslidesGet = &commandSpec{Path: []string{"gslides", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "slide", Flag: "--slide"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
@@ -47,7 +47,7 @@ type GslidesExportParams struct {
 	// Export format: pptx, pdf, or odp (default: pptx)
 	Format string `agentio:"format"`
 	// Presentation ID or URL (required)
-	IdOrUrl string `agentio:"idOrUrl"`
+	IDOrURL string `agentio:"idOrUrl"`
 }
 
 var specGslidesExport = &commandSpec{Path: []string{"gslides", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}
@@ -69,7 +69,7 @@ type GslidesCopyParams struct {
 	// Destination folder ID
 	Parent string `agentio:"parent"`
 	// Presentation ID or URL (required)
-	IdOrUrl string `agentio:"idOrUrl"`
+	IDOrURL string `agentio:"idOrUrl"`
 	// New presentation title (required)
 	Title string `agentio:"title"`
 }
@@ -81,11 +81,11 @@ type GslidesBatchParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Inline JSON array of Request objects
-	RequestsJson string `agentio:"requestsJson"`
+	RequestsJSON string `agentio:"requestsJson"`
 	// Path to a JSON file containing the requests array
 	File string `agentio:"file"`
 	// Presentation ID or URL (required)
-	IdOrUrl string `agentio:"idOrUrl"`
+	IDOrURL string `agentio:"idOrUrl"`
 }
 
 var specGslidesBatch = &commandSpec{Path: []string{"gslides", "batch"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "requestsJson", Flag: "--requests-json"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindArgument, Key: "idOrUrl", Required: true}}}

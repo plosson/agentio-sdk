@@ -33,7 +33,7 @@ type GcalEventsParams struct {
 	// Show tomorrow's events only
 	Tomorrow *bool `agentio:"tomorrow"`
 	// Calendar ID (default: primary)
-	CalendarId string `agentio:"calendarId"`
+	CalendarID string `agentio:"calendarId"`
 }
 
 var specGcalEvents = &commandSpec{Path: []string{"gcal", "events"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "days", Flag: "--days"}, {Kind: kindValue, Key: "query", Flag: "--query"}, {Kind: kindSwitch, Key: "today", On: "--today"}, {Kind: kindSwitch, Key: "tomorrow", On: "--tomorrow"}, {Kind: kindArgument, Key: "calendarId"}}}
@@ -43,9 +43,9 @@ type GcalGetParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Calendar ID (required)
-	CalendarId string `agentio:"calendarId"`
+	CalendarID string `agentio:"calendarId"`
 	// Event ID (required)
-	EventId string `agentio:"eventId"`
+	EventID string `agentio:"eventId"`
 }
 
 var specGcalGet = &commandSpec{Path: []string{"gcal", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
@@ -85,7 +85,7 @@ type GcalCreateParams struct {
 	// Create Google Meet link
 	WithMeet *bool `agentio:"withMeet"`
 	// Calendar ID (default: primary)
-	CalendarId string `agentio:"calendarId"`
+	CalendarID string `agentio:"calendarId"`
 }
 
 var specGcalCreate = &commandSpec{Path: []string{"gcal", "create"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "summary", Flag: "--summary", Required: true}, {Kind: kindValue, Key: "from", Flag: "--from", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "location", Flag: "--location"}, {Kind: kindValue, Key: "attendee", Flag: "--attendee", Variadic: true}, {Kind: kindValue, Key: "rrule", Flag: "--rrule", Variadic: true}, {Kind: kindValue, Key: "timezone", Flag: "--timezone"}, {Kind: kindValue, Key: "reminder", Flag: "--reminder", Variadic: true}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "visibility", Flag: "--visibility"}, {Kind: kindValue, Key: "showAs", Flag: "--show-as"}, {Kind: kindValue, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: kindSwitch, Key: "allDay", On: "--all-day"}, {Kind: kindSwitch, Key: "withMeet", On: "--with-meet"}, {Kind: kindArgument, Key: "calendarId"}}}
@@ -123,9 +123,9 @@ type GcalUpdateParams struct {
 	// Convert to all-day event
 	AllDay *bool `agentio:"allDay"`
 	// Calendar ID (required)
-	CalendarId string `agentio:"calendarId"`
+	CalendarID string `agentio:"calendarId"`
 	// Event ID (required)
-	EventId string `agentio:"eventId"`
+	EventID string `agentio:"eventId"`
 }
 
 var specGcalUpdate = &commandSpec{Path: []string{"gcal", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "summary", Flag: "--summary"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "location", Flag: "--location"}, {Kind: kindValue, Key: "attendee", Flag: "--attendee", Variadic: true}, {Kind: kindValue, Key: "addAttendee", Flag: "--add-attendee", Variadic: true}, {Kind: kindValue, Key: "rrule", Flag: "--rrule", Variadic: true}, {Kind: kindValue, Key: "timezone", Flag: "--timezone"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "visibility", Flag: "--visibility"}, {Kind: kindValue, Key: "showAs", Flag: "--show-as"}, {Kind: kindValue, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: kindSwitch, Key: "allDay", On: "--all-day"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
@@ -137,9 +137,9 @@ type GcalDeleteParams struct {
 	// Send notifications: all, externalOnly, none (default: all)
 	SendUpdates string `agentio:"sendUpdates"`
 	// Calendar ID (required)
-	CalendarId string `agentio:"calendarId"`
+	CalendarID string `agentio:"calendarId"`
 	// Event ID (required)
-	EventId string `agentio:"eventId"`
+	EventID string `agentio:"eventId"`
 }
 
 var specGcalDelete = &commandSpec{Path: []string{"gcal", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "sendUpdates", Flag: "--send-updates"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
@@ -171,9 +171,9 @@ type GcalRespondParams struct {
 	// Optional comment
 	Comment string `agentio:"comment"`
 	// Calendar ID (required)
-	CalendarId string `agentio:"calendarId"`
+	CalendarID string `agentio:"calendarId"`
 	// Event ID (required)
-	EventId string `agentio:"eventId"`
+	EventID string `agentio:"eventId"`
 }
 
 var specGcalRespond = &commandSpec{Path: []string{"gcal", "respond"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "status", Flag: "--status", Required: true}, {Kind: kindValue, Key: "comment", Flag: "--comment"}, {Kind: kindArgument, Key: "calendarId", Required: true}, {Kind: kindArgument, Key: "eventId", Required: true}}}
@@ -187,7 +187,7 @@ type GcalFreebusyParams struct {
 	// End time (RFC3339) (required)
 	To string `agentio:"to"`
 	// Comma-separated calendar IDs (required)
-	CalendarIds string `agentio:"calendarIds"`
+	CalendarIDs string `agentio:"calendarIds"`
 }
 
 var specGcalFreebusy = &commandSpec{Path: []string{"gcal", "freebusy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "from", Flag: "--from", Required: true}, {Kind: kindValue, Key: "to", Flag: "--to", Required: true}, {Kind: kindArgument, Key: "calendarIds", Required: true}}}

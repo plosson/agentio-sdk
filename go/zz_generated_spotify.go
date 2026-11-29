@@ -9,7 +9,7 @@ type SpotifyAccountParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyAccount = &commandSpec{Path: []string{"spotify", "account"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -29,7 +29,7 @@ type SpotifySearchParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Search query (supports artist:, album:, year:, genre:, …) (required)
 	Query string `agentio:"query"`
 }
@@ -43,9 +43,9 @@ type SpotifyGetParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Spotify URI, open.spotify.com URL, or bare ID with --type (required)
-	UriOrUrl string `agentio:"uriOrUrl"`
+	URIOrURL string `agentio:"uriOrUrl"`
 }
 
 var specSpotifyGet = &commandSpec{Path: []string{"spotify", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}, {Kind: kindArgument, Key: "uriOrUrl", Required: true}}}
@@ -61,7 +61,7 @@ type SpotifyAlbumTracksParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Album URI, URL, ID, or name-not-supported (required)
 	Album string `agentio:"album"`
 }
@@ -81,7 +81,7 @@ type SpotifyArtistAlbumsParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Artist URI, URL, or ID (required)
 	Artist string `agentio:"artist"`
 }
@@ -99,7 +99,7 @@ type SpotifyShowEpisodesParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Show URI, URL, or ID (required)
 	Show string `agentio:"show"`
 }
@@ -117,7 +117,7 @@ type SpotifyAudiobookChaptersParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Audiobook URI, URL, or ID (required)
 	Audiobook string `agentio:"audiobook"`
 }
@@ -139,7 +139,7 @@ type SpotifyPlaylistListParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyPlaylistList = &commandSpec{Path: []string{"spotify", "playlist", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "owned", On: "--owned"}, {Kind: kindSwitch, Key: "collaborative", On: "--collaborative"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -149,7 +149,7 @@ type SpotifyPlaylistFindParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Case-insensitive text to match (required)
 	Text string `agentio:"text"`
 }
@@ -161,7 +161,7 @@ type SpotifyPlaylistGetParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Playlist URI, URL, ID, or name (required)
 	Playlist string `agentio:"playlist"`
 }
@@ -179,7 +179,7 @@ type SpotifyPlaylistItemsParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Playlist URI, URL, ID, or name (required)
 	Playlist string `agentio:"playlist"`
 }
@@ -347,7 +347,7 @@ type SpotifyLibraryListParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyLibraryList = &commandSpec{Path: []string{"spotify", "library", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "type", Flag: "--type"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -361,7 +361,7 @@ type SpotifyLibrarySearchParams struct {
 	// Also search items inside owned/collaborative playlists
 	InPlaylists *bool `agentio:"inPlaylists"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 	// Case- and accent-insensitive text (required)
 	Text string `agentio:"text"`
 }
@@ -409,7 +409,7 @@ type SpotifyHistoryParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyHistory = &commandSpec{Path: []string{"spotify", "history"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "after", Flag: "--after"}, {Kind: kindValue, Key: "before", Flag: "--before"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -427,7 +427,7 @@ type SpotifyTopTracksParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyTopTracks = &commandSpec{Path: []string{"spotify", "top", "tracks"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "range", Flag: "--range"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -445,7 +445,7 @@ type SpotifyTopArtistsParams struct {
 	// Fetch all pages (hard cap 10000)
 	All *bool `agentio:"all"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyTopArtists = &commandSpec{Path: []string{"spotify", "top", "artists"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "range", Flag: "--range"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "offset", Flag: "--offset"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "all", On: "--all"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -455,7 +455,7 @@ type SpotifyPlayerStatusParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyPlayerStatus = &commandSpec{Path: []string{"spotify", "player", "status"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -465,7 +465,7 @@ type SpotifyPlayerDevicesParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyPlayerDevices = &commandSpec{Path: []string{"spotify", "player", "devices"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -571,7 +571,7 @@ type SpotifyPlayerQueueParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Print one Spotify URI per line
-	UrisOnly *bool `agentio:"urisOnly"`
+	URIsOnly *bool `agentio:"urisOnly"`
 }
 
 var specSpotifyPlayerQueue = &commandSpec{Path: []string{"spotify", "player", "queue"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "urisOnly", On: "--uris-only"}}}
@@ -641,7 +641,7 @@ type SpotifyProfileAddParams struct {
 	// Profile name (defaults to Spotify user ID)
 	Profile string `agentio:"profile"`
 	// Client ID from the Spotify Developer Dashboard
-	ClientId string `agentio:"clientId"`
+	ClientID string `agentio:"clientId"`
 	// Request read scopes only; block writes and playback control
 	ReadOnly *bool `agentio:"readOnly"`
 	// Print the authorisation URL and paste the redirect URL back

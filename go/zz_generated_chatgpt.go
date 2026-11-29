@@ -61,7 +61,7 @@ type ChatgptProfileAddParams struct {
 	// chatgpt (sign in in the browser) or apiKey
 	Method string `agentio:"method"`
 	// OpenAI API key; implies --method apiKey
-	ApiKey string `agentio:"apiKey"`
+	APIKey string `agentio:"apiKey"`
 	// Default model
 	Model string `agentio:"model"`
 	// Profile name (default: default)

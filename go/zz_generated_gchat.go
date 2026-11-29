@@ -13,7 +13,7 @@ type GchatSendParams struct {
 	// Thread ID (optional)
 	Thread string `agentio:"thread"`
 	// Send rich message from JSON file (or stdin if no file specified)
-	Json *string `agentio:"json"`
+	JSON *string `agentio:"json"`
 	// File to attach (repeatable, OAuth profiles only)
 	Attachment []string `agentio:"attachment"`
 	// Message text (or pipe via stdin)
@@ -51,7 +51,7 @@ type GchatGetParams struct {
 	// Output format: text or json (default: text)
 	Format string `agentio:"format"`
 	// Message ID (9876543210 or spaces/AAAA1234/messages/9876543210) (required)
-	MessageId string `agentio:"messageId"`
+	MessageID string `agentio:"messageId"`
 }
 
 var specGchatGet = &commandSpec{Path: []string{"gchat", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "space", Flag: "--space", Required: true}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
@@ -115,7 +115,7 @@ type GchatUserParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// User ID (e.g. "123456789" or "users/123456789") (required)
-	UserId string `agentio:"userId"`
+	UserID string `agentio:"userId"`
 }
 
 var specGchatUser = &commandSpec{Path: []string{"gchat", "user"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "userId", Required: true}}}

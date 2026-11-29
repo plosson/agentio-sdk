@@ -23,7 +23,7 @@ type MetubeGetParams struct {
 	// Only queue the downloads and print their ids; save them later with fetch
 	Wait *bool `agentio:"wait"`
 	// Links to videos or playlists (required)
-	Url []string `agentio:"url"`
+	URL []string `agentio:"url"`
 }
 
 var specMetubeGet = &commandSpec{Path: []string{"metube", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "quality", Flag: "--quality"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "audio", On: "--audio"}, {Kind: kindSwitch, Key: "keep", On: "--keep"}, {Kind: kindSwitch, Key: "wait", Off: "--no-wait"}, {Kind: kindArgument, Key: "url", Required: true, Variadic: true}}}
@@ -49,7 +49,7 @@ type MetubeStatusParams struct {
 	// Keep watching until it is finished or failed, with progress on stderr
 	Follow *bool `agentio:"follow"`
 	// The video id or the key shown by list (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specMetubeStatus = &commandSpec{Path: []string{"metube", "status"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "follow", On: "--follow"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -63,7 +63,7 @@ type MetubeFetchParams struct {
 	// Keep the files on the server too
 	Keep *bool `agentio:"keep"`
 	// Video ids or keys shown by list (required)
-	Id []string `agentio:"id"`
+	ID []string `agentio:"id"`
 }
 
 var specMetubeFetch = &commandSpec{Path: []string{"metube", "fetch"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "keep", On: "--keep"}, {Kind: kindArgument, Key: "id", Required: true, Variadic: true}}}
@@ -73,7 +73,7 @@ type MetubeDeleteParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Video ids or keys shown by list (required)
-	Id []string `agentio:"id"`
+	ID []string `agentio:"id"`
 }
 
 var specMetubeDelete = &commandSpec{Path: []string{"metube", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true, Variadic: true}}}
@@ -129,7 +129,7 @@ var specMetubeProfileRemove = &commandSpec{Path: []string{"metube", "profile", "
 // MetubeProfileAddParams are the parameters of `agentio metube profile add`.
 type MetubeProfileAddParams struct {
 	// Server URL (asked for when absent)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// HTTP basic auth user (asked for when absent; empty for none)
 	Username string `agentio:"username"`
 	// HTTP basic auth password (asked for when absent, which keeps it out of shell history)

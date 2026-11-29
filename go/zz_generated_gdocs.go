@@ -13,7 +13,7 @@ type GdocsGetParams struct {
 	// Output file path (required for docx, optional for markdown)
 	Output string `agentio:"output"`
 	// Document ID or URL (required)
-	DocIdOrUrl string `agentio:"docIdOrUrl"`
+	DocIDOrURL string `agentio:"docIdOrUrl"`
 }
 
 var specGdocsGet = &commandSpec{Path: []string{"gdocs", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
@@ -45,7 +45,7 @@ type GdocsUpdateParams struct {
 	// Replace even when content is empty, or the document has tabs, suggestions or open comments
 	Force *bool `agentio:"force"`
 	// Document ID or URL (required)
-	DocIdOrUrl string `agentio:"docIdOrUrl"`
+	DocIDOrURL string `agentio:"docIdOrUrl"`
 }
 
 var specGdocsUpdate = &commandSpec{Path: []string{"gdocs", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "content", Flag: "--content"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
@@ -71,7 +71,7 @@ type GdocsStructureParams struct {
 	// Include the content of every tab under .tabs[]
 	AllTabs *bool `agentio:"allTabs"`
 	// Document ID or URL (required)
-	DocIdOrUrl string `agentio:"docIdOrUrl"`
+	DocIDOrURL string `agentio:"docIdOrUrl"`
 }
 
 var specGdocsStructure = &commandSpec{Path: []string{"gdocs", "structure"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "tab", Flag: "--tab"}, {Kind: kindSwitch, Key: "allTabs", On: "--all-tabs"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
@@ -81,7 +81,7 @@ type GdocsTabsParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document ID or URL (required)
-	DocIdOrUrl string `agentio:"docIdOrUrl"`
+	DocIDOrURL string `agentio:"docIdOrUrl"`
 }
 
 var specGdocsTabs = &commandSpec{Path: []string{"gdocs", "tabs"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}
@@ -91,11 +91,11 @@ type GdocsBatchParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Inline JSON array of batchUpdate requests
-	RequestsJson string `agentio:"requestsJson"`
+	RequestsJSON string `agentio:"requestsJson"`
 	// Path to a JSON file containing the requests array
 	File string `agentio:"file"`
 	// Document ID or URL (required)
-	DocIdOrUrl string `agentio:"docIdOrUrl"`
+	DocIDOrURL string `agentio:"docIdOrUrl"`
 }
 
 var specGdocsBatch = &commandSpec{Path: []string{"gdocs", "batch"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "requestsJson", Flag: "--requests-json"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindArgument, Key: "docIdOrUrl", Required: true}}}

@@ -16,13 +16,13 @@ var loginSpec = &commandSpec{
 }
 
 type loginParams struct {
-	HubUrl string `agentio:"hubUrl"`
+	HubURL string `agentio:"hubUrl"`
 }
 
 func startLogin(t *testing.T, how string, spec *commandSpec, extra ...string) *EventHandle {
 	t.Helper()
 	r := testRunner(t, WithEnv(append(append(os.Environ(), "FAKE_LOGIN="+how), extra...)))
-	h, err := r.events(context.Background(), spec, loginParams{HubUrl: "https://hub"}, nil)
+	h, err := r.events(context.Background(), spec, loginParams{HubURL: "https://hub"}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -128,7 +128,7 @@ func TestEventsCancelTimeoutAbortKillAgentio(t *testing.T) {
 
 	pid2 := filepath.Join(t.TempDir(), "pid")
 	r := testRunner(t, WithTimeout(300*time.Millisecond), WithEnv(append(os.Environ(), "FAKE_LOGIN=wait", "FAKE_PID_FILE="+pid2)))
-	h, _ = r.events(ctx, loginSpec, loginParams{HubUrl: "https://hub"}, nil)
+	h, _ = r.events(ctx, loginSpec, loginParams{HubURL: "https://hub"}, nil)
 	if _, err := h.Done(ctx); codeOf(t, err) != "TIMEOUT" {
 		t.Fatalf("timeout: %v", err)
 	}
@@ -137,7 +137,7 @@ func TestEventsCancelTimeoutAbortKillAgentio(t *testing.T) {
 	pid3 := filepath.Join(t.TempDir(), "pid")
 	r = testRunner(t, WithEnv(append(os.Environ(), "FAKE_LOGIN=wait", "FAKE_PID_FILE="+pid3)))
 	parent, cancel := context.WithCancel(ctx)
-	h, _ = r.events(parent, loginSpec, loginParams{HubUrl: "https://hub"}, nil)
+	h, _ = r.events(parent, loginSpec, loginParams{HubURL: "https://hub"}, nil)
 	go func() { time.Sleep(300 * time.Millisecond); cancel() }()
 	if _, err := h.Done(ctx); codeOf(t, err) != "ABORTED" {
 		t.Fatalf("abort: %v", err)
@@ -157,11 +157,11 @@ func TestEventsDoneHonoursItsOwnContext(t *testing.T) {
 
 func TestEventsRefusals(t *testing.T) {
 	r := newRunner("9.9.9", WithBin("/nonexistent/agentio"), WithVersionCheck(false), WithToken("agio1.t"))
-	if _, err := r.events(context.Background(), loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "CONFIG_ERROR" {
+	if _, err := r.events(context.Background(), loginSpec, loginParams{HubURL: "https://hub"}, nil); codeOf(t, err) != "CONFIG_ERROR" {
 		t.Fatalf("login with a token: %v", err)
 	}
 	r = newRunner("9.9.9", WithBin("/nonexistent/agentio"), WithVersionCheck(false))
-	if _, err := r.events(context.Background(), loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "AGENTIO_NOT_FOUND" {
+	if _, err := r.events(context.Background(), loginSpec, loginParams{HubURL: "https://hub"}, nil); codeOf(t, err) != "AGENTIO_NOT_FOUND" {
 		t.Fatalf("missing agentio: %v", err)
 	}
 	if _, err := r.events(context.Background(), loginSpec, loginParams{}, nil); codeOf(t, err) != "INVALID_PARAMS" {
@@ -173,12 +173,12 @@ func TestEventsContextAlreadyDone(t *testing.T) {
 	r := testRunner(t)
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, err := r.events(ctx, loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "ABORTED" {
+	if _, err := r.events(ctx, loginSpec, loginParams{HubURL: "https://hub"}, nil); codeOf(t, err) != "ABORTED" {
 		t.Fatalf("cancelled context: %v", err)
 	}
 	expired, cancel2 := context.WithDeadline(context.Background(), time.Now().Add(-time.Second))
 	defer cancel2()
-	if _, err := r.events(expired, loginSpec, loginParams{HubUrl: "https://hub"}, nil); codeOf(t, err) != "TIMEOUT" {
+	if _, err := r.events(expired, loginSpec, loginParams{HubURL: "https://hub"}, nil); codeOf(t, err) != "TIMEOUT" {
 		t.Fatalf("expired context: %v", err)
 	}
 }

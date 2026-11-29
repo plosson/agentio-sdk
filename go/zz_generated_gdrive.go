@@ -49,7 +49,7 @@ type GdriveGetParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdriveGet = &commandSpec{Path: []string{"gdrive", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
@@ -81,7 +81,7 @@ type GdriveDownloadParams struct {
 	// Export format for Google Workspace files (pdf, docx, xlsx, csv, pptx, txt, etc.)
 	Export string `agentio:"export"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdriveDownload = &commandSpec{Path: []string{"gdrive", "download"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "export", Flag: "--export"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
@@ -115,7 +115,7 @@ type GdriveCopyParams struct {
 	// Destination folder ID (default: same as source)
 	Folder string `agentio:"folder"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdriveCopy = &commandSpec{Path: []string{"gdrive", "copy"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
@@ -137,7 +137,7 @@ type GdriveRenameParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// File or folder ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 	// New name (required)
 	NewName string `agentio:"newName"`
 }
@@ -157,7 +157,7 @@ type GdriveMoveParams struct {
 	// Look up current parents and report what would move, without moving
 	DryRun *bool `agentio:"dryRun"`
 	// File/folder IDs or URLs; with two and no --to, the second is the destination
-	Ids []string `agentio:"ids"`
+	IDs []string `agentio:"ids"`
 }
 
 var specGdriveMove = &commandSpec{Path: []string{"gdrive", "move"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to"}, {Kind: kindValue, Key: "batch", Flag: "--batch"}, {Kind: kindValue, Key: "chunk", Flag: "--chunk"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "ids", Variadic: true}}}
@@ -179,7 +179,7 @@ type GdriveShortcutParams struct {
 	// Check that targets and parents are accessible, without creating anything
 	DryRun *bool `agentio:"dryRun"`
 	// File or folder to point at (yours or shared with you)
-	TargetIdOrUrl string `agentio:"targetIdOrUrl"`
+	TargetIDOrURL string `agentio:"targetIdOrUrl"`
 }
 
 var specGdriveShortcut = &commandSpec{Path: []string{"gdrive", "shortcut"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "parent", Flag: "--parent"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "batch", Flag: "--batch"}, {Kind: kindValue, Key: "chunk", Flag: "--chunk"}, {Kind: kindSwitch, Key: "allowDuplicates", On: "--allow-duplicates"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "targetIdOrUrl"}}}
@@ -189,7 +189,7 @@ type GdriveTrashParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdriveTrash = &commandSpec{Path: []string{"gdrive", "trash"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
@@ -199,7 +199,7 @@ type GdrivePermissionsParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdrivePermissions = &commandSpec{Path: []string{"gdrive", "permissions"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
@@ -225,7 +225,7 @@ type GdriveShareParams struct {
 	// Make file findable via search (only with --anyone)
 	AllowDiscovery *bool `agentio:"allowDiscovery"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdriveShare = &commandSpec{Path: []string{"gdrive", "share"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "user", Flag: "--user"}, {Kind: kindValue, Key: "domain", Flag: "--domain"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "role", Flag: "--role"}, {Kind: kindValue, Key: "message", Flag: "--message"}, {Kind: kindSwitch, Key: "anyone", On: "--anyone"}, {Kind: kindSwitch, Key: "notify", On: "--notify"}, {Kind: kindSwitch, Key: "allowDiscovery", On: "--allow-discovery"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}
@@ -235,11 +235,11 @@ type GdriveUnshareParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Permission ID to remove
-	PermissionId string `agentio:"permissionId"`
+	PermissionID string `agentio:"permissionId"`
 	// Remove the anyone-with-link permission
 	Anyone *bool `agentio:"anyone"`
 	// File ID or URL (required)
-	FileIdOrUrl string `agentio:"fileIdOrUrl"`
+	FileIDOrURL string `agentio:"fileIdOrUrl"`
 }
 
 var specGdriveUnshare = &commandSpec{Path: []string{"gdrive", "unshare"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "permissionId", Flag: "--permission-id"}, {Kind: kindSwitch, Key: "anyone", On: "--anyone"}, {Kind: kindArgument, Key: "fileIdOrUrl", Required: true}}}

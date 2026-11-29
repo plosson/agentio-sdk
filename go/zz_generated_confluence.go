@@ -23,7 +23,7 @@ type ConfluencePagesParams struct {
 	// Filter by space key
 	Space string `agentio:"space"`
 	// Filter by space id
-	SpaceId string `agentio:"spaceId"`
+	SpaceID string `agentio:"spaceId"`
 	// Filter by parent page id
 	Parent string `agentio:"parent"`
 	// Maximum number of pages (default: 25)
@@ -39,7 +39,7 @@ type ConfluenceGetParams struct {
 	// Body format (storage|atlas_doc_format|view) (default: storage)
 	Format string `agentio:"format"`
 	// Page ID (required)
-	PageId string `agentio:"pageId"`
+	PageID string `agentio:"pageId"`
 }
 
 var specConfluenceGet = &commandSpec{Path: []string{"confluence", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "pageId", Required: true}}}
@@ -71,7 +71,7 @@ type ConfluenceCreateParams struct {
 	// Space key (or use --space-id)
 	Space string `agentio:"space"`
 	// Space id (or use --space)
-	SpaceId string `agentio:"spaceId"`
+	SpaceID string `agentio:"spaceId"`
 	// Parent page id
 	Parent string `agentio:"parent"`
 	// Page body (or pipe via stdin)
@@ -89,7 +89,7 @@ type ConfluenceUpdateParams struct {
 	// Page body (or pipe via stdin)
 	Content string `agentio:"content"`
 	// Page ID (required)
-	PageId string `agentio:"pageId"`
+	PageID string `agentio:"pageId"`
 }
 
 var specConfluenceUpdate = &commandSpec{Path: []string{"confluence", "update"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "content", Flag: "--content"}, {Kind: kindArgument, Key: "pageId", Required: true}}}
@@ -99,7 +99,7 @@ type ConfluenceCommentsParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Page ID (required)
-	PageId string `agentio:"pageId"`
+	PageID string `agentio:"pageId"`
 }
 
 var specConfluenceComments = &commandSpec{Path: []string{"confluence", "comments"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "pageId", Required: true}}}
@@ -109,7 +109,7 @@ type ConfluenceCommentParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Page ID (required)
-	PageId string `agentio:"pageId"`
+	PageID string `agentio:"pageId"`
 	// Comment body (or pipe via stdin)
 	Body string `agentio:"body"`
 }

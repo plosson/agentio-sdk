@@ -11,7 +11,7 @@ type RssArticlesParams struct {
 	// Only articles after this date (YYYY-MM-DD)
 	Since string `agentio:"since"`
 	// Blog URL (feed will be auto-discovered) (required)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 }
 
 var specRssArticles = &commandSpec{Path: []string{"rss", "articles"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindArgument, Key: "url", Required: true}}}
@@ -19,9 +19,9 @@ var specRssArticles = &commandSpec{Path: []string{"rss", "articles"}, Output: "t
 // RssGetParams are the parameters of `agentio rss get`.
 type RssGetParams struct {
 	// Blog URL (feed will be auto-discovered) (required)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// Article ID or URL (required)
-	ArticleId string `agentio:"articleId"`
+	ArticleID string `agentio:"articleId"`
 }
 
 var specRssGet = &commandSpec{Path: []string{"rss", "get"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "url", Required: true}, {Kind: kindArgument, Key: "articleId", Required: true}}}
@@ -29,7 +29,7 @@ var specRssGet = &commandSpec{Path: []string{"rss", "get"}, Output: "text", Para
 // RssInfoParams are the parameters of `agentio rss info`.
 type RssInfoParams struct {
 	// Blog URL (feed will be auto-discovered) (required)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 }
 
 var specRssInfo = &commandSpec{Path: []string{"rss", "info"}, Output: "text", Params: []paramSpec{{Kind: kindArgument, Key: "url", Required: true}}}

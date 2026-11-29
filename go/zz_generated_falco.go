@@ -25,9 +25,9 @@ type FalcoPeppolGetParams struct {
 	// File, directory, or "-" for stdout (default: <id>.xml)
 	Output string `agentio:"output"`
 	// Also write a PDF next to the XML
-	ExtractPdf *bool `agentio:"extractPdf"`
+	ExtractPDF *bool `agentio:"extractPdf"`
 	// Peppol document ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specFalcoPeppolGet = &commandSpec{Path: []string{"falco", "peppol", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindSwitch, Key: "extractPdf", On: "--extract-pdf"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -43,7 +43,7 @@ type FalcoPeppolSyncParams struct {
 	// Only documents whose supplier name or VAT number contains this
 	Sender string `agentio:"sender"`
 	// Ensure a PDF exists for every document
-	ExtractPdf *bool `agentio:"extractPdf"`
+	ExtractPDF *bool `agentio:"extractPdf"`
 	// Re-download documents already on disk
 	Force *bool `agentio:"force"`
 }

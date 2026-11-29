@@ -21,7 +21,7 @@ type GscriptMetadataParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Script project ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specGscriptMetadata = &commandSpec{Path: []string{"gscript", "metadata"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -45,7 +45,7 @@ type GscriptDeleteParams struct {
 	// Skip confirmation
 	Force *bool `agentio:"force"`
 	// Script project ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specGscriptDelete = &commandSpec{Path: []string{"gscript", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "force", On: "--force"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -57,7 +57,7 @@ type GscriptPullParams struct {
 	// Overwrite a directory whose .clasp.json points to a different scriptId
 	Force *bool `agentio:"force"`
 	// Script project ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// Local directory (default: cwd)
 	Dir string `agentio:"dir"`
 }
@@ -67,7 +67,7 @@ var specGscriptPull = &commandSpec{Path: []string{"gscript", "pull"}, Output: "t
 // GscriptPushParams are the parameters of `agentio gscript push`.
 type GscriptPushParams struct {
 	// Override scriptId from .clasp.json
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Local directory (default: cwd)
@@ -81,7 +81,7 @@ type GscriptGetParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Script project ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// File name (with or without extension, e.g. Code or Code.gs) (required)
 	File string `agentio:"file"`
 }
@@ -97,7 +97,7 @@ type GscriptPutParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Script project ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// File name (with or without extension) (required)
 	File string `agentio:"file"`
 }

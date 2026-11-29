@@ -11,7 +11,7 @@ type MemoryAddParams struct {
 	// Id of the document the text comes from, such as a Google Drive file id (required)
 	Ref string `agentio:"ref"`
 	// Link to the document
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// The text or facts to remember; - (or no --text) reads stdin
 	Text string `agentio:"text"`
 	// Group (namespace) to store it in (default: the profile's default group)
@@ -129,7 +129,7 @@ var specMemoryProfileRemove = &commandSpec{Path: []string{"memory", "profile", "
 // MemoryProfileAddParams are the parameters of `agentio memory profile add`.
 type MemoryProfileAddParams struct {
 	// Graphiti server URL (asked for when absent)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// Default group (namespace) for commands without --group
 	Group string `agentio:"group"`
 	// Profile name (defaults to the server's host name)

@@ -9,7 +9,7 @@ type SlackSendParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Send Block Kit message from JSON file (or stdin if no file specified)
-	Json *string `agentio:"json"`
+	JSON *string `agentio:"json"`
 	// User-token profiles: #channel or channel id, or a member to DM as @handle, email or user id
 	Channel string `agentio:"channel"`
 	// Message text (or pipe via stdin)

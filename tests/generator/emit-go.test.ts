@@ -39,11 +39,11 @@ func usage() {
 	_, _ = c.Picsi.Swap(ctx, PicsiSwapParams{Source: "a", Target: "b", Output: "o.png", Dax: Bool(false), FixHairline: Bool(true)})
 	_, _ = c.Gdrive.Put(ctx, GdrivePutParams{File: "x", Mode: "move", Names: []string{"a", "b"}, Title: String(""), Tag: []string{"t"}})
 	_, _ = c.Gmail.Draft.Run(ctx, GmailDraftParams{To: "a@b.example", Cc: []string{"x@y"}})
-	_, _ = c.Gmail.Draft.Delete(ctx, GmailDraftDeleteParams{DraftId: "d1"})
-	_, _ = c.Kite.Delete(ctx, KiteDeleteParams{Id: "k"})
+	_, _ = c.Gmail.Draft.Delete(ctx, GmailDraftDeleteParams{DraftID: "d1"})
+	_, _ = c.Kite.Delete(ctx, KiteDeleteParams{ID: "k"})
 	_, _ = c.Gmail.Profile.Update(ctx, GmailProfileUpdateParams{ReadOnly: Bool(false)})
-	_, _ = c.Slack.Send(ctx, SlackSendParams{Json: String("blocks.json"), Channel: "#x"})
-	h, err := c.Login(ctx, LoginParams{HubUrl: "https://hub", Browser: Bool(false)})
+	_, _ = c.Slack.Send(ctx, SlackSendParams{JSON: String("blocks.json"), Channel: "#x"})
+	h, err := c.Login(ctx, LoginParams{HubURL: "https://hub", Browser: Bool(false)})
 	if err == nil {
 		_, _ = h.Code(ctx)
 		_, _ = h.Done(ctx)
@@ -98,6 +98,49 @@ describe('emitGo', () => {
 
   test('zz_generated_gmail.go', () => {
     expect(formatGo(files.get('zz_generated_gmail.go')!)).toMatchSnapshot();
+  });
+});
+
+describe('Go initialisms', () => {
+  const opt = (flag: string) => ({ flags: `--${flag} <v>`, description: '', long: `--${flag}`, takesValue: 'required', valueName: 'v' });
+  const emitWith = (commands: Record<string, unknown>[]) => {
+    const def = fixture();
+    def.commands = commands.map((c) => ({ description: '', group: 'service', output: 'text', arguments: [], argumentDetails: [], options: [], ...c }));
+    return emitGo(buildModel(parseDefinition(def)));
+  };
+  const flags = ['hub-url', 'message-id', 'spreadsheet-id-or-url', 'identity', 'ids', 'ids-only', 'uuid', 'oauth', 'https-url', 'ipsum', 'urls', 'sqlite', 'idle', 'jsonl', 'requests-json', 'html'];
+  const out = emitWith([{ command: 'agentio sql connect', output: 'events', events: { progress: ['qr'] }, options: flags.map(opt) }]);
+  const sql = out.get('zz_generated_sql.go')!;
+
+  test('fields write whole initialism words in capitals and keep the camelCase key in the tag', () => {
+    const fields: Record<string, string> = {
+      hubUrl: 'HubURL', messageId: 'MessageID', spreadsheetIdOrUrl: 'SpreadsheetIDOrURL', identity: 'Identity', ids: 'IDs', idsOnly: 'IDsOnly',
+      uuid: 'UUID', oauth: 'Oauth', httpsUrl: 'HTTPSURL', ipsum: 'Ipsum', urls: 'URLs', sqlite: 'Sqlite', idle: 'Idle', jsonl: 'Jsonl', requestsJson: 'RequestsJSON', html: 'HTML',
+    };
+    for (const [key, field] of Object.entries(fields)) expect(sql, key).toContain(`\t${field} string \`agentio:"${key}"\`\n`);
+  });
+
+  test('services, client fields, types and event methods follow the same rule', () => {
+    expect(sql).toContain('type SQLService struct');
+    expect(sql).toContain('type SQLConnectParams struct');
+    expect(sql).toContain('var specSQLConnect = &commandSpec{Path: []string{"sql", "connect"}');
+    expect(sql).toContain('func (h SQLConnectHandle) QR(ctx context.Context)');
+    expect(sql).toContain('h.Next(ctx, "qr")');
+    expect(out.get('zz_generated_client.go')).toContain('\tSQL *SQLService\n');
+    const { out: vet, code } = build(out, {});
+    expect(vet).toBe('');
+    expect(code).toBe(0);
+  });
+
+  test('names that differ only before the initialism rule clash after it', () => {
+    expect(() => emitWith([{ command: 'agentio x', options: [opt('u-id'), opt('uid')] }])).toThrow('agentio x: parameters "uId" and "uid" both become UID');
+    expect(() => emitWith([{ command: 'agentio x u-id' }, { command: 'agentio x uid' }])).toThrow('both become UID');
+    expect(() => emitWith([{ command: 'agentio a u-id' }, { command: 'agentio a-uid' }])).toThrow('agentio a u-id and agentio a-uid would both be named AUIDParams');
+  });
+
+  test('the handle and runtime checks see the final names', () => {
+    expect(() => emitWith([{ command: 'agentio x', output: 'events', events: { progress: ['done'] } }])).toThrow('would hide the handle\'s Done');
+    expect(() => emitWith([{ command: 'agentio x', output: 'events', events: { progress: ['next'] } }])).toThrow('would hide the handle\'s Next');
   });
 });
 

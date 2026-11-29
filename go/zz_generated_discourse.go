@@ -21,7 +21,7 @@ type DiscourseGetParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Topic ID (required)
-	TopicId string `agentio:"topicId"`
+	TopicID string `agentio:"topicId"`
 }
 
 var specDiscourseGet = &commandSpec{Path: []string{"discourse", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "topicId", Required: true}}}

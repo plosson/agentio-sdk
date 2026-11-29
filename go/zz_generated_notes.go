@@ -45,7 +45,7 @@ type NotesGetParams struct {
 	// Body format: markdown, text or html (default: markdown)
 	Format string `agentio:"format"`
 	// Note id (x-coredata://…), from list or search (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specNotesGet = &commandSpec{Path: []string{"notes", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -83,7 +83,7 @@ type NotesUpdateParams struct {
 	// Move the note to this folder; it must exist
 	Folder string `agentio:"folder"`
 	// Note id (x-coredata://…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specNotesUpdate = &commandSpec{Path: []string{"notes", "update"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "folder", Flag: "--folder"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -93,7 +93,7 @@ type NotesDeleteParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Note id (x-coredata://…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specNotesDelete = &commandSpec{Path: []string{"notes", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -137,9 +137,9 @@ var specNotesProfileRemove = &commandSpec{Path: []string{"notes", "profile", "re
 // NotesProfileAddParams are the parameters of `agentio notes profile add`.
 type NotesProfileAddParams struct {
 	// Server URL (asked for when absent)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// The server's NOTES_API_KEY (asked for when absent)
-	ApiKey string `agentio:"apiKey"`
+	APIKey string `agentio:"apiKey"`
 	// Profile name (defaults to the server's host name)
 	Profile string `agentio:"profile"`
 	// Create as read-only profile (blocks write operations)

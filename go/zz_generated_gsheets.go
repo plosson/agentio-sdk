@@ -25,7 +25,7 @@ type GsheetsGetParams struct {
 	// Value render: FORMATTED_VALUE, UNFORMATTED_VALUE, or FORMULA
 	Render string `agentio:"render"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// Range in A1 notation (e.g., Sheet1!A1:B10) (required)
 	Range string `agentio:"range"`
 }
@@ -37,11 +37,11 @@ type GsheetsUpdateParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Values as JSON 2D array
-	ValuesJson string `agentio:"valuesJson"`
+	ValuesJSON string `agentio:"valuesJson"`
 	// Value input option: RAW or USER_ENTERED (default: USER_ENTERED)
 	Input string `agentio:"input"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// Range in A1 notation (e.g., Sheet1!A1:B2) (required)
 	Range string `agentio:"range"`
 	// Values (comma-separated rows, pipe-separated cells)
@@ -55,13 +55,13 @@ type GsheetsAppendParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Values as JSON 2D array
-	ValuesJson string `agentio:"valuesJson"`
+	ValuesJSON string `agentio:"valuesJson"`
 	// Value input option: RAW or USER_ENTERED (default: USER_ENTERED)
 	Input string `agentio:"input"`
 	// Insert data option: OVERWRITE or INSERT_ROWS
 	Insert string `agentio:"insert"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// Range in A1 notation (e.g., Sheet1!A:C) (required)
 	Range string `agentio:"range"`
 	// Values (comma-separated rows, pipe-separated cells)
@@ -75,7 +75,7 @@ type GsheetsClearParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// Range in A1 notation (e.g., Sheet1!A1:B10) (required)
 	Range string `agentio:"range"`
 }
@@ -117,7 +117,7 @@ type GsheetsFormatParams struct {
 	// Clear existing formatting on the range first
 	ClearFormat *bool `agentio:"clearFormat"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// Range in A1 notation (e.g., Sheet1!A1:B10) (required)
 	Range string `agentio:"range"`
 }
@@ -133,7 +133,7 @@ type GsheetsResizeParams struct {
 	// Auto-fit to content
 	Auto *bool `agentio:"auto"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// Columns (Sheet1!A:C) or rows (Sheet1!1:10) (required)
 	Range string `agentio:"range"`
 }
@@ -145,11 +145,11 @@ type GsheetsBatchParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Inline JSON array of batchUpdate requests
-	RequestsJson string `agentio:"requestsJson"`
+	RequestsJSON string `agentio:"requestsJson"`
 	// Path to a JSON file containing the requests array
 	File string `agentio:"file"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 }
 
 var specGsheetsBatch = &commandSpec{Path: []string{"gsheets", "batch"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "requestsJson", Flag: "--requests-json"}, {Kind: kindValue, Key: "file", Flag: "--file"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}}}
@@ -159,7 +159,7 @@ type GsheetsMetadataParams struct {
 	// Profile name
 	Profile string `agentio:"profile"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 }
 
 var specGsheetsMetadata = &commandSpec{Path: []string{"gsheets", "metadata"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}}}
@@ -183,7 +183,7 @@ type GsheetsCopyParams struct {
 	// Destination folder ID
 	Parent string `agentio:"parent"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 	// New spreadsheet title (required)
 	Title string `agentio:"title"`
 }
@@ -199,7 +199,7 @@ type GsheetsExportParams struct {
 	// Export format: xlsx, pdf, csv, ods, tsv (default: xlsx)
 	Format string `agentio:"format"`
 	// Spreadsheet ID or URL (required)
-	SpreadsheetIdOrUrl string `agentio:"spreadsheetIdOrUrl"`
+	SpreadsheetIDOrURL string `agentio:"spreadsheetIdOrUrl"`
 }
 
 var specGsheetsExport = &commandSpec{Path: []string{"gsheets", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output", Required: true}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindArgument, Key: "spreadsheetIdOrUrl", Required: true}}}

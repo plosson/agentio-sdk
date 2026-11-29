@@ -28,7 +28,7 @@ func TestRealAgentio(t *testing.T) {
 	if _, err := c.Gmail.List(ctx, GmailListParams{Limit: "1"}); codeOf(t, err) != "VAULT_NOT_CONFIGURED" {
 		t.Fatalf("gmail list: %v", err)
 	}
-	h, err := c.Login(ctx, LoginParams{HubUrl: "http://127.0.0.1:1"})
+	h, err := c.Login(ctx, LoginParams{HubURL: "http://127.0.0.1:1"})
 	if err != nil {
 		t.Fatal(err)
 	}

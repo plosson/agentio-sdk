@@ -9,7 +9,7 @@ type KitePublishParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Update this document (art_…) instead of publishing a new one
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// Document title
 	Title string `agentio:"title"`
 	// One line, at most 160 characters, on what the document is and what it is for
@@ -31,7 +31,7 @@ type KiteGetParams struct {
 	// Write the content to this file (replacing it if it exists) instead of printing it
 	Out string `agentio:"out"`
 	// A document id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteGet = &commandSpec{Path: []string{"kite", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -41,7 +41,7 @@ type KiteVersionsListParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// A document id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteVersionsList = &commandSpec{Path: []string{"kite", "versions", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -53,7 +53,7 @@ type KiteVersionsGetParams struct {
 	// Write the content to this file (replacing it if it exists) instead of printing it
 	Out string `agentio:"out"`
 	// A document id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The version number, from agentio kite versions (required)
 	Version string `agentio:"version"`
 }
@@ -87,7 +87,7 @@ type KiteCanvasGetParams struct {
 	// Plain JSON Canvas 1.0, without Kite's own keys
 	Strict *bool `agentio:"strict"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteCanvasGet = &commandSpec{Path: []string{"kite", "canvas", "get"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindSwitch, Key: "strict", On: "--strict"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -101,7 +101,7 @@ type KiteCanvasOutlineParams struct {
 	// How many levels of groups to open (1 = top level only)
 	Depth string `agentio:"depth"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteCanvasOutline = &commandSpec{Path: []string{"kite", "canvas", "outline"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "frame", Flag: "--frame"}, {Kind: kindValue, Key: "depth", Flag: "--depth"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -125,7 +125,7 @@ type KiteCanvasImageParams struct {
 	// No background or grid behind the drawing
 	Transparent *bool `agentio:"transparent"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteCanvasImage = &commandSpec{Path: []string{"kite", "canvas", "image"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "out", Flag: "--out"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindValue, Key: "version", Flag: "--version"}, {Kind: kindValue, Key: "node", Flag: "--node"}, {Kind: kindValue, Key: "scale", Flag: "--scale"}, {Kind: kindValue, Key: "padding", Flag: "--padding"}, {Kind: kindSwitch, Key: "transparent", On: "--transparent"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -141,7 +141,7 @@ type KiteCanvasOpsParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// A JSON file of operations, or - for stdin
 	File string `agentio:"file"`
 }
@@ -225,7 +225,7 @@ type KiteCanvasAddParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteCanvasAdd = &commandSpec{Path: []string{"kite", "canvas", "add"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "text", Flag: "--text"}, {Kind: kindValue, Key: "link", Flag: "--link"}, {Kind: kindValue, Key: "doc", Flag: "--doc"}, {Kind: kindValue, Key: "view", Flag: "--view"}, {Kind: kindValue, Key: "group", Flag: "--group"}, {Kind: kindValue, Key: "near", Flag: "--near"}, {Kind: kindValue, Key: "side", Flag: "--side"}, {Kind: kindValue, Key: "in", Flag: "--in"}, {Kind: kindValue, Key: "at", Flag: "--at"}, {Kind: kindValue, Key: "width", Flag: "--width"}, {Kind: kindValue, Key: "height", Flag: "--height"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "fill", Flag: "--fill"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "borderWidth", Flag: "--border-width"}, {Kind: kindValue, Key: "borderStyle", Flag: "--border-style"}, {Kind: kindValue, Key: "radius", Flag: "--radius"}, {Kind: kindValue, Key: "shadow", Flag: "--shadow"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "font", Flag: "--font"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "weight", Flag: "--weight"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "icon", Flag: "--icon"}, {Kind: kindValue, Key: "iconSvg", Flag: "--icon-svg"}, {Kind: kindValue, Key: "iconPosition", Flag: "--icon-position"}, {Kind: kindValue, Key: "iconSize", Flag: "--icon-size"}, {Kind: kindValue, Key: "iconColor", Flag: "--icon-color"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -309,9 +309,9 @@ type KiteCanvasUpdateParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// What to change (required)
-	NodeOrEdgeId string `agentio:"nodeOrEdgeId"`
+	NodeOrEdgeID string `agentio:"nodeOrEdgeId"`
 }
 
 var specKiteCanvasUpdate = &commandSpec{Path: []string{"kite", "canvas", "update"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "text", Flag: "--text"}, {Kind: kindValue, Key: "link", Flag: "--link"}, {Kind: kindValue, Key: "label", Flag: "--label"}, {Kind: kindValue, Key: "color", Flag: "--color"}, {Kind: kindValue, Key: "fromSide", Flag: "--from-side"}, {Kind: kindValue, Key: "toSide", Flag: "--to-side"}, {Kind: kindValue, Key: "unset", Flag: "--unset", Variadic: true}, {Kind: kindValue, Key: "fill", Flag: "--fill"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "borderWidth", Flag: "--border-width"}, {Kind: kindValue, Key: "borderStyle", Flag: "--border-style"}, {Kind: kindValue, Key: "radius", Flag: "--radius"}, {Kind: kindValue, Key: "shadow", Flag: "--shadow"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "font", Flag: "--font"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "weight", Flag: "--weight"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "icon", Flag: "--icon"}, {Kind: kindValue, Key: "iconSvg", Flag: "--icon-svg"}, {Kind: kindValue, Key: "iconPosition", Flag: "--icon-position"}, {Kind: kindValue, Key: "iconSize", Flag: "--icon-size"}, {Kind: kindValue, Key: "iconColor", Flag: "--icon-color"}, {Kind: kindValue, Key: "lineWidth", Flag: "--line-width"}, {Kind: kindValue, Key: "line", Flag: "--line"}, {Kind: kindValue, Key: "curve", Flag: "--curve"}, {Kind: kindValue, Key: "arrow", Flag: "--arrow"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dashed", On: "--dashed"}, {Kind: kindSwitch, Key: "dotted", On: "--dotted"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "nodeOrEdgeId", Required: true}}}
@@ -325,9 +325,9 @@ type KiteCanvasMoveParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The node or group (required)
-	NodeId string `agentio:"nodeId"`
+	NodeID string `agentio:"nodeId"`
 	// Left edge (required)
 	X string `agentio:"x"`
 	// Top edge (required)
@@ -345,9 +345,9 @@ type KiteCanvasResizeParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The node or group (required)
-	NodeId string `agentio:"nodeId"`
+	NodeID string `agentio:"nodeId"`
 	// Width (required)
 	Width string `agentio:"width"`
 	// Height (required)
@@ -365,9 +365,9 @@ type KiteCanvasDeleteParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// One or more node or edge ids (required)
-	Ids []string `agentio:"ids"`
+	IDs []string `agentio:"ids"`
 }
 
 var specKiteCanvasDelete = &commandSpec{Path: []string{"kite", "canvas", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "ids", Required: true, Variadic: true}}}
@@ -411,7 +411,7 @@ type KiteCanvasConnectParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The node it starts at (required)
 	From string `agentio:"from"`
 	// The node it points to (required)
@@ -489,7 +489,7 @@ type KiteCanvasThemeParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteCanvasTheme = &commandSpec{Path: []string{"kite", "canvas", "theme"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "background", Flag: "--background"}, {Kind: kindValue, Key: "grid", Flag: "--grid"}, {Kind: kindValue, Key: "gridColor", Flag: "--grid-color"}, {Kind: kindValue, Key: "fill", Flag: "--fill"}, {Kind: kindValue, Key: "border", Flag: "--border"}, {Kind: kindValue, Key: "borderWidth", Flag: "--border-width"}, {Kind: kindValue, Key: "borderStyle", Flag: "--border-style"}, {Kind: kindValue, Key: "radius", Flag: "--radius"}, {Kind: kindValue, Key: "shadow", Flag: "--shadow"}, {Kind: kindValue, Key: "textColor", Flag: "--text-color"}, {Kind: kindValue, Key: "font", Flag: "--font"}, {Kind: kindValue, Key: "fontSize", Flag: "--font-size"}, {Kind: kindValue, Key: "weight", Flag: "--weight"}, {Kind: kindValue, Key: "align", Flag: "--align"}, {Kind: kindValue, Key: "valign", Flag: "--valign"}, {Kind: kindValue, Key: "groupFill", Flag: "--group-fill"}, {Kind: kindValue, Key: "groupBorder", Flag: "--group-border"}, {Kind: kindValue, Key: "labelColor", Flag: "--label-color"}, {Kind: kindValue, Key: "labelFont", Flag: "--label-font"}, {Kind: kindValue, Key: "labelSize", Flag: "--label-size"}, {Kind: kindValue, Key: "labelWeight", Flag: "--label-weight"}, {Kind: kindValue, Key: "labelBackground", Flag: "--label-background"}, {Kind: kindValue, Key: "lineWidth", Flag: "--line-width"}, {Kind: kindValue, Key: "line", Flag: "--line"}, {Kind: kindValue, Key: "curve", Flag: "--curve"}, {Kind: kindValue, Key: "edgeColor", Flag: "--edge-color"}, {Kind: kindValue, Key: "from", Flag: "--from"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dashed", On: "--dashed"}, {Kind: kindSwitch, Key: "dotted", On: "--dotted"}, {Kind: kindSwitch, Key: "reset", On: "--reset"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -503,9 +503,9 @@ type KiteCanvasDisconnectParams struct {
 	// Check the change against the canvas without making it
 	DryRun *bool `agentio:"dryRun"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The edge (required)
-	EdgeId string `agentio:"edgeId"`
+	EdgeID string `agentio:"edgeId"`
 }
 
 var specKiteCanvasDisconnect = &commandSpec{Path: []string{"kite", "canvas", "disconnect"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "baseVersion", Flag: "--base-version"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "idOrLink", Required: true}, {Kind: kindArgument, Key: "edgeId", Required: true}}}
@@ -515,7 +515,7 @@ type KiteCanvasVersionsListParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteCanvasVersionsList = &commandSpec{Path: []string{"kite", "canvas", "versions", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrLink", Required: true}}}
@@ -527,7 +527,7 @@ type KiteCanvasVersionsGetParams struct {
 	// Write nodes and edges to this file instead of printing them
 	Out string `agentio:"out"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The version number, from agentio kite canvas versions (required)
 	Version string `agentio:"version"`
 }
@@ -541,7 +541,7 @@ type KiteCanvasRestoreParams struct {
 	// The version you read the canvas at; Kite refuses the change if it moved on since. Leave out to use the current one
 	BaseVersion string `agentio:"baseVersion"`
 	// A canvas id (art_…) or its link (https://…/a/<slug>) (required)
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 	// The version to bring back (required)
 	Version string `agentio:"version"`
 }
@@ -553,7 +553,7 @@ type KiteViewsParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// A document id (art_…) or its link; leave out for every document you own
-	IdOrLink string `agentio:"idOrLink"`
+	IDOrLink string `agentio:"idOrLink"`
 }
 
 var specKiteViews = &commandSpec{Path: []string{"kite", "views"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "idOrLink"}}}
@@ -573,7 +573,7 @@ type KiteDeleteParams struct {
 	// Required: deleting cannot be undone
 	Confirm *bool `agentio:"confirm"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteDelete = &commandSpec{Path: []string{"kite", "delete"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "confirm", On: "--confirm"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -591,7 +591,7 @@ type KiteDescribeParams struct {
 	// Read the summary from this file instead
 	SummaryFile string `agentio:"summaryFile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteDescribe = &commandSpec{Path: []string{"kite", "describe"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "title", Flag: "--title"}, {Kind: kindValue, Key: "description", Flag: "--description"}, {Kind: kindValue, Key: "summary", Flag: "--summary"}, {Kind: kindValue, Key: "summaryFile", Flag: "--summary-file"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -601,7 +601,7 @@ type KiteMoveParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// A workspace name or id, or inbox (required)
 	Workspace string `agentio:"workspace"`
 }
@@ -641,7 +641,7 @@ type KiteShareShowParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteShareShow = &commandSpec{Path: []string{"kite", "share", "show"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -651,7 +651,7 @@ type KiteShareAddParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// An email address, or a domain such as example.com (required)
 	EmailOrDomain string `agentio:"emailOrDomain"`
 }
@@ -663,7 +663,7 @@ type KiteShareRemoveParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// The email address or domain to remove (required)
 	EmailOrDomain string `agentio:"emailOrDomain"`
 }
@@ -675,7 +675,7 @@ type KiteSharePublicParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteSharePublic = &commandSpec{Path: []string{"kite", "share", "public"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -685,7 +685,7 @@ type KiteSharePrivateParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteSharePrivate = &commandSpec{Path: []string{"kite", "share", "private"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -695,7 +695,7 @@ type KiteShareExpiryParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 	// Hours or days from now (12h, 30d, 2 days), or forever (required)
 	Duration string `agentio:"duration"`
 }
@@ -711,7 +711,7 @@ type KiteCommentsListParams struct {
 	// Only threads with a comment after this ISO 8601 time
 	Since string `agentio:"since"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteCommentsList = &commandSpec{Path: []string{"kite", "comments", "list"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "status", Flag: "--status"}, {Kind: kindValue, Key: "since", Flag: "--since"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -727,9 +727,9 @@ type KiteCommentsAddParams struct {
 	// Search for the snippet only under this heading id (needs --snippet)
 	Heading string `agentio:"heading"`
 	// HTML documents: the id of the element to comment on
-	ElementId string `agentio:"elementId"`
+	ElementID string `agentio:"elementId"`
 	// Document id (art_…) (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specKiteCommentsAdd = &commandSpec{Path: []string{"kite", "comments", "add"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "body", Flag: "--body", Required: true}, {Kind: kindValue, Key: "snippet", Flag: "--snippet"}, {Kind: kindValue, Key: "heading", Flag: "--heading"}, {Kind: kindValue, Key: "elementId", Flag: "--element-id"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -741,7 +741,7 @@ type KiteCommentsReplyParams struct {
 	// The reply (required)
 	Body string `agentio:"body"`
 	// Thread id (thr_…) (required)
-	ThreadId string `agentio:"threadId"`
+	ThreadID string `agentio:"threadId"`
 }
 
 var specKiteCommentsReply = &commandSpec{Path: []string{"kite", "comments", "reply"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "body", Flag: "--body", Required: true}, {Kind: kindArgument, Key: "threadId", Required: true}}}
@@ -751,7 +751,7 @@ type KiteCommentsResolveParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Thread id (thr_…) (required)
-	ThreadId string `agentio:"threadId"`
+	ThreadID string `agentio:"threadId"`
 }
 
 var specKiteCommentsResolve = &commandSpec{Path: []string{"kite", "comments", "resolve"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "threadId", Required: true}}}
@@ -761,7 +761,7 @@ type KiteCommentsReopenParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Thread id (thr_…) (required)
-	ThreadId string `agentio:"threadId"`
+	ThreadID string `agentio:"threadId"`
 }
 
 var specKiteCommentsReopen = &commandSpec{Path: []string{"kite", "comments", "reopen"}, Output: "json", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "threadId", Required: true}}}
@@ -805,7 +805,7 @@ var specKiteProfileRemove = &commandSpec{Path: []string{"kite", "profile", "remo
 // KiteProfileAddParams are the parameters of `agentio kite profile add`.
 type KiteProfileAddParams struct {
 	// Kite server URL (asked for when absent)
-	Url string `agentio:"url"`
+	URL string `agentio:"url"`
 	// Profile name (defaults to the account email)
 	Profile string `agentio:"profile"`
 	// Create as read-only profile (blocks write operations)

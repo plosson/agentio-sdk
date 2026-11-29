@@ -27,7 +27,7 @@ type GmailGetParams struct {
 	// Output only the message body
 	BodyOnly *bool `agentio:"bodyOnly"`
 	// Message ID (required)
-	MessageId string `agentio:"messageId"`
+	MessageID string `agentio:"messageId"`
 }
 
 var specGmailGet = &commandSpec{Path: []string{"gmail", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "format", Flag: "--format"}, {Kind: kindSwitch, Key: "bodyOnly", On: "--body-only"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
@@ -41,7 +41,7 @@ type GmailSearchParams struct {
 	// Max results (capped at 10000; >100 returns IDs only without per-message metadata) (default: 10)
 	Limit string `agentio:"limit"`
 	// Print one message ID per line (pipe-friendly into archive/label)
-	IdsOnly *bool `agentio:"idsOnly"`
+	IDsOnly *bool `agentio:"idsOnly"`
 }
 
 var specGmailSearch = &commandSpec{Path: []string{"gmail", "search"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "query", Flag: "--query", Required: true}, {Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "limit", Flag: "--limit"}, {Kind: kindSwitch, Key: "idsOnly", On: "--ids-only"}}}
@@ -73,7 +73,7 @@ type GmailSendParams struct {
 	// Inline image (repeatable, format: contentId:filepath). Supports PNG, JPG, GIF only (not SVG)
 	Inline []string `agentio:"inline"`
 	// Treat body as HTML
-	Html *bool `agentio:"html"`
+	HTML *bool `agentio:"html"`
 }
 
 var specGmailSend = &commandSpec{Path: []string{"gmail", "send"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to", Variadic: true}, {Kind: kindValue, Key: "cc", Flag: "--cc", Variadic: true}, {Kind: kindValue, Key: "bcc", Flag: "--bcc", Variadic: true}, {Kind: kindValue, Key: "subject", Flag: "--subject"}, {Kind: kindValue, Key: "subjectFile", Flag: "--subject-file"}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "bodyFile", Flag: "--body-file"}, {Kind: kindValue, Key: "spec", Flag: "--spec"}, {Kind: kindValue, Key: "replyTo", Flag: "--reply-to"}, {Kind: kindValue, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: kindValue, Key: "inline", Flag: "--inline", Variadic: true}, {Kind: kindSwitch, Key: "html", On: "--html"}}}
@@ -105,9 +105,9 @@ type GmailDraftParams struct {
 	// Inline image (repeatable, format: contentId:filepath). Supports PNG, JPG, GIF only (not SVG)
 	Inline []string `agentio:"inline"`
 	// Treat body as HTML
-	Html *bool `agentio:"html"`
+	HTML *bool `agentio:"html"`
 	// Existing draft ID to replace (omit to create a new draft)
-	DraftId string `agentio:"draftId"`
+	DraftID string `agentio:"draftId"`
 }
 
 var specGmailDraft = &commandSpec{Path: []string{"gmail", "draft"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "to", Flag: "--to", Variadic: true}, {Kind: kindValue, Key: "cc", Flag: "--cc", Variadic: true}, {Kind: kindValue, Key: "bcc", Flag: "--bcc", Variadic: true}, {Kind: kindValue, Key: "subject", Flag: "--subject"}, {Kind: kindValue, Key: "subjectFile", Flag: "--subject-file"}, {Kind: kindValue, Key: "body", Flag: "--body"}, {Kind: kindValue, Key: "bodyFile", Flag: "--body-file"}, {Kind: kindValue, Key: "spec", Flag: "--spec"}, {Kind: kindValue, Key: "replyTo", Flag: "--reply-to"}, {Kind: kindValue, Key: "attachment", Flag: "--attachment", Variadic: true}, {Kind: kindValue, Key: "inline", Flag: "--inline", Variadic: true}, {Kind: kindSwitch, Key: "html", On: "--html"}, {Kind: kindArgument, Key: "draftId"}}}
@@ -117,7 +117,7 @@ type GmailDraftDeleteParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Draft ID(s) to delete (required)
-	DraftId []string `agentio:"draftId"`
+	DraftID []string `agentio:"draftId"`
 }
 
 var specGmailDraftDelete = &commandSpec{Path: []string{"gmail", "draft", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "draftId", Required: true, Variadic: true}}}
@@ -133,7 +133,7 @@ type GmailArchiveParams struct {
 	// Print chunk plan without calling the API
 	DryRun *bool `agentio:"dryRun"`
 	// Message ID(s) (or pipe one-per-line via stdin)
-	MessageId []string `agentio:"messageId"`
+	MessageID []string `agentio:"messageId"`
 }
 
 var specGmailArchive = &commandSpec{Path: []string{"gmail", "archive"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "chunkSize", Flag: "--chunk-size"}, {Kind: kindValue, Key: "maxRetries", Flag: "--max-retries"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "messageId", Variadic: true}}}
@@ -147,7 +147,7 @@ type GmailMarkParams struct {
 	// Mark as unread
 	Unread *bool `agentio:"unread"`
 	// Message ID(s) (required)
-	MessageId []string `agentio:"messageId"`
+	MessageID []string `agentio:"messageId"`
 }
 
 var specGmailMark = &commandSpec{Path: []string{"gmail", "mark"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindSwitch, Key: "read", On: "--read"}, {Kind: kindSwitch, Key: "unread", On: "--unread"}, {Kind: kindArgument, Key: "messageId", Required: true, Variadic: true}}}
@@ -175,7 +175,7 @@ type GmailLabelsDeleteParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Label name or ID (required)
-	NameOrId string `agentio:"nameOrId"`
+	NameOrID string `agentio:"nameOrId"`
 }
 
 var specGmailLabelsDelete = &commandSpec{Path: []string{"gmail", "labels", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "nameOrId", Required: true}}}
@@ -205,7 +205,7 @@ type GmailFiltersGetParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Filter ID (required)
-	Id string `agentio:"id"`
+	ID string `agentio:"id"`
 }
 
 var specGmailFiltersGet = &commandSpec{Path: []string{"gmail", "filters", "get"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true}}}
@@ -247,7 +247,7 @@ type GmailFiltersDeleteParams struct {
 	// Profile name (optional if only one profile exists)
 	Profile string `agentio:"profile"`
 	// Filter ID(s) (required)
-	Id []string `agentio:"id"`
+	ID []string `agentio:"id"`
 }
 
 var specGmailFiltersDelete = &commandSpec{Path: []string{"gmail", "filters", "delete"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindArgument, Key: "id", Required: true, Variadic: true}}}
@@ -269,7 +269,7 @@ type GmailLabelParams struct {
 	// Print chunk plan without calling the API
 	DryRun *bool `agentio:"dryRun"`
 	// Message ID(s) (or thread ID(s) with --thread); pipe one-per-line via stdin
-	Id []string `agentio:"id"`
+	ID []string `agentio:"id"`
 }
 
 var specGmailLabel = &commandSpec{Path: []string{"gmail", "label"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "apply", Flag: "--apply", Variadic: true}, {Kind: kindValue, Key: "remove", Flag: "--remove", Variadic: true}, {Kind: kindValue, Key: "chunkSize", Flag: "--chunk-size"}, {Kind: kindValue, Key: "maxRetries", Flag: "--max-retries"}, {Kind: kindSwitch, Key: "thread", On: "--thread"}, {Kind: kindSwitch, Key: "dryRun", On: "--dry-run"}, {Kind: kindArgument, Key: "id", Variadic: true}}}
@@ -283,7 +283,7 @@ type GmailAttachmentParams struct {
 	// Output directory (default: .)
 	Output string `agentio:"output"`
 	// Message ID (required)
-	MessageId string `agentio:"messageId"`
+	MessageID string `agentio:"messageId"`
 }
 
 var specGmailAttachment = &commandSpec{Path: []string{"gmail", "attachment"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "name", Flag: "--name"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
@@ -295,7 +295,7 @@ type GmailExportParams struct {
 	// Output file path (default: message.pdf)
 	Output string `agentio:"output"`
 	// Message ID (required)
-	MessageId string `agentio:"messageId"`
+	MessageID string `agentio:"messageId"`
 }
 
 var specGmailExport = &commandSpec{Path: []string{"gmail", "export"}, Output: "text", Params: []paramSpec{{Kind: kindValue, Key: "profile", Flag: "--profile"}, {Kind: kindValue, Key: "output", Flag: "--output"}, {Kind: kindArgument, Key: "messageId", Required: true}}}
