@@ -12,6 +12,9 @@ const files = emitGo(model);
 const dirs: string[] = [];
 afterAll(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });
 
+/** `go vet` on a cold build cache, as on a fresh CI runner, takes longer than bun's 5 s default. */
+const GO_BUILD_TIMEOUT = 60_000;
+
 /** A temporary module with the real runtime, the generated files and `extra`; returns `go vet` output and exit code. */
 function build(generated: Map<string, string>, extra: Record<string, string>): { out: string; code: number } {
   const dir = join(import.meta.dir, `../.tmp-go-${process.pid}-${dirs.length}`);
@@ -65,17 +68,17 @@ describe('emitGo', () => {
     const { out, code } = build(files, { 'usage.go': USAGE });
     expect(out).toBe('');
     expect(code).toBe(0);
-  });
+  }, GO_BUILD_TIMEOUT);
 
   test('a field that does not exist does not compile', () => {
     const bad = USAGE.replace('GmailListParams{Limit: "5"}', 'GmailListParams{Limt: "5"}');
     expect(build(files, { 'usage.go': bad }).out).toContain('unknown field Limt');
-  });
+  }, GO_BUILD_TIMEOUT);
 
   test('a switch takes a *bool, so a plain bool does not compile', () => {
     const bad = USAGE.replace('Dax: Bool(false)', 'Dax: false');
     expect(build(files, { 'usage.go': bad }).code).not.toBe(0);
-  });
+  }, GO_BUILD_TIMEOUT);
 
   test('descriptions cannot break the generated code', () => {
     const def = fixture();
@@ -85,7 +88,7 @@ describe('emitGo', () => {
     const { out, code } = build(tricky, {});
     expect(out).toBe('');
     expect(code).toBe(0);
-  });
+  }, GO_BUILD_TIMEOUT);
 
   test('NUL and U+FEFF in descriptions are dropped, as gofmt refuses them', () => {
     const def = fixture();
@@ -99,7 +102,7 @@ describe('emitGo', () => {
     const { out, code } = build(tricky, {});
     expect(out).toBe('');
     expect(code).toBe(0);
-  });
+  }, GO_BUILD_TIMEOUT);
 
   test('every generated method\'s doc comment starts with its name', () => {
     let methods = 0;
@@ -158,7 +161,7 @@ describe('Go initialisms', () => {
     const { out: vet, code } = build(out, {});
     expect(vet).toBe('');
     expect(code).toBe(0);
-  });
+  }, GO_BUILD_TIMEOUT);
 
   test('names that differ only before the initialism rule clash after it', () => {
     expect(() => emitWith([{ command: 'agentio x', options: [opt('u-id'), opt('uid')] }])).toThrow('agentio x: parameters "uId" and "uid" both become UID');
