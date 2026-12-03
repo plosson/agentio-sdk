@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.48.0",
+  "version": "3.52.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -115,6 +115,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -297,6 +304,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -733,6 +747,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -917,6 +938,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -1373,6 +1401,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -1751,6 +1786,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -2439,6 +2481,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -2897,6 +2946,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -3270,6 +3326,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -4065,6 +4128,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -4185,6 +4255,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -5207,6 +5284,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -5882,6 +5966,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -6224,6 +6315,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -6597,6 +6695,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -7036,6 +7141,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -7304,6 +7416,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -7727,6 +7846,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -10258,6 +10384,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -10674,6 +10807,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -11066,6 +11206,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -11500,6 +11647,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -11910,6 +12064,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -12102,6 +12263,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -12345,6 +12513,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -13229,6 +13404,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -13599,6 +13781,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -14639,6 +14828,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -16450,6 +16646,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -16606,6 +16809,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -16908,6 +17118,13 @@
           "description": "Remove read-only restriction",
           "long": "--no-read-only",
           "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
@@ -17370,6 +17587,13 @@
           "flags": "--read-only",
           "description": "Create as read-only profile (blocks write operations)",
           "long": "--read-only"
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists so an agent can pick the right one",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
         }
       ]
     },
