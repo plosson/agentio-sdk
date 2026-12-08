@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.53.0",
+  "version": "3.54.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -1485,22 +1485,453 @@
       ]
     },
     {
-      "command": "agentio elastic",
-      "description": "Run the elastic CLI (Elasticsearch, Kibana, Elastic Cloud) with a connection from the vault",
+      "command": "agentio elastic search",
+      "description": "Search an index or index pattern; prints Elasticsearch's answer",
       "group": "service",
-      "output": "text",
+      "output": "json",
       "arguments": [
-        "[args...]"
+        "<index>"
       ],
       "argumentDetails": [
         {
-          "name": "args",
-          "description": "The elastic command and its options, passed as given; --profile <name> picks the agentio profile",
-          "required": false,
-          "variadic": true
+          "name": "index",
+          "description": "Index, alias or pattern, such as logs-*",
+          "required": true
         }
       ],
-      "options": []
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--query <text>",
+          "description": "A query string, such as 'status:error AND service:api'",
+          "long": "--query",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--size <n>",
+          "description": "Most hits to return, 0 to 10000",
+          "long": "--size",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--sort <field[:order]>",
+          "description": "Sort by a field, asc or desc; repeat for several",
+          "long": "--sort",
+          "takesValue": "required",
+          "valueName": "field[:order",
+          "repeatable": true
+        },
+        {
+          "flags": "--fields <list>",
+          "description": "Only these source fields, comma-separated",
+          "long": "--fields",
+          "takesValue": "required",
+          "valueName": "list"
+        },
+        {
+          "flags": "--body <json>",
+          "description": "A full search body (query DSL); - reads it from stdin. The options above override its keys",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic esql",
+      "description": "Run an ES|QL query; prints its columns and rows",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<query>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "query",
+          "description": "The ES|QL query; - reads it from stdin",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic info",
+      "description": "Show the cluster's name and version",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic health",
+      "description": "Show the cluster's health: status, nodes and shards",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic indices",
+      "description": "List indices with their health, document count and size",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "[pattern]"
+      ],
+      "argumentDetails": [
+        {
+          "name": "pattern",
+          "description": "Only indices matching this pattern, such as logs-*",
+          "required": false
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic mapping",
+      "description": "Show an index's fields and their types",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<index>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "index",
+          "description": "Index, alias or pattern",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic get",
+      "description": "Get one document by id",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<index>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "index",
+          "description": "Index or alias",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic index",
+      "description": "Add a document, or replace the one with this id",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<index>",
+        "[id]"
+      ],
+      "argumentDetails": [
+        {
+          "name": "index",
+          "description": "Index or alias",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "Document id; Elasticsearch picks one when absent",
+          "required": false
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json>",
+          "description": "The document, a JSON object; - or no --body reads it from stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic delete",
+      "description": "Delete one document by id",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<index>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "index",
+          "description": "Index or alias",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--force",
+          "description": "Skip the confirmation prompt",
+          "long": "--force"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic es",
+      "description": "Send any request to Elasticsearch and print its answer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<method>",
+        "<path>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "method",
+          "description": "GET, HEAD, POST, PUT, PATCH or DELETE",
+          "required": true
+        },
+        {
+          "name": "path",
+          "description": "The API path, with its query string",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json>",
+          "description": "Request body; - reads it from stdin (NDJSON for _bulk and _msearch)",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic kb",
+      "description": "Send any request to Kibana and print its answer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<method>",
+        "<path>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "method",
+          "description": "GET, HEAD, POST, PUT, PATCH or DELETE",
+          "required": true
+        },
+        {
+          "name": "path",
+          "description": "The API path, with its query string",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json>",
+          "description": "Request body; - reads it from stdin (NDJSON for _bulk and _msearch)",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic cloud",
+      "description": "Send any request to Elastic Cloud and print its answer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<method>",
+        "<path>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "method",
+          "description": "GET, HEAD, POST, PUT, PATCH or DELETE",
+          "required": true
+        },
+        {
+          "name": "path",
+          "description": "The API path, with its query string",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json>",
+          "description": "Request body; - reads it from stdin (NDJSON for _bulk and _msearch)",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json"
+        }
+      ]
     },
     {
       "command": "agentio elastic profile list",
@@ -1599,7 +2030,7 @@
     },
     {
       "command": "agentio elastic profile add",
-      "description": "Add Elasticsearch, Kibana and Elastic Cloud connections, each a URL and an API key",
+      "description": "Add Elasticsearch, Kibana and Elastic Cloud connections, each a URL and an API key; each is checked before saving",
       "group": "profile",
       "output": "text",
       "arguments": [],
@@ -1653,6 +2084,11 @@
           "long": "--profile",
           "takesValue": "required",
           "valueName": "name"
+        },
+        {
+          "flags": "--read-only",
+          "description": "Create as read-only profile (blocks write operations)",
+          "long": "--read-only"
         }
       ]
     },
