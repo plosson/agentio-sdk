@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.54.0",
+  "version": "3.54.1",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
