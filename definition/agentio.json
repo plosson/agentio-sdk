@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.52.0",
+  "version": "3.53.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -1481,6 +1481,178 @@
           "flags": "--read-only",
           "description": "Create as read-only profile (blocks write operations)",
           "long": "--read-only"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic",
+      "description": "Run the elastic CLI (Elasticsearch, Kibana, Elastic Cloud) with a connection from the vault",
+      "group": "service",
+      "output": "text",
+      "arguments": [
+        "[args...]"
+      ],
+      "argumentDetails": [
+        {
+          "name": "args",
+          "description": "The elastic command and its options, passed as given; --profile <name> picks the agentio profile",
+          "required": false,
+          "variadic": true
+        }
+      ],
+      "options": []
+    },
+    {
+      "command": "agentio elastic profile list",
+      "description": "List Elastic profiles; one that fails shows its error and the list goes on",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--strict",
+          "description": "Exit non-zero if any profile failed",
+          "long": "--strict"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic profile update",
+      "description": "Update a Elastic profile",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        },
+        {
+          "flags": "--read-only",
+          "description": "Set profile as read-only",
+          "long": "--read-only"
+        },
+        {
+          "flags": "--no-read-only",
+          "description": "Remove read-only restriction",
+          "long": "--no-read-only",
+          "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic profile rename",
+      "description": "Rename a Elastic profile",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Current profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        },
+        {
+          "flags": "--to <name>",
+          "description": "New profile name",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic profile remove",
+      "description": "Remove a Elastic profile",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio elastic profile add",
+      "description": "Add Elasticsearch, Kibana and Elastic Cloud connections, each a URL and an API key",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--es-url <url>",
+          "description": "Elasticsearch URL",
+          "long": "--es-url",
+          "takesValue": "required",
+          "valueName": "url"
+        },
+        {
+          "flags": "--es-api-key <key>",
+          "description": "Elasticsearch API key (asked for when only the URL is given)",
+          "long": "--es-api-key",
+          "takesValue": "required",
+          "valueName": "key"
+        },
+        {
+          "flags": "--kibana-url <url>",
+          "description": "Kibana URL",
+          "long": "--kibana-url",
+          "takesValue": "required",
+          "valueName": "url"
+        },
+        {
+          "flags": "--kibana-api-key <key>",
+          "description": "Kibana API key (asked for when only the URL is given)",
+          "long": "--kibana-api-key",
+          "takesValue": "required",
+          "valueName": "key"
+        },
+        {
+          "flags": "--cloud-api-key <key>",
+          "description": "Elastic Cloud API key",
+          "long": "--cloud-api-key",
+          "takesValue": "required",
+          "valueName": "key"
+        },
+        {
+          "flags": "--cloud-url <url>",
+          "description": "Elastic Cloud API URL (default: https://api.elastic-cloud.com)",
+          "long": "--cloud-url",
+          "takesValue": "required",
+          "valueName": "url"
+        },
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (default: default)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
         }
       ]
     },
@@ -17571,7 +17743,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         }
       ],
@@ -17610,7 +17782,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         },
         {
@@ -17638,7 +17810,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         },
         {
@@ -17661,7 +17833,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         },
         {
