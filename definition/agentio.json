@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.54.2",
+  "version": "3.55.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -2302,6 +2302,414 @@
       ]
     },
     {
+      "command": "agentio falco customers list",
+      "description": "List customers",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--filter <text>",
+          "description": "Only customers whose name, VAT number or address contains this",
+          "long": "--filter",
+          "takesValue": "required",
+          "valueName": "text"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco customers search",
+      "description": "Find customers by name or VAT number",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--name <text>",
+          "description": "Part of the name",
+          "long": "--name",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--vat <number>",
+          "description": "VAT number",
+          "long": "--vat",
+          "takesValue": "required",
+          "valueName": "number"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco customers get",
+      "description": "Show one customer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Customer ID",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco customers check-vat",
+      "description": "Look up the company registered for a VAT number",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<vat>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "vat",
+          "description": "VAT number, such as BE0123456789",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco customers create",
+      "description": "Create a customer",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--name <name>",
+          "description": "Company or person name",
+          "long": "--name",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--name2 <text>",
+          "description": "Second name line",
+          "long": "--name2",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--contact <name>",
+          "description": "Contact person",
+          "long": "--contact",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--address <text>",
+          "description": "Street and number",
+          "long": "--address",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--address2 <text>",
+          "description": "Second address line",
+          "long": "--address2",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--zip <code>",
+          "description": "Postal code",
+          "long": "--zip",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--city <name>",
+          "description": "Locality",
+          "long": "--city",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--country <code>",
+          "description": "Two-letter country code, such as BE",
+          "long": "--country",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--vat <number>",
+          "description": "VAT number, such as BE0123456789",
+          "long": "--vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--vat-liable <yes|no>",
+          "description": "Whether the customer is liable for VAT",
+          "long": "--vat-liable",
+          "takesValue": "required",
+          "valueName": "yes|no"
+        },
+        {
+          "flags": "--email <address>",
+          "description": "Main email address, where documents are sent",
+          "long": "--email",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--cc <addresses>",
+          "description": "Other email addresses, comma-separated",
+          "long": "--cc",
+          "takesValue": "required",
+          "valueName": "addresses"
+        },
+        {
+          "flags": "--phone <number>",
+          "description": "Phone number",
+          "long": "--phone",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--language <code>",
+          "description": "Document language: fr, nl, en, de",
+          "long": "--language",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--memo <text>",
+          "description": "Internal note",
+          "long": "--memo",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--peppol-id <id>",
+          "description": "Peppol participant ID, such as 0208:0123456789",
+          "long": "--peppol-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--from-vat <vat>",
+          "description": "Fill name and address from the company registered for this VAT number",
+          "long": "--from-vat",
+          "takesValue": "required",
+          "valueName": "vat"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco customers update",
+      "description": "Change some fields of a customer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Customer ID",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--name <name>",
+          "description": "Company or person name",
+          "long": "--name",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--name2 <text>",
+          "description": "Second name line",
+          "long": "--name2",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--contact <name>",
+          "description": "Contact person",
+          "long": "--contact",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--address <text>",
+          "description": "Street and number",
+          "long": "--address",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--address2 <text>",
+          "description": "Second address line",
+          "long": "--address2",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--zip <code>",
+          "description": "Postal code",
+          "long": "--zip",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--city <name>",
+          "description": "Locality",
+          "long": "--city",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--country <code>",
+          "description": "Two-letter country code, such as BE",
+          "long": "--country",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--vat <number>",
+          "description": "VAT number, such as BE0123456789",
+          "long": "--vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--vat-liable <yes|no>",
+          "description": "Whether the customer is liable for VAT",
+          "long": "--vat-liable",
+          "takesValue": "required",
+          "valueName": "yes|no"
+        },
+        {
+          "flags": "--email <address>",
+          "description": "Main email address, where documents are sent",
+          "long": "--email",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--cc <addresses>",
+          "description": "Other email addresses, comma-separated",
+          "long": "--cc",
+          "takesValue": "required",
+          "valueName": "addresses"
+        },
+        {
+          "flags": "--phone <number>",
+          "description": "Phone number",
+          "long": "--phone",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--language <code>",
+          "description": "Document language: fr, nl, en, de",
+          "long": "--language",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--memo <text>",
+          "description": "Internal note",
+          "long": "--memo",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--peppol-id <id>",
+          "description": "Peppol participant ID, such as 0208:0123456789",
+          "long": "--peppol-id",
+          "takesValue": "required",
+          "valueName": "id"
+        }
+      ]
+    },
+    {
       "command": "agentio falco invoices sync",
       "description": "Download outbound billing document PDFs into a directory",
       "group": "service",
@@ -2350,6 +2758,240 @@
           "flags": "--force",
           "description": "Re-download documents already on disk",
           "long": "--force"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco invoices create",
+      "description": "Create a draft invoice or credit note",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--customer <ref>",
+          "description": "Customer ID, VAT number or name (default with --from: that document's customer)",
+          "long": "--customer",
+          "takesValue": "required",
+          "valueName": "ref"
+        },
+        {
+          "flags": "--line <line>",
+          "description": "\"label|quantity|unit price|VAT %\"; repeat for several lines",
+          "long": "--line",
+          "takesValue": "required",
+          "valueName": "line",
+          "repeatable": true
+        },
+        {
+          "flags": "--lines <file>",
+          "description": "JSON array of lines, or \"-\" for stdin",
+          "long": "--lines",
+          "takesValue": "required",
+          "valueName": "file"
+        },
+        {
+          "flags": "--from <id>",
+          "description": "Copy the customer and lines of an existing invoice or credit note",
+          "long": "--from",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--credit-note",
+          "description": "Create a credit note instead of an invoice",
+          "long": "--credit-note"
+        },
+        {
+          "flags": "--vat-included",
+          "description": "Unit prices include VAT",
+          "long": "--vat-included"
+        },
+        {
+          "flags": "--date <date>",
+          "description": "Document date, YYYY-MM-DD (default: today)",
+          "long": "--date",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--due <date>",
+          "description": "Due date, YYYY-MM-DD",
+          "long": "--due",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--due-in <format>",
+          "description": "Due date from the document date, as Falco writes it: 30J, 1M, 30JF (end of month)",
+          "long": "--due-in",
+          "takesValue": "required",
+          "valueName": "format"
+        },
+        {
+          "flags": "--comment <text>",
+          "description": "Text above the lines",
+          "long": "--comment",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--footer <text>",
+          "description": "Text below the totals (default: the organization's footer)",
+          "long": "--footer",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--po <reference>",
+          "description": "Customer purchase order reference",
+          "long": "--po",
+          "takesValue": "required",
+          "valueName": "reference"
+        },
+        {
+          "flags": "--dry-run",
+          "description": "Compute and show the document without creating it",
+          "long": "--dry-run"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco invoices get",
+      "description": "Show one invoice or credit note, with its lines",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document ID",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco invoices delete",
+      "description": "Delete a draft",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Draft ID",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio falco invoices send",
+      "description": "Finalize a draft: number it, lock it, and optionally email it or send it over Peppol",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Draft ID",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--email",
+          "description": "Email the document to the customer",
+          "long": "--email"
+        },
+        {
+          "flags": "--peppol",
+          "description": "Send the document over Peppol",
+          "long": "--peppol"
+        },
+        {
+          "flags": "--to <address>",
+          "description": "Email address (default: the customer's)",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--cc <addresses>",
+          "description": "Other email addresses, comma-separated (default: the customer's)",
+          "long": "--cc",
+          "takesValue": "required",
+          "valueName": "addresses"
+        },
+        {
+          "flags": "--message <text>",
+          "description": "Email text (default: the organization's template)",
+          "long": "--message",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--dry-run",
+          "description": "Show the number and reference it would get, without sending",
+          "long": "--dry-run"
         }
       ]
     },
