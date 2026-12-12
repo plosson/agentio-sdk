@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.55.0",
+  "version": "3.56.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -13853,6 +13853,3090 @@
       ]
     },
     {
+      "command": "agentio recommand whoami",
+      "description": "Check the key, and show the team kind and its companies",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand playground show",
+      "description": "Show the profile's playground; fails on a live team",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand playground create",
+      "description": "Create a playground team and add you to it; its API keys are made in Recommand",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<name>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "name",
+          "description": "Team name",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--test-network",
+          "description": "Send over the Peppol Test Network instead of simulating (cannot be changed later)",
+          "long": "--test-network"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies list",
+      "description": "List the team's companies",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--vat <number>",
+          "description": "Only the company with this VAT number",
+          "long": "--vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--enterprise-number <number>",
+          "description": "Only the company with this enterprise number",
+          "long": "--enterprise-number",
+          "takesValue": "required",
+          "valueName": "number"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies get",
+      "description": "Show one company",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies create",
+      "description": "Create a company; prints it and the URL where it is verified",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--name <name>",
+          "description": "Company name",
+          "long": "--name",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--address <text>",
+          "description": "Street and number",
+          "long": "--address",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--postal-code <code>",
+          "description": "Postal code",
+          "long": "--postal-code",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--city <name>",
+          "description": "City",
+          "long": "--city",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--country <code>",
+          "description": "Two-letter country code, such as BE",
+          "long": "--country",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--vat <number>",
+          "description": "VAT number with its country prefix, such as BE0123456749",
+          "long": "--vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--enterprise-number <number>",
+          "description": "Enterprise number, without scheme (inferred from the VAT number for Belgium)",
+          "long": "--enterprise-number",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--email <address>",
+          "description": "Contact email",
+          "long": "--email",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--phone <number>",
+          "description": "Contact phone",
+          "long": "--phone",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--sends-only",
+          "description": "Do not register the company to receive documents (isSmpRecipient false)",
+          "long": "--sends-only"
+        },
+        {
+          "flags": "--body <file|->",
+          "description": "The company as Recommand JSON; the flags above override its fields",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "file|-"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies update",
+      "description": "Change a company; changing its VAT or enterprise number revokes its verification",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--name <name>",
+          "description": "Company name",
+          "long": "--name",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--address <text>",
+          "description": "Street and number",
+          "long": "--address",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--postal-code <code>",
+          "description": "Postal code",
+          "long": "--postal-code",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--city <name>",
+          "description": "City",
+          "long": "--city",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--country <code>",
+          "description": "Two-letter country code, such as BE",
+          "long": "--country",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--vat <number>",
+          "description": "VAT number with its country prefix, such as BE0123456749",
+          "long": "--vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--enterprise-number <number>",
+          "description": "Enterprise number, without scheme (inferred from the VAT number for Belgium)",
+          "long": "--enterprise-number",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--email <address>",
+          "description": "Contact email",
+          "long": "--email",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--phone <number>",
+          "description": "Contact phone",
+          "long": "--phone",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--sends-only",
+          "description": "Do not register the company to receive documents (isSmpRecipient false)",
+          "long": "--sends-only"
+        },
+        {
+          "flags": "--body <file|->",
+          "description": "The company as Recommand JSON; the flags above override its fields",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "file|-"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies delete",
+      "description": "Delete a company, its Peppol registration and every document stored for it",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--yes",
+          "description": "Confirm on a live team; this cannot be undone",
+          "long": "--yes"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies verify",
+      "description": "Start the identity check; prints the URL where a representative completes it",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers list",
+      "description": "List a company's identifiers",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers get",
+      "description": "Show one of a company's identifiers",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The identifier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers add",
+      "description": "Add to a company's identifiers",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "The new entry as Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers update",
+      "description": "Change one of a company's identifiers",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The identifier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "The changed fields as Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers delete",
+      "description": "Remove one of a company's identifiers",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The identifier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers schemes",
+      "description": "List the identifier schemes a company can use",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers migrate",
+      "description": "Move an identifier from another Peppol provider with its migration key",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "Identifier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--migration-key <key>",
+          "description": "The key the previous provider issued",
+          "long": "--migration-key",
+          "takesValue": "required",
+          "valueName": "key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies identifiers migrations",
+      "description": "List an identifier's migrations",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "Identifier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies document-types list",
+      "description": "List a company's document-types",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies document-types get",
+      "description": "Show one of a company's document-types",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The document-type id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies document-types add",
+      "description": "Add to a company's document-types",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "The new entry as Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies document-types update",
+      "description": "Change one of a company's document-types",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The document-type id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "The changed fields as Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies document-types delete",
+      "description": "Remove one of a company's document-types",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The document-type id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies notification-emails list",
+      "description": "List a company's notification-emails",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies notification-emails get",
+      "description": "Show one of a company's notification-emails",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The notification-email id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies notification-emails add",
+      "description": "Add to a company's notification-emails",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "The new entry as Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies notification-emails update",
+      "description": "Change one of a company's notification-emails",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The notification-email id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "The changed fields as Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand companies notification-emails delete",
+      "description": "Remove one of a company's notification-emails",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<companyId>",
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "companyId",
+          "description": "Company id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "The notification-email id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents list",
+      "description": "List documents, one page at a time or --all",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Only this company (id or VAT number)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--direction <direction>",
+          "description": "incoming or outgoing",
+          "long": "--direction",
+          "takesValue": "required",
+          "valueName": "direction"
+        },
+        {
+          "flags": "--type <type>",
+          "description": "invoice, creditNote, selfBillingInvoice, selfBillingCreditNote, messageLevelResponse, invoiceResponse",
+          "long": "--type",
+          "takesValue": "required",
+          "valueName": "type"
+        },
+        {
+          "flags": "--unread",
+          "description": "Only unread documents",
+          "long": "--unread"
+        },
+        {
+          "flags": "--delivery-status <status>",
+          "description": "pending, delivered or failed",
+          "long": "--delivery-status",
+          "takesValue": "required",
+          "valueName": "status"
+        },
+        {
+          "flags": "--label <id>",
+          "description": "Only documents with this label",
+          "long": "--label",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--from <date>",
+          "description": "Created on or after YYYY-MM-DD",
+          "long": "--from",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--to <date>",
+          "description": "Created before YYYY-MM-DD",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--search <text>",
+          "description": "Search term",
+          "long": "--search",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Documents per page, 1 to 200 (default 10)",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--page <n>",
+          "description": "Page, from 1",
+          "long": "--page",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--all",
+          "description": "Every page",
+          "long": "--all"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents inbox",
+      "description": "Every unread incoming document (not paginated)",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Only this company (id or VAT number)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents get",
+      "description": "Show one document with its parsed contents",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--xml",
+          "description": "Print only the document XML",
+          "long": "--xml"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents last",
+      "description": "The last outgoing invoice or credit note of a company",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Company (id or VAT number)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--type <type>",
+          "description": "invoice or credit-note",
+          "defaultValue": "invoice",
+          "long": "--type",
+          "takesValue": "required",
+          "valueName": "type"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents next-number",
+      "description": "The number that follows the last outgoing invoice or credit note",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Company (id or VAT number)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--type <type>",
+          "description": "invoice or credit-note",
+          "defaultValue": "invoice",
+          "long": "--type",
+          "takesValue": "required",
+          "valueName": "type"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents download",
+      "description": "Download everything stored for a document as a zip",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--out <file>",
+          "description": "Where to write it, or - for stdout (default: <id>.zip)",
+          "long": "--out",
+          "takesValue": "required",
+          "valueName": "file"
+        },
+        {
+          "flags": "--pdf <when>",
+          "description": "Add a generated PDF: never, always or when-missing",
+          "defaultValue": "never",
+          "long": "--pdf",
+          "takesValue": "required",
+          "valueName": "when"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents render",
+      "description": "Render a document as a readable PDF or HTML page",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--as <format>",
+          "description": "pdf or html",
+          "defaultValue": "pdf",
+          "long": "--as",
+          "takesValue": "required",
+          "valueName": "format"
+        },
+        {
+          "flags": "--out <file>",
+          "description": "Where to write it, or - for stdout (default: <id>.pdf or <id>.html)",
+          "long": "--out",
+          "takesValue": "required",
+          "valueName": "file"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents mark-read",
+      "description": "Mark documents read, which takes them out of the inbox",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<ids...>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "ids",
+          "description": "Document ids",
+          "required": true,
+          "variadic": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--unread",
+          "description": "Put them back in the inbox instead",
+          "long": "--unread"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents label",
+      "description": "Give a document a label",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>",
+        "<labelId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        },
+        {
+          "name": "labelId",
+          "description": "Label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents unlabel",
+      "description": "Take a label off a document",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>",
+        "<labelId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        },
+        {
+          "name": "labelId",
+          "description": "Label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand documents delete",
+      "description": "Delete a document and everything stored with it; nothing is withdrawn from Peppol",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Document id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--yes",
+          "description": "Confirm on a live team; this cannot be undone",
+          "long": "--yes"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand send invoice",
+      "description": "Send an invoice; Recommand validates it and computes totals and VAT",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Sending company (id or VAT number; default: the profile's)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--to <address>",
+          "description": "Recipient Peppol address, such as 0208:0477889997",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--email-only",
+          "description": "Send by email only (needs --email-to)",
+          "long": "--email-only"
+        },
+        {
+          "flags": "--email-to <address>",
+          "description": "Email the document to this address; repeat for several",
+          "long": "--email-to",
+          "takesValue": "required",
+          "valueName": "address",
+          "repeatable": true
+        },
+        {
+          "flags": "--email-when <when>",
+          "description": "always, or on_peppol_failure (the default with --to)",
+          "long": "--email-when",
+          "takesValue": "required",
+          "valueName": "when"
+        },
+        {
+          "flags": "--email-subject <text>",
+          "description": "Email subject",
+          "long": "--email-subject",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--pdf <when>",
+          "description": "Generate a PDF and embed it: always or never",
+          "long": "--pdf",
+          "takesValue": "required",
+          "valueName": "when"
+        },
+        {
+          "flags": "--doctype-id <id>",
+          "description": "Document type identifier, skipping the recipient lookup (with --process-id)",
+          "long": "--doctype-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--process-id <id>",
+          "description": "Process identifier (with --doctype-id)",
+          "long": "--process-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--idempotency-key <key>",
+          "description": "Retry key (default: from the company, type and number)",
+          "long": "--idempotency-key",
+          "takesValue": "required",
+          "valueName": "key"
+        },
+        {
+          "flags": "--dry-run",
+          "description": "Validate and print the XML that would be sent, sending nothing",
+          "long": "--dry-run"
+        },
+        {
+          "flags": "--yes",
+          "description": "Confirm on a live team; a sent document cannot be recalled",
+          "long": "--yes"
+        },
+        {
+          "flags": "--number <number>",
+          "description": "The invoice number (see documents next-number)",
+          "long": "--number",
+          "takesValue": "required",
+          "valueName": "number",
+          "required": true
+        },
+        {
+          "flags": "--document <file|->",
+          "description": "The invoice as Recommand JSON (SendInvoice); flags override its fields",
+          "long": "--document",
+          "takesValue": "required",
+          "valueName": "file|-"
+        },
+        {
+          "flags": "--customer <id>",
+          "description": "Fill the buyer, and the recipient when --to is absent, from a customer",
+          "long": "--customer",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--buyer-name <name>",
+          "description": "Buyer name",
+          "long": "--buyer-name",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--buyer-vat <number>",
+          "description": "Buyer VAT number",
+          "long": "--buyer-vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--buyer-enterprise-number <number>",
+          "description": "Buyer enterprise number",
+          "long": "--buyer-enterprise-number",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--buyer-street <text>",
+          "description": "Buyer street and number",
+          "long": "--buyer-street",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--buyer-city <name>",
+          "description": "Buyer city",
+          "long": "--buyer-city",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--buyer-postal-code <code>",
+          "description": "Buyer postal code",
+          "long": "--buyer-postal-code",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--buyer-country <code>",
+          "description": "Buyer country, such as BE",
+          "long": "--buyer-country",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--buyer-email <address>",
+          "description": "Buyer email",
+          "long": "--buyer-email",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--line <line>",
+          "description": "\"name=...,quantity=...,price=...,vat=...\" (also unit, category, description, id, note); repeat for several",
+          "long": "--line",
+          "takesValue": "required",
+          "valueName": "line",
+          "repeatable": true
+        },
+        {
+          "flags": "--issue-date <date>",
+          "description": "Issue date, YYYY-MM-DD (default: today)",
+          "long": "--issue-date",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--due-date <date>",
+          "description": "Due date, YYYY-MM-DD",
+          "long": "--due-date",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--note <text>",
+          "description": "Note on the document",
+          "long": "--note",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--buyer-ref <text>",
+          "description": "Buyer reference",
+          "long": "--buyer-ref",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--po <reference>",
+          "description": "Purchase order reference",
+          "long": "--po",
+          "takesValue": "required",
+          "valueName": "reference"
+        },
+        {
+          "flags": "--currency <code>",
+          "description": "Currency (default EUR)",
+          "long": "--currency",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--attach <file>",
+          "description": "Attach a file (pdf, png, jpg, csv, xlsx, ods); repeat for several",
+          "long": "--attach",
+          "takesValue": "required",
+          "valueName": "file",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand send credit-note",
+      "description": "Send a credit note; Recommand validates it and computes totals and VAT",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Sending company (id or VAT number; default: the profile's)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--to <address>",
+          "description": "Recipient Peppol address, such as 0208:0477889997",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--email-only",
+          "description": "Send by email only (needs --email-to)",
+          "long": "--email-only"
+        },
+        {
+          "flags": "--email-to <address>",
+          "description": "Email the document to this address; repeat for several",
+          "long": "--email-to",
+          "takesValue": "required",
+          "valueName": "address",
+          "repeatable": true
+        },
+        {
+          "flags": "--email-when <when>",
+          "description": "always, or on_peppol_failure (the default with --to)",
+          "long": "--email-when",
+          "takesValue": "required",
+          "valueName": "when"
+        },
+        {
+          "flags": "--email-subject <text>",
+          "description": "Email subject",
+          "long": "--email-subject",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--pdf <when>",
+          "description": "Generate a PDF and embed it: always or never",
+          "long": "--pdf",
+          "takesValue": "required",
+          "valueName": "when"
+        },
+        {
+          "flags": "--doctype-id <id>",
+          "description": "Document type identifier, skipping the recipient lookup (with --process-id)",
+          "long": "--doctype-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--process-id <id>",
+          "description": "Process identifier (with --doctype-id)",
+          "long": "--process-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--idempotency-key <key>",
+          "description": "Retry key (default: from the company, type and number)",
+          "long": "--idempotency-key",
+          "takesValue": "required",
+          "valueName": "key"
+        },
+        {
+          "flags": "--dry-run",
+          "description": "Validate and print the XML that would be sent, sending nothing",
+          "long": "--dry-run"
+        },
+        {
+          "flags": "--yes",
+          "description": "Confirm on a live team; a sent document cannot be recalled",
+          "long": "--yes"
+        },
+        {
+          "flags": "--number <number>",
+          "description": "The credit-note number (see documents next-number)",
+          "long": "--number",
+          "takesValue": "required",
+          "valueName": "number",
+          "required": true
+        },
+        {
+          "flags": "--document <file|->",
+          "description": "The credit-note as Recommand JSON (SendCreditNote); flags override its fields",
+          "long": "--document",
+          "takesValue": "required",
+          "valueName": "file|-"
+        },
+        {
+          "flags": "--customer <id>",
+          "description": "Fill the buyer, and the recipient when --to is absent, from a customer",
+          "long": "--customer",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--buyer-name <name>",
+          "description": "Buyer name",
+          "long": "--buyer-name",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--buyer-vat <number>",
+          "description": "Buyer VAT number",
+          "long": "--buyer-vat",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--buyer-enterprise-number <number>",
+          "description": "Buyer enterprise number",
+          "long": "--buyer-enterprise-number",
+          "takesValue": "required",
+          "valueName": "number"
+        },
+        {
+          "flags": "--buyer-street <text>",
+          "description": "Buyer street and number",
+          "long": "--buyer-street",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--buyer-city <name>",
+          "description": "Buyer city",
+          "long": "--buyer-city",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--buyer-postal-code <code>",
+          "description": "Buyer postal code",
+          "long": "--buyer-postal-code",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--buyer-country <code>",
+          "description": "Buyer country, such as BE",
+          "long": "--buyer-country",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--buyer-email <address>",
+          "description": "Buyer email",
+          "long": "--buyer-email",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--line <line>",
+          "description": "\"name=...,quantity=...,price=...,vat=...\" (also unit, category, description, id, note); repeat for several",
+          "long": "--line",
+          "takesValue": "required",
+          "valueName": "line",
+          "repeatable": true
+        },
+        {
+          "flags": "--issue-date <date>",
+          "description": "Issue date, YYYY-MM-DD (default: today)",
+          "long": "--issue-date",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--due-date <date>",
+          "description": "Due date, YYYY-MM-DD",
+          "long": "--due-date",
+          "takesValue": "required",
+          "valueName": "date"
+        },
+        {
+          "flags": "--note <text>",
+          "description": "Note on the document",
+          "long": "--note",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--buyer-ref <text>",
+          "description": "Buyer reference",
+          "long": "--buyer-ref",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--po <reference>",
+          "description": "Purchase order reference",
+          "long": "--po",
+          "takesValue": "required",
+          "valueName": "reference"
+        },
+        {
+          "flags": "--currency <code>",
+          "description": "Currency (default EUR)",
+          "long": "--currency",
+          "takesValue": "required",
+          "valueName": "code"
+        },
+        {
+          "flags": "--attach <file>",
+          "description": "Attach a file (pdf, png, jpg, csv, xlsx, ods); repeat for several",
+          "long": "--attach",
+          "takesValue": "required",
+          "valueName": "file",
+          "repeatable": true
+        },
+        {
+          "flags": "--invoice-ref <number[@date]>",
+          "description": "The invoice this credits; repeat for several",
+          "long": "--invoice-ref",
+          "takesValue": "required",
+          "valueName": "number[@date",
+          "repeatable": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand send document",
+      "description": "Send any document type in Recommand's own JSON, or raw UBL/CII XML",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Sending company (id or VAT number; default: the profile's)",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--to <address>",
+          "description": "Recipient Peppol address, such as 0208:0477889997",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
+          "flags": "--email-only",
+          "description": "Send by email only (needs --email-to)",
+          "long": "--email-only"
+        },
+        {
+          "flags": "--email-to <address>",
+          "description": "Email the document to this address; repeat for several",
+          "long": "--email-to",
+          "takesValue": "required",
+          "valueName": "address",
+          "repeatable": true
+        },
+        {
+          "flags": "--email-when <when>",
+          "description": "always, or on_peppol_failure (the default with --to)",
+          "long": "--email-when",
+          "takesValue": "required",
+          "valueName": "when"
+        },
+        {
+          "flags": "--email-subject <text>",
+          "description": "Email subject",
+          "long": "--email-subject",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--pdf <when>",
+          "description": "Generate a PDF and embed it: always or never",
+          "long": "--pdf",
+          "takesValue": "required",
+          "valueName": "when"
+        },
+        {
+          "flags": "--doctype-id <id>",
+          "description": "Document type identifier, skipping the recipient lookup (with --process-id)",
+          "long": "--doctype-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--process-id <id>",
+          "description": "Process identifier (with --doctype-id)",
+          "long": "--process-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--idempotency-key <key>",
+          "description": "Retry key (default: from the company, type and number)",
+          "long": "--idempotency-key",
+          "takesValue": "required",
+          "valueName": "key"
+        },
+        {
+          "flags": "--dry-run",
+          "description": "Validate and print the XML that would be sent, sending nothing",
+          "long": "--dry-run"
+        },
+        {
+          "flags": "--yes",
+          "description": "Confirm on a live team; a sent document cannot be recalled",
+          "long": "--yes"
+        },
+        {
+          "flags": "--type <type>",
+          "description": "selfBillingInvoice, selfBillingCreditNote, messageLevelResponse, invoiceResponse, invoice, creditNote, or xml",
+          "long": "--type",
+          "takesValue": "required",
+          "valueName": "type",
+          "required": true
+        },
+        {
+          "flags": "--body <file|->",
+          "description": "The document (JSON), or for --type xml the XML itself",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand peppol verify",
+      "description": "Whether a Peppol address is registered, and what it receives",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<address>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "address",
+          "description": "Peppol address, such as 0208:0477889997",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--endpoint-details",
+          "description": "Include service endpoints and providers",
+          "long": "--endpoint-details"
+        },
+        {
+          "flags": "--business-card",
+          "description": "Include the business card (name and country)",
+          "long": "--business-card"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand peppol supports",
+      "description": "Whether a Peppol address receives one document type",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<address>",
+        "<documentType>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "address",
+          "description": "Peppol address",
+          "required": true
+        },
+        {
+          "name": "documentType",
+          "description": "Document type identifier",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--process-id <id>",
+          "description": "Only under this process",
+          "long": "--process-id",
+          "takesValue": "required",
+          "valueName": "id"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand peppol search",
+      "description": "Search the Peppol Directory by name or number",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<query>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "query",
+          "description": "Free text",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand customers list",
+      "description": "List customers",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--search <text>",
+          "description": "Search term (customers and suppliers)",
+          "long": "--search",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Per page, 1 to 200 (customers and suppliers)",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--page <n>",
+          "description": "Page, from 1 (customers and suppliers)",
+          "long": "--page",
+          "takesValue": "required",
+          "valueName": "n"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand customers get",
+      "description": "Show one customer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The customer id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand customers upsert",
+      "description": "Create a customer, or replace the one with the same id or externalId",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand customers delete",
+      "description": "Delete a customer",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The customer id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand suppliers list",
+      "description": "List suppliers",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--search <text>",
+          "description": "Search term (customers and suppliers)",
+          "long": "--search",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Per page, 1 to 200 (customers and suppliers)",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--page <n>",
+          "description": "Page, from 1 (customers and suppliers)",
+          "long": "--page",
+          "takesValue": "required",
+          "valueName": "n"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand suppliers get",
+      "description": "Show one supplier",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The supplier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand suppliers upsert",
+      "description": "Create a supplier, or replace the one with the same id or externalId",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand suppliers delete",
+      "description": "Delete a supplier",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The supplier id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand suppliers label",
+      "description": "Give a supplier a label",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>",
+        "<labelId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Supplier id",
+          "required": true
+        },
+        {
+          "name": "labelId",
+          "description": "Label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand suppliers unlabel",
+      "description": "Take a label off a supplier",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>",
+        "<labelId>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "Supplier id",
+          "required": true
+        },
+        {
+          "name": "labelId",
+          "description": "Label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand labels list",
+      "description": "List labels",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--search <text>",
+          "description": "Search term (customers and suppliers)",
+          "long": "--search",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Per page, 1 to 200 (customers and suppliers)",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--page <n>",
+          "description": "Page, from 1 (customers and suppliers)",
+          "long": "--page",
+          "takesValue": "required",
+          "valueName": "n"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand labels get",
+      "description": "Show one label",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand labels create",
+      "description": "Create a label",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand labels update",
+      "description": "Change a label",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand labels delete",
+      "description": "Delete a label",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The label id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand webhooks list",
+      "description": "List webhooks",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--search <text>",
+          "description": "Search term (customers and suppliers)",
+          "long": "--search",
+          "takesValue": "required",
+          "valueName": "text"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Per page, 1 to 200 (customers and suppliers)",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--page <n>",
+          "description": "Page, from 1 (customers and suppliers)",
+          "long": "--page",
+          "takesValue": "required",
+          "valueName": "n"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand webhooks get",
+      "description": "Show one webhook",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The webhook id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand webhooks create",
+      "description": "Create a webhook",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand webhooks update",
+      "description": "Change a webhook",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The webhook id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        },
+        {
+          "flags": "--body <json|file|->",
+          "description": "Recommand JSON, inline, from a file, or - for stdin",
+          "long": "--body",
+          "takesValue": "required",
+          "valueName": "json|file|-",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand webhooks delete",
+      "description": "Delete a webhook",
+      "group": "service",
+      "output": "json",
+      "arguments": [
+        "<id>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "id",
+          "description": "The webhook id",
+          "required": true
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Print the answer as one line of JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand profile list",
+      "description": "List Recommand profiles; one that fails shows its error and the list goes on",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--strict",
+          "description": "Exit non-zero if any profile failed",
+          "long": "--strict"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand profile update",
+      "description": "Update a Recommand profile",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        },
+        {
+          "flags": "--read-only",
+          "description": "Set profile as read-only",
+          "long": "--read-only"
+        },
+        {
+          "flags": "--no-read-only",
+          "description": "Remove read-only restriction",
+          "long": "--no-read-only",
+          "negates": true
+        },
+        {
+          "flags": "--description <text>",
+          "description": "What the profile is for, shown in profile lists (empty string clears it)",
+          "long": "--description",
+          "takesValue": "required",
+          "valueName": "text"
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand profile rename",
+      "description": "Rename a Recommand profile",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Current profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        },
+        {
+          "flags": "--to <name>",
+          "description": "New profile name",
+          "long": "--to",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand profile remove",
+      "description": "Remove a Recommand profile",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio recommand profile add",
+      "description": "Add a Recommand API key; it is checked, and its team kind recorded, before saving",
+      "group": "profile",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--api-key <id>",
+          "description": "API key id (key_...)",
+          "long": "--api-key",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--api-secret <secret>",
+          "description": "API secret (asked for when not given, to keep it out of shell history)",
+          "long": "--api-secret",
+          "takesValue": "required",
+          "valueName": "secret"
+        },
+        {
+          "flags": "--company <id>",
+          "description": "Default company for commands given no --company",
+          "long": "--company",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--url <url>",
+          "description": "API URL (default: https://app.recommand.eu)",
+          "long": "--url",
+          "takesValue": "required",
+          "valueName": "url"
+        },
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (default: the playground name, or default)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--read-only",
+          "description": "Create as read-only profile (blocks write operations)",
+          "long": "--read-only"
+        }
+      ]
+    },
+    {
       "command": "agentio revolut accounts",
       "description": "List accounts and balances",
       "group": "service",
@@ -18821,7 +21905,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, recommand, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         }
       ],
@@ -18860,7 +21944,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, recommand, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         },
         {
@@ -18888,7 +21972,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, recommand, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         },
         {
@@ -18911,7 +21995,7 @@
       "argumentDetails": [
         {
           "name": "service",
-          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, revolut, secrets, slack, spotify, sql, whatsapp)",
+          "description": "Service name (chatgpt, claude, confluence, discourse, dropbox, elastic, falco, gcal, gchat, gdocs, gdrive, github, gmail, gsheets, gslides, gscript, gtasks, jev, jira, kite, memory, metube, higgsfield, notes, pagerio, picsi, recommand, revolut, secrets, slack, spotify, sql, whatsapp)",
           "required": true
         },
         {
