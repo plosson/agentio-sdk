@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.56.0",
+  "version": "3.57.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -15461,6 +15461,27 @@
           "valueName": "text"
         },
         {
+          "flags": "--email-html-body <html>",
+          "description": "HTML body of the email (default: generated from the document type)",
+          "long": "--email-html-body",
+          "takesValue": "required",
+          "valueName": "html"
+        },
+        {
+          "flags": "--email-html-body-file <path>",
+          "description": "Read the HTML body from a UTF-8 file, or from stdin with - (preferred for agents; avoids shell quoting)",
+          "long": "--email-html-body-file",
+          "takesValue": "required",
+          "valueName": "path"
+        },
+        {
+          "flags": "--email-reply-to <address>",
+          "description": "Address a reply to the email goes to (default: the issuer's email in the document)",
+          "long": "--email-reply-to",
+          "takesValue": "required",
+          "valueName": "address"
+        },
+        {
           "flags": "--pdf <when>",
           "description": "Generate a PDF and embed it: always or never",
           "long": "--pdf",
@@ -15696,6 +15717,27 @@
           "long": "--email-subject",
           "takesValue": "required",
           "valueName": "text"
+        },
+        {
+          "flags": "--email-html-body <html>",
+          "description": "HTML body of the email (default: generated from the document type)",
+          "long": "--email-html-body",
+          "takesValue": "required",
+          "valueName": "html"
+        },
+        {
+          "flags": "--email-html-body-file <path>",
+          "description": "Read the HTML body from a UTF-8 file, or from stdin with - (preferred for agents; avoids shell quoting)",
+          "long": "--email-html-body-file",
+          "takesValue": "required",
+          "valueName": "path"
+        },
+        {
+          "flags": "--email-reply-to <address>",
+          "description": "Address a reply to the email goes to (default: the issuer's email in the document)",
+          "long": "--email-reply-to",
+          "takesValue": "required",
+          "valueName": "address"
         },
         {
           "flags": "--pdf <when>",
@@ -15941,6 +15983,27 @@
           "long": "--email-subject",
           "takesValue": "required",
           "valueName": "text"
+        },
+        {
+          "flags": "--email-html-body <html>",
+          "description": "HTML body of the email (default: generated from the document type)",
+          "long": "--email-html-body",
+          "takesValue": "required",
+          "valueName": "html"
+        },
+        {
+          "flags": "--email-html-body-file <path>",
+          "description": "Read the HTML body from a UTF-8 file, or from stdin with - (preferred for agents; avoids shell quoting)",
+          "long": "--email-html-body-file",
+          "takesValue": "required",
+          "valueName": "path"
+        },
+        {
+          "flags": "--email-reply-to <address>",
+          "description": "Address a reply to the email goes to (default: the issuer's email in the document)",
+          "long": "--email-reply-to",
+          "takesValue": "required",
+          "valueName": "address"
         },
         {
           "flags": "--pdf <when>",
