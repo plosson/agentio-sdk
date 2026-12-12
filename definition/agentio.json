@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.57.0",
+  "version": "3.58.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -21920,6 +21920,125 @@
       "output": "text",
       "arguments": [],
       "argumentDetails": [],
+      "options": []
+    },
+    {
+      "command": "agentio mcp add",
+      "description": "Add an MCP server as agentio <cmd>, signing in as its first (or another) profile",
+      "group": "meta",
+      "output": "text",
+      "arguments": [
+        "<cmd>",
+        "[url]"
+      ],
+      "argumentDetails": [
+        {
+          "name": "cmd",
+          "description": "Command name, for example linear",
+          "required": true
+        },
+        {
+          "name": "url",
+          "description": "Streamable HTTP endpoint (omit to add a profile to an existing <cmd>)",
+          "required": false
+        }
+      ],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--read-only",
+          "description": "Read-only profile: only tools annotated readOnlyHint (or --allow-tool) run",
+          "long": "--read-only"
+        },
+        {
+          "flags": "--bearer <token>",
+          "description": "Static bearer token instead of OAuth",
+          "long": "--bearer",
+          "takesValue": "required",
+          "valueName": "token"
+        },
+        {
+          "flags": "--header <name:value>",
+          "description": "Extra request header (repeatable)",
+          "long": "--header",
+          "takesValue": "required",
+          "valueName": "name:value",
+          "repeatable": true
+        },
+        {
+          "flags": "--allow-tool <name>",
+          "description": "Treat this tool as read for a read-only profile (repeatable)",
+          "long": "--allow-tool",
+          "takesValue": "required",
+          "valueName": "name",
+          "repeatable": true
+        },
+        {
+          "flags": "--client-id <id>",
+          "description": "Pre-registered OAuth client id",
+          "long": "--client-id",
+          "takesValue": "required",
+          "valueName": "id"
+        },
+        {
+          "flags": "--client-secret <secret>",
+          "description": "Its secret, for a confidential client",
+          "long": "--client-secret",
+          "takesValue": "required",
+          "valueName": "secret"
+        },
+        {
+          "flags": "--scope <scopes>",
+          "description": "OAuth scopes to request (space separated)",
+          "long": "--scope",
+          "takesValue": "required",
+          "valueName": "scopes"
+        },
+        {
+          "flags": "--auth-server <issuer>",
+          "description": "Authorization server to use when the server lists several",
+          "long": "--auth-server",
+          "takesValue": "required",
+          "valueName": "issuer"
+        }
+      ]
+    },
+    {
+      "command": "agentio mcp list",
+      "description": "List MCP commands",
+      "group": "meta",
+      "output": "text",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--json",
+          "description": "Output JSON",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio mcp remove",
+      "description": "Remove an MCP command once it has no profiles left",
+      "group": "meta",
+      "output": "text",
+      "arguments": [
+        "<cmd>"
+      ],
+      "argumentDetails": [
+        {
+          "name": "cmd",
+          "description": "Command name",
+          "required": true
+        }
+      ],
       "options": []
     },
     {
