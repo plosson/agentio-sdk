@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.58.0",
+  "version": "3.59.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -22006,6 +22006,12 @@
           "long": "--auth-server",
           "takesValue": "required",
           "valueName": "issuer"
+        },
+        {
+          "flags": "--no-browser",
+          "description": "Print the sign-in URL and paste the redirect back, without opening a browser (SSH, remote boxes)",
+          "long": "--no-browser",
+          "negates": true
         }
       ]
     },
@@ -22110,6 +22116,12 @@
           "long": "--description",
           "takesValue": "required",
           "valueName": "text"
+        },
+        {
+          "flags": "--no-browser",
+          "description": "Print the sign-in URL and paste the redirect back, without opening a browser (services that sign in through a browser)",
+          "long": "--no-browser",
+          "negates": true
         }
       ]
     },
@@ -22186,7 +22198,14 @@
           "required": false
         }
       ],
-      "options": []
+      "options": [
+        {
+          "flags": "--no-browser",
+          "description": "Print the sign-in URL and paste the redirect back, without opening a browser",
+          "long": "--no-browser",
+          "negates": true
+        }
+      ]
     },
     {
       "command": "agentio status",
