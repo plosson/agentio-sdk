@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.59.0",
+  "version": "3.59.1",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -249,6 +249,427 @@
           "takesValue": "required",
           "valueName": "level"
         },
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts list",
+      "description": "List artifacts you own and those shared with you",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Page size, 1–100",
+          "defaultValue": "50",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--cursor <cursor>",
+          "description": "Continue from the previous next_cursor",
+          "long": "--cursor",
+          "takesValue": "required",
+          "valueName": "cursor"
+        },
+        {
+          "flags": "--all",
+          "description": "Read every matching page",
+          "long": "--all"
+        },
+        {
+          "flags": "--shared-only",
+          "description": "Only artifacts shared with you",
+          "long": "--shared-only"
+        },
+        {
+          "flags": "--query <text>",
+          "description": "Filter titles and descriptions",
+          "long": "--query",
+          "takesValue": "required",
+          "valueName": "text"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts search",
+      "description": "Search artifact titles and descriptions",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--limit <n>",
+          "description": "Page size, 1–100",
+          "defaultValue": "50",
+          "long": "--limit",
+          "takesValue": "required",
+          "valueName": "n"
+        },
+        {
+          "flags": "--cursor <cursor>",
+          "description": "Continue from the previous next_cursor",
+          "long": "--cursor",
+          "takesValue": "required",
+          "valueName": "cursor"
+        },
+        {
+          "flags": "--all",
+          "description": "Read every matching page",
+          "long": "--all"
+        },
+        {
+          "flags": "--shared-only",
+          "description": "Only artifacts shared with you",
+          "long": "--shared-only"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts create",
+      "description": "Create a private artifact from a complete HTML document",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--title <title>",
+          "description": "Title of the new artifact",
+          "long": "--title",
+          "takesValue": "required",
+          "valueName": "title",
+          "required": true
+        },
+        {
+          "flags": "-f, --file <file>",
+          "description": "Complete HTML file, or - for stdin",
+          "long": "--file",
+          "short": "-f",
+          "takesValue": "required",
+          "valueName": "file",
+          "required": true
+        },
+        {
+          "flags": "--icon <name>",
+          "description": "Generic tab icon name, such as document or chart",
+          "defaultValue": "document",
+          "long": "--icon",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--label <label>",
+          "description": "Version label",
+          "long": "--label",
+          "takesValue": "required",
+          "valueName": "label"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts update",
+      "description": "Replace an artifact's complete HTML using the version you read",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "-f, --file <file>",
+          "description": "Complete HTML file, or - for stdin",
+          "long": "--file",
+          "short": "-f",
+          "takesValue": "required",
+          "valueName": "file",
+          "required": true
+        },
+        {
+          "flags": "--base-version <version>",
+          "description": "Version you read; a newer version is never overwritten automatically",
+          "long": "--base-version",
+          "takesValue": "required",
+          "valueName": "version",
+          "required": true
+        },
+        {
+          "flags": "--title <title>",
+          "description": "New title; omitted to keep the current title",
+          "long": "--title",
+          "takesValue": "required",
+          "valueName": "title"
+        },
+        {
+          "flags": "--label <label>",
+          "description": "Version label",
+          "long": "--label",
+          "takesValue": "required",
+          "valueName": "label"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts edit",
+      "description": "Publish atomic exact-text replacements using the version you read",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--edits <file>",
+          "description": "JSON array of {old_text, new_text} replacements, or - for stdin",
+          "long": "--edits",
+          "takesValue": "required",
+          "valueName": "file",
+          "required": true
+        },
+        {
+          "flags": "--base-version <version>",
+          "description": "Version you read; a newer version is never edited automatically",
+          "long": "--base-version",
+          "takesValue": "required",
+          "valueName": "version",
+          "required": true
+        },
+        {
+          "flags": "--title <title>",
+          "description": "New artifact title; cannot be combined with --path",
+          "long": "--title",
+          "takesValue": "required",
+          "valueName": "title"
+        },
+        {
+          "flags": "--path <path>",
+          "description": "Served text file to edit in place of index.html",
+          "long": "--path",
+          "takesValue": "required",
+          "valueName": "path"
+        },
+        {
+          "flags": "--label <label>",
+          "description": "Version label",
+          "long": "--label",
+          "takesValue": "required",
+          "valueName": "label"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts info",
+      "description": "Read metadata and current visibility; accepts a Claude artifact URL or UUID",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts get",
+      "description": "Print the complete original HTML; --json includes metadata and html",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts fetch",
+      "description": "Save the complete original HTML to a file",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "-o, --output <file>",
+          "description": "Destination HTML file",
+          "long": "--output",
+          "short": "-o",
+          "takesValue": "required",
+          "valueName": "file",
+          "required": true
+        },
+        {
+          "flags": "--force",
+          "description": "Replace an existing destination file",
+          "long": "--force"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts files",
+      "description": "List the published files; HTML export downloads index.html only",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts delete",
+      "description": "Permanently delete an owned artifact and every version and file; cannot be undone",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
+        {
+          "flags": "--profile <name>",
+          "description": "Profile name (optional if only one profile exists)",
+          "long": "--profile",
+          "takesValue": "required",
+          "valueName": "name"
+        },
+        {
+          "flags": "--json",
+          "description": "Output JSON for programs to read",
+          "long": "--json"
+        },
+        {
+          "flags": "--confirm-title <title>",
+          "description": "Confirm deletion with the exact current title",
+          "long": "--confirm-title",
+          "takesValue": "required",
+          "valueName": "title",
+          "required": true
+        }
+      ]
+    },
+    {
+      "command": "agentio claude artifacts tools",
+      "description": "Inspect the hosted MCP tool names and schemas (does not call them)",
+      "group": "service",
+      "output": "json",
+      "arguments": [],
+      "argumentDetails": [],
+      "options": [
         {
           "flags": "--profile <name>",
           "description": "Profile name (optional if only one profile exists)",
