@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.59.1",
+  "version": "3.59.2",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -781,15 +781,22 @@
     },
     {
       "command": "agentio claude profile add",
-      "description": "Add a Claude subscription token (offers to run claude setup-token) or an API key",
+      "description": "Sign in with your Claude account, or add a subscription token or an API key",
       "group": "profile",
       "output": "text",
       "arguments": [],
       "argumentDetails": [],
       "options": [
         {
+          "flags": "--method <method>",
+          "description": "account (sign in in the browser), setupToken (runs claude setup-token) or paste",
+          "long": "--method",
+          "takesValue": "required",
+          "valueName": "method"
+        },
+        {
           "flags": "--token <token>",
-          "description": "Token from `claude setup-token`, or an API key (asked for when absent)",
+          "description": "Token from `claude setup-token`, or an API key; implies --method paste",
           "long": "--token",
           "takesValue": "required",
           "valueName": "token"
