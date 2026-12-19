@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "3.59.3",
+  "version": "3.60.0",
   "errors": {
     "AUTH_FAILED": 2,
     "AUTH_EXPIRED": 2,
@@ -22352,12 +22352,12 @@
     },
     {
       "command": "agentio mcp add",
-      "description": "Add an MCP server as agentio <cmd>, signing in as its first (or another) profile",
+      "description": "Add an MCP server as the new command agentio <cmd>, signing in as its first profile",
       "group": "meta",
       "output": "text",
       "arguments": [
         "<cmd>",
-        "[url]"
+        "<url>"
       ],
       "argumentDetails": [
         {
@@ -22367,8 +22367,8 @@
         },
         {
           "name": "url",
-          "description": "Streamable HTTP endpoint (omit to add a profile to an existing <cmd>)",
-          "required": false
+          "description": "Streamable HTTP endpoint",
+          "required": true
         }
       ],
       "options": [
@@ -22383,6 +22383,12 @@
           "flags": "--read-only",
           "description": "Read-only profile: only tools annotated readOnlyHint (or --allow-tool) run",
           "long": "--read-only"
+        },
+        {
+          "flags": "--no-browser",
+          "description": "Print the sign-in URL and paste the redirect back, without opening a browser (SSH, remote boxes)",
+          "long": "--no-browser",
+          "negates": true
         },
         {
           "flags": "--bearer <token>",
@@ -22434,12 +22440,6 @@
           "long": "--auth-server",
           "takesValue": "required",
           "valueName": "issuer"
-        },
-        {
-          "flags": "--no-browser",
-          "description": "Print the sign-in URL and paste the redirect back, without opening a browser (SSH, remote boxes)",
-          "long": "--no-browser",
-          "negates": true
         }
       ]
     },
